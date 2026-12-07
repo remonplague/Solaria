@@ -5274,4 +5274,11 @@ html.wg-light .so-tb-houses h4{color:color-mix(in srgb, var(--hc) 55%, #000)!imp
 @media (max-width:560px){.so-tb-attr, .so-tb-dice, .so-tb-els, .so-tb-houses, .so-tb-pow{grid-template-columns:1fr}}
 /* l'emergenza: le pagine di errore e i riquadri senza grafica */
 .wg-sec-head .so-tri.is-head>span:nth-child(2){margin-top:-14px}
+/* ---------- ritocchi dopo la prima prova dal vivo ---------- */
+html .big_list>li.wg-card{box-sizing:border-box!important}
+.av-cat-le-quattro-case .so-tri>span{flex:none!important; width:min(78%, 230px)}
+html.wg-light .so-moon .m-d{fill:#cdb58a}
+html.wg-light .so-moon .m-l{fill:#fffdf6; filter:drop-shadow(0 0 2px rgba(150,110,40,.35))}
+html.wg-light .so-moon .m-o{stroke:rgba(150,110,40,.55)}
+.so-cta .so-btn{padding:15px 22px 13px; letter-spacing:.22em}
 

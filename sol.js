@@ -517,7 +517,7 @@ else incBB();
     ord("centauro", "Centauro", "divisus", "galoppare in campo aperto", "Metà Fae e metà cavallo. Arcieri, astronomi, leggende quasi estinte.", [
       ["Galoppo", "Sei più veloce di qualunque Fae a piedi: +1 dado a Destreggiarsi in fuga o all’inseguimento."],
       ["L’arco", "Colpisci da lontano con +1 effetto."],
-      ["Letto nelle stelle", "+1 dado a Leggere le Stelle. Il Favore delle Stelle per te vale due volte al giorno."],
+      ["Letto nelle stelle", "+1 dado a Studiare quando interroghi il cielo. Il Favore delle Stelle per te vale due volte al giorno."],
     ], true),
     ord("fenice", "Fenice", "divisus", "stare vicino al fuoco", "Ali di fiamma che nascono dalla schiena. Si credeva estinta da più di mille anni: è tornata nel sangue dei Vega.", [
       ["Fuoco della Fenice", "Il tuo fuoco nasce dal Sole: brucia anche chi è immune al fuoco, spezza incantesimi e maledizioni. Scatenare o Incanalare con il fuoco della fenice ha effetto Notevole."],
@@ -870,14 +870,14 @@ function excSide(c) {
 window.excSide = excSide;
 window.incRole = excSide;
 /* il simbolo di un Elemento: i triangoli alchemici */
-var SOL_ELG = {
+var SOL_ELG_PATHS = {
   fuoco: '<path d="M12 4 21 19H3z"/>',
   aria: '<path d="M12 4 21 19H3z"/><path d="M6.6 13.2h10.8"/>',
   acqua: '<path d="M12 20 3 5h18z"/>',
   terra: '<path d="M12 20 3 5h18z"/><path d="M6.6 10.8h10.8"/>',
 };
 function solElGlyph(k, cls) {
-  return '<svg class="sol-elg' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' + (SOL_ELG[k] || SOL_ELG.fuoco) + "</svg>";
+  return '<svg class="sol-elg' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">' + (SOL_ELG_PATHS[k] || SOL_ELG_PATHS.fuoco) + "</svg>";
 }
 window.SOL_ELG = solElGlyph;
 /* i segni come testo (non emoji) */
@@ -976,7 +976,16 @@ var WG_CONFIG = {
   /* il Libro delle Stelle: i capitoli del manuale, in ordine (discussione, titolo, sottotitolo, icone) */
   codex: {
     section: "65115753",
-    chapters: [],
+    chapters: [
+      ["81309328", "Regolamento", "Le leggi del cielo", "u65"],
+      ["81309327", "Solaria", "Il regno, la Corona, la nuova era", "sol8"],
+      ["81309326", "Zodiac Academy", "Risveglio, Case, campus e anno", "sol7"],
+      ["81309325", "La Magia", "Elementi, Potenza, Coercizione, Ombra", "fir5"],
+      ["81309324", "Gli Ordini", "Le creature nel sangue e i loro Doni", "j0"],
+      ["81309323", "Le Stelle", "Segni, oroscopo e Legami Stellari", "s26"],
+      ["81309322", "Sotto le Stelle", "Il sistema di gioco", "p47"],
+      ["81309321", "Il modello della scheda", "La carta natale da copiare", "c79"],
+    ],
   },
   hiddenSections: [],
   stripCategories: [],
@@ -1023,36 +1032,36 @@ var WG_CONFIG = {
   },
   /* sezioni: tre icone (Tumblr), una battuta, il colore per le Case */
   sections: {
-    f65083409: { icons: ["s48", "u65", "s38"], quote: "Annunci, eventi e assenze. Le stelle parlano piano: qui lo staff le mette per iscritto." },
+    f65083409: { icons: ["s48", "u65", "s38"], quote: "Quando il cielo ha qualcosa da dire, lo dice qui." },
     f65115751: { icons: ["c32", "s45", "p124"], quote: "Ogni Fae ha un primo giorno. Il tuo comincia con un nome." },
     f65115752: { icons: ["s56", "c68", "s49"], quote: "Altri cieli, la stessa notte." },
-    f65115753: { icons: ["p120", "s62", "b10"], quote: "Regolamento, ambientazione, magia, Ordini e il sistema di gioco. Si legge prima del Risveglio." },
-    f65115754: { icons: ["c79", "s24", "p195"], quote: "Chi sei, sotto quale segno sei nato, che cosa hai Risvegliato." },
+    f65115753: { icons: ["p120", "s62", "b10"], quote: "Prima del Risveglio, si legge." },
+    f65115754: { icons: ["c79", "s24", "p195"], quote: "Ogni stella ha un nome. Scrivi il tuo." },
     f65123507: { icons: ["c79", "s24", "j2"], quote: "Il segno è stato letto: da qui in poi, la tua stella brilla." },
     f65123508: { icons: ["p195", "s38", "s35"], quote: "Le stelle stanno ancora decidendo." },
-    f65115755: { icons: ["c102", "p86", "c62"], quote: "Un volto per ogni stella. Prenota il tuo prima che qualcun altro lo reclami." },
-    f65115756: { icons: ["p128", "r67", "u84"], quote: "Rivali, amanti, alleati, Legami Stellari. Le stelle intrecciano i fili: tu cercali." },
-    f65123486: { icons: ["sol7", "s71", "j2"], quote: "Una cupola d’oro, un fuoco circondato dall’acqua e un divano rosso che nessuno osa toccare." },
-    f65123487: { icons: ["alf0", "u69", "p113"], quote: "Pietra bianca, luce obliqua e lezioni che non perdonano." },
-    f65123488: { icons: ["alf3", "i5", "b99"], quote: "Un cielo dipinto sul pavimento e un globo che cambia colore." },
-    f65123489: { icons: ["s26", "p47", "u51"], quote: "Ogni mattina la macchina calcola il tuo oroscopo. Ogni mattina qualcuno la maledice." },
-    f65123490: { icons: ["wit0", "wcr2", "r50"], quote: "Pozioni che fumano e scaffali che è meglio non rovesciare." },
-    f65123491: { icons: ["alf1", "s70", "v24"], quote: "Un maniero più che un ospedale: ritratti dorati e silenzi lunghi." },
-    f65123492: { icons: ["i28", "wat4", "alf6"], quote: "La mezzaluna di pietra: palestra, piscina e allenamenti che lasciano il segno." },
-    f65123493: { icons: ["i3", "s57", "p20"], quote: "Quattro piramidi, un pozzo al centro e l’Accademia intera sugli spalti." },
-    f65123494: { icons: ["v13", "v35", "i44"], quote: "Alberi che sussurrano e sentieri che non portano dove credi." },
+    f65115755: { icons: ["c102", "p86", "c62"], quote: "Due stelle non hanno mai lo stesso volto." },
+    f65115756: { icons: ["p128", "r67", "u84"], quote: "Nessuno brilla da solo." },
+    f65123486: { icons: ["sol7", "s71", "j2"], quote: "Tutte le strade del campus finiscono sotto la cupola." },
+    f65123487: { icons: ["alf0", "u69", "p113"], quote: "Qui si impara a non chiedere perché." },
+    f65123488: { icons: ["alf3", "i5", "b99"], quote: "Parla piano: i libri ascoltano." },
+    f65123489: { icons: ["s26", "p47", "u51"], quote: "Il cielo non mente. Chi lo legge, a volte sì." },
+    f65123490: { icons: ["wit0", "wcr2", "r50"], quote: "Mescola piano: le fiale ricordano." },
+    f65123491: { icons: ["alf1", "s70", "v24"], quote: "Ogni ferita racconta qualcosa. Qui la ascoltano." },
+    f65123492: { icons: ["i28", "wat4", "alf6"], quote: "Il corpo prima, la magia dopo." },
+    f65123493: { icons: ["i3", "s57", "p20"], quote: "Si vince in quattro, si perde da soli." },
+    f65123494: { icons: ["v13", "v35", "i44"], quote: "Se senti piangere, non rispondere." },
     f65123495: { icons: ["p12", "c31", "air6"], quote: "Nessuna gabbia regge il vento.", acc: "#C9D9EE" },
     f65123496: { icons: ["fir4", "r64", "fir5"], quote: "Chi brucia, brilla.", acc: "#EE8452" },
     f65123497: { icons: ["ear8", "v15", "ear1"], quote: "Le radici reggono il cielo.", acc: "#9CC27F" },
     f65123498: { icons: ["wat5", "u40", "wat8"], quote: "Sotto la superficie, tutto.", acc: "#6FA9EA" },
-    f65123499: { icons: ["era5", "b47", "c34"], quote: "Caffè, locali e fine settimana lontani dalle regole." },
-    f65123500: { icons: ["sol8", "s24", "sol4"], quote: "Ogni sorriso è una mossa." },
-    f65123501: { icons: ["era6", "wit2", "r8"], quote: "Qui la luna ha i denti." },
-    f65123502: { icons: ["dom2", "sol5", "u13"], quote: "Dalla Capitale Polare alla Baia di Skybour." },
-    f65123503: { icons: ["u77", "p1", "i36"], quote: "Il mondo specchio, senza magia." },
-    f65123504: { icons: ["wcr1", "s50", "o23"], quote: "Libri, serie, playlist, teorie e meme celesti." },
-    f65123505: { icons: ["wcr8", "i10", "s30"], quote: "Sfide, oroscopi impossibili e premi." },
-    f65123506: { icons: ["s62", "p50", "u75"], quote: "Storie finite, rilegate e consegnate alle stelle." },
+    f65123499: { icons: ["era5", "b47", "c34"], quote: "Il fine settimana comincia dove finisce il cancello." },
+    f65123500: { icons: ["sol8", "s24", "sol4"], quote: "Sotto i lampadari, i coltelli non si vedono." },
+    f65123501: { icons: ["era6", "wit2", "r8"], quote: "Scegli un clan, o un clan sceglierà te." },
+    f65123502: { icons: ["dom2", "sol5", "u13"], quote: "Il regno è più grande di quanto ti abbiano detto." },
+    f65123503: { icons: ["u77", "p1", "i36"], quote: "Laggiù nessuno guarda le stelle. Peccato." },
+    f65123504: { icons: ["wcr1", "s50", "o23"], quote: "Fuori dal personaggio, sotto lo stesso cielo." },
+    f65123505: { icons: ["wcr8", "i10", "s30"], quote: "Le stelle barano. Tu no." },
+    f65123506: { icons: ["s62", "p50", "u75"], quote: "Quello che è stato scritto, resta." },
   },
 };
 
@@ -6635,7 +6644,7 @@ var WG_CONFIG = {
       (cfg.seat || cfg.quote
         ? '<div class="wg-sec-meta">' +
           (cfg.seat ? "<span>Seggio \u00b7 " + esc(cfg.seat) + "</span>" : "") +
-          (cfg.quote ? "<em>" + esc(cfg.quote) + "</em>" : "") +
+          (cfg.quote && cfg.quote !== known.desc ? "<em>" + esc(cfg.quote) + "</em>" : "") +
           "</div>"
         : "") +
       '</div><div class="wg-sec-acts"></div>';
