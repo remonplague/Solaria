@@ -921,6 +921,10 @@ function olfPhoto(id, w) {
   return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=62&auto=format&fit=crop" : "";
 }
 var tcPhoto = olfPhoto;
+/* le fotografie delle sezioni (Unsplash): una sola, grande */
+function solPh(id, w) {
+  return "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=62&auto=format&fit=crop";
+}
 var WG_CONFIG = {
   fullBar: true,
   bark: false,
@@ -928,7 +932,7 @@ var WG_CONFIG = {
   title: "Solaria",
   absenceTopic: "",
   minChars: 0,
-  tagline: "Zodiac Academy · dove le stelle scelgono",
+  tagline: "Un regno accanto al nostro",
   banner: "",
   banners: [],
   nav: [
@@ -1018,50 +1022,51 @@ var WG_CONFIG = {
     ["Ambientazione", "Solaria nel 2026&ndash;2027, con personaggi originali. Ispirato a Zodiac Academy di Caroline Peckham e Susanne Valenti (contenuto fan, non ufficiale), con un tocco di Fate: The Winx Saga"],
     ["Sistema di gioco", "Sotto le Stelle, regolamento casalingo basato su Blades in the Dark (Forged in the Dark, licenza CC BY 3.0)"],
     ["Icone", "soeurdelune e darleygraphs (Tumblr)"],
-    ["Caratteri", "Italiana, Cormorant Garamond, EB Garamond, Josefin Sans, Pinyon Script e DM Mono (Google Fonts)"],
+    ["Fotografie", "Unsplash"],
+    ["Caratteri", "Instrument Serif, Manrope, Newsreader, Syncopate e DM Mono (Google Fonts)"],
     ["Piattaforma", "ForumFree"],
   ],
   /* gruppi di sezioni: sottotitolo e numero sull'insegna */
   catInfo: {
-    "il cancello": ["Dove ogni storia comincia", "I"],
-    "le effemeridi": ["Leggi, schede, volti e legami", "II"],
-    "zodiac academy": ["La migliore accademia di Solaria", "III"],
-    "le quattro case": ["Aria, Fuoco, Terra, Acqua", "IV"],
-    "il regno di solaria": ["Oltre il cancello di ferro", "V"],
-    "fuori dal cielo": ["Tra una stella e l’altra", "VI"],
+    "il cancello": ["Annunci, presentazioni e amici", "N° 01"],
+    "le effemeridi": ["Regole, schede, volti e legami", "N° 02"],
+    "zodiac academy": ["Il campus sopra Tucana, con l’Orbe al centro", "N° 03"],
+    "le quattro case": ["Aria, Fuoco, Terra, Acqua", "N° 04"],
+    "il regno di solaria": ["Oltre il cancello di ferro: citt\u00e0, corte, clan e il mondo mortale", "N° 05"],
+    "fuori dal cielo": ["Fuori dal personaggio", "N° 06"],
   },
-  /* sezioni: tre icone (Tumblr), una battuta, il colore per le Case */
+  /* sezioni: una fotografia, una battuta, il colore e l'Elemento per le Case */
   sections: {
-    f65083409: { icons: ["s48", "u65", "s38"], quote: "Quando il cielo ha qualcosa da dire, lo dice qui." },
-    f65115751: { icons: ["c32", "s45", "p124"], quote: "Ogni Fae ha un primo giorno. Il tuo comincia con un nome." },
-    f65115752: { icons: ["s56", "c68", "s49"], quote: "Altri cieli, la stessa notte." },
-    f65115753: { icons: ["p120", "s62", "b10"], quote: "Prima del Risveglio, si legge." },
-    f65115754: { icons: ["c79", "s24", "p195"], quote: "Ogni stella ha un nome. Scrivi il tuo." },
-    f65123507: { icons: ["c79", "s24", "j2"], quote: "Il segno è stato letto: da qui in poi, la tua stella brilla." },
-    f65123508: { icons: ["p195", "s38", "s35"], quote: "Le stelle stanno ancora decidendo." },
-    f65115755: { icons: ["c102", "p86", "c62"], quote: "Due stelle non hanno mai lo stesso volto." },
-    f65115756: { icons: ["p128", "r67", "u84"], quote: "Nessuno brilla da solo." },
-    f65123486: { icons: ["sol7", "s71", "j2"], quote: "Tutte le strade del campus finiscono sotto la cupola." },
-    f65123487: { icons: ["alf0", "u69", "p113"], quote: "Qui si impara a non chiedere perché." },
-    f65123488: { icons: ["alf3", "i5", "b99"], quote: "Parla piano: i libri ascoltano." },
-    f65123489: { icons: ["s26", "p47", "u51"], quote: "Il cielo non mente. Chi lo legge, a volte sì." },
-    f65123490: { icons: ["wit0", "wcr2", "r50"], quote: "Mescola piano: le fiale ricordano." },
-    f65123491: { icons: ["alf1", "s70", "v24"], quote: "Ogni ferita racconta qualcosa. Qui la ascoltano." },
-    f65123492: { icons: ["i28", "wat4", "alf6"], quote: "Il corpo prima, la magia dopo." },
-    f65123493: { icons: ["i3", "s57", "p20"], quote: "Si vince in quattro, si perde da soli." },
-    f65123494: { icons: ["v13", "v35", "i44"], quote: "Se senti piangere, non rispondere." },
-    f65123495: { icons: ["p12", "c31", "air6"], quote: "Nessuna gabbia regge il vento.", acc: "#C9D9EE" },
-    f65123496: { icons: ["fir4", "r64", "fir5"], quote: "Chi brucia, brilla.", acc: "#EE8452" },
-    f65123497: { icons: ["ear8", "v15", "ear1"], quote: "Le radici reggono il cielo.", acc: "#9CC27F" },
-    f65123498: { icons: ["wat5", "u40", "wat8"], quote: "Sotto la superficie, tutto.", acc: "#6FA9EA" },
-    f65123499: { icons: ["era5", "b47", "c34"], quote: "Il fine settimana comincia dove finisce il cancello." },
-    f65123500: { icons: ["sol8", "s24", "sol4"], quote: "Sotto i lampadari, i coltelli non si vedono." },
-    f65123501: { icons: ["era6", "wit2", "r8"], quote: "Scegli un clan, o un clan sceglierà te." },
-    f65123502: { icons: ["dom2", "sol5", "u13"], quote: "Il regno è più grande di quanto ti abbiano detto." },
-    f65123503: { icons: ["u77", "p1", "i36"], quote: "Laggiù nessuno guarda le stelle. Peccato." },
-    f65123504: { icons: ["wcr1", "s50", "o23"], quote: "Fuori dal personaggio, sotto lo stesso cielo." },
-    f65123505: { icons: ["wcr8", "i10", "s30"], quote: "Le stelle barano. Tu no." },
-    f65123506: { icons: ["s62", "p50", "u75"], quote: "Quello che è stato scritto, resta." },
+    f65083409: { img: solPh("1765448642340-0503bbba1c73"), quote: "Quando il cielo ha qualcosa da dire, lo dice qui." },
+    f65115751: { img: solPh("1543332164-6e82f355badc"), quote: "Ogni Fae ha un primo giorno. Il tuo comincia con un nome." },
+    f65115752: { img: solPh("1621275471769-e6aa344546d5"), quote: "Altri cieli, la stessa notte." },
+    f65115753: { img: solPh("1419640303358-44f0d27f48e7"), quote: "Prima del Risveglio, si legge." },
+    f65115754: { img: solPh("1768119997334-bc76e6f60e7d"), quote: "Ogni stella ha un nome. Scrivi il tuo." },
+    f65123507: { img: solPh("1768119997334-bc76e6f60e7d"), quote: "Il segno è stato letto: da qui in poi, la tua stella brilla." },
+    f65123508: { img: solPh("1768119997334-bc76e6f60e7d"), quote: "Le stelle stanno ancora decidendo." },
+    f65115755: { img: solPh("1744189578759-5103cc188897"), quote: "Due stelle non hanno mai lo stesso volto." },
+    f65115756: { img: solPh("1560815407-a4de6753e670"), quote: "Nessuno brilla da solo." },
+    f65123486: { img: solPh("1767570059803-4d2b6214641b"), quote: "Tutte le strade del campus finiscono sotto la cupola." },
+    f65123487: { img: solPh("1786666339568-1f251ca890b9"), quote: "Qui si impara a non chiedere perché." },
+    f65123488: { img: solPh("1587397070638-81d3cce10435"), quote: "Parla piano: i libri ascoltano." },
+    f65123489: { img: solPh("1727034394040-0377258a5791"), quote: "Il cielo non mente. Chi lo legge, a volte sì." },
+    f65123490: { img: solPh("1783056098759-486a958c6cbf"), quote: "Mescola piano: le fiale ricordano." },
+    f65123491: { img: solPh("1659633874076-82f57ba8b486"), quote: "Ogni ferita racconta qualcosa. Qui la ascoltano." },
+    f65123492: { img: solPh("1767667536883-e7705918f2ed"), quote: "Il corpo prima, la magia dopo." },
+    f65123493: { img: solPh("1679391029864-d46f366a456b"), quote: "Si vince in quattro, si perde da soli." },
+    f65123494: { img: solPh("1506452305024-9d3f02d1c9b5"), quote: "Se senti piangere, non rispondere." },
+    f65123495: { img: solPh("1660487061250-4b21d1835987"), kick: "Aria · Casa I", quote: "Nessuna gabbia regge il vento.", acc: "#C9D9EE" },
+    f65123496: { img: solPh("1571142191114-feec5c22f686"), kick: "Fuoco · Casa II", quote: "Chi brucia, brilla.", acc: "#EE8452" },
+    f65123497: { img: solPh("1759188534271-be7832eff679"), kick: "Terra · Casa III", quote: "Le radici reggono il cielo.", acc: "#9CC27F" },
+    f65123498: { img: solPh("1766499179537-3590e0a1c50c"), kick: "Acqua · Casa IV", quote: "Sotto la superficie, tutto.", acc: "#6FA9EA" },
+    f65123499: { img: solPh("1783584732212-f3228740c739"), quote: "Il fine settimana comincia dove finisce il cancello." },
+    f65123500: { img: solPh("1571534980863-05f4c9e55568"), quote: "Sotto i lampadari, i coltelli non si vedono." },
+    f65123501: { img: solPh("1791524579032-acad813abee9"), quote: "Scegli un clan, o un clan sceglierà te." },
+    f65123502: { img: solPh("1514969655361-1dbc3731d4cc"), quote: "Il regno è più grande di quanto ti abbiano detto." },
+    f65123503: { img: solPh("1685391691429-d1a2e354cc42"), quote: "Laggiù nessuno guarda le stelle. Peccato." },
+    f65123504: { img: solPh("1605472878388-32446ae9a869"), quote: "Fuori dal personaggio, sotto lo stesso cielo." },
+    f65123505: { img: solPh("1528870884180-5649b20f6435"), quote: "Le stelle barano. Tu no." },
+    f65123506: { img: solPh("1681301865120-7c74657dc01a"), quote: "Quello che è stato scritto, resta." },
   },
 };
 
@@ -3749,7 +3754,7 @@ var WG_CONFIG = {
       el.className = "wg-fn";
       el.style.zIndex = "99000";
       el.setAttribute("role", "dialog");
-      el.setAttribute("aria-label", "Cerca su Violent Little Things");
+      el.setAttribute("aria-label", "Cerca su Solaria");
       el.innerHTML =
         '<div class="wg-fn-back"></div><div class="wg-fn-box">' +
         '<div class="wg-fn-head">' +
@@ -4561,9 +4566,9 @@ var WG_CONFIG = {
       var a = d.createElement("aside");
       a.id = "al-cast";
       a.className = "al-cast";
-      a.setAttribute("aria-label", "I personaggi di Violent Little Things");
+      a.setAttribute("aria-label", "I personaggi di Solaria");
       a.innerHTML =
-        '<div class="al-side-head"><span>I personaggi di Violent Little Things</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-cast-body"><p class="al-muted">Caricamento…</p></div>';
+        '<div class="al-side-head"><span>I personaggi di Solaria</span><button type="button" class="al-side-x" aria-label="Chiudi">&times;</button></div><div class="al-cast-body"><p class="al-muted">Caricamento…</p></div>';
       d.body.appendChild(a);
       q(".al-side-x", a).addEventListener("click", function () {
         castToggle(false);
@@ -7234,7 +7239,7 @@ var WG_CONFIG = {
         (ava ? '<span class="av-pop-ava"><img src="' + esc(ava.getAttribute("src")) + '" alt=""></span>' : "") +
         '<span class="av-pop-seal" aria-hidden="true">' +
         info[0] +
-        '</span><div class="av-pop-tt"><small>Violent Little Things · ' +
+        '</span><div class="av-pop-tt"><small>Solaria · ' +
         esc(info[1]) +
         '</small><h2 id="av-pop-t">' +
         esc(who || info[1]) +
@@ -7652,7 +7657,7 @@ var WG_CONFIG = {
       MAXS = 8,
       MAXT = 12,
       KEY = "al-cal1",
-      CID = String(C.forumId || "1090762");
+      CID = String(C.forumId || "1084099");
     var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
       GG = ["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"],
       GW = ["domenica", "luned\u00ec", "marted\u00ec", "mercoled\u00ec", "gioved\u00ec", "venerd\u00ec", "sabato"];
@@ -9470,7 +9475,7 @@ var WG_CONFIG = {
           .join("") +
         '</select></div><p class="olf-pf-count"><b>' +
         list.length +
-        "</b> personaggi su Violent Little Things</p>" +
+        "</b> personaggi su Solaria</p>" +
         '<div class="olf-pf-grid">' +
         list
           .map(function (c) {
@@ -9644,7 +9649,7 @@ var WG_CONFIG = {
     '<circle class="so-dial-o" cx="20" cy="20" r="18.5"/><path class="so-dial-h" d="M3 20h34"/></svg>';
   function themeNames() {
     qa(".wg-theme-btn, .al-theme button, .al-theme a").forEach(function (b) {
-      var t = isDay() ? "Lascia scendere la notte (tema stellato)" : "Fai sorgere il sole (tema solare)";
+      var t = isDay() ? "Passa alla notte" : "Passa al giorno";
       b.setAttribute("title", t);
       b.setAttribute("aria-label", t);
       if (b.closest(".al-theme") && !b.querySelector(".so-dial")) b.innerHTML = DIAL;
@@ -9657,11 +9662,6 @@ var WG_CONFIG = {
     fx.className = "so-fx " + (toDay ? "is-dawn" : "is-dusk");
     fx.style.setProperty("--x", x + "px");
     fx.style.setProperty("--y", y + "px");
-    if (!toDay) {
-      var s = "";
-      for (var i = 0; i < 26; i++) s += '<i style="left:' + (Math.random() * 100).toFixed(1) + "%;top:" + (Math.random() * 70).toFixed(1) + "%;animation-delay:" + (Math.random() * 0.5).toFixed(2) + 's"></i>';
-      fx.innerHTML = s;
-    }
     B.appendChild(fx);
     setTimeout(function () {
       if (fx.parentNode) fx.parentNode.removeChild(fx);
@@ -9680,6 +9680,7 @@ var WG_CONFIG = {
 
   /* ---------- la volta celeste nella barra: la ruota dello zodiaco gira attorno al sole ---------- */
   function vault() {
+    return;
     var bar = q(".wg-topbar");
     if (!bar || q(".so-vault", bar)) return;
     var a = d.createElement("a");
@@ -9701,6 +9702,7 @@ var WG_CONFIG = {
 
   /* ---------- il cielo dietro le pagine: stelle che respirano, qualche stella cadente; di giorno, pulviscolo d'oro ---------- */
   function sky() {
+    return;
     if (q("canvas.so-skycv") || RM) return;
     var cv = d.createElement("canvas");
     cv.className = "so-skycv";
@@ -10012,22 +10014,18 @@ var WG_CONFIG = {
     var max = Math.max.apply(null, SL.HOUSES.map(function (h) {
       return pts[h.k] || 0;
     }).concat([1]));
+    var SEC = (window.WG_CONFIG && window.WG_CONFIG.sections) || {};
     box.innerHTML = SL.HOUSES.map(function (h, i) {
       var e = SL.EL[h.el],
-        p = pts[h.k] || 0;
+        p = pts[h.k] || 0,
+        im = (SEC["f" + h.f] || {}).img || "";
       return (
-        '<a class="so-house" href="/?f=' + h.f + '" data-k="' + h.k + '" style="--hc:' + h.c + ";--hc2:" + h.c2 + ";--hrgb:" + h.rgb + ";--i:" + i + '">' +
-        '<span class="so-house-frame" aria-hidden="true"></span>' +
-        '<span class="so-house-num">' + ["I", "II", "III", "IV"][i] + "</span>" +
-        '<span class="so-house-tri" aria-hidden="true">' + h.ic.map(function (k, j) {
-          return '<img src="' + esc(IC(k)) + '" alt="" loading="lazy" style="--j:' + j + '">';
-        }).join("") + "</span>" +
-        '<span class="so-house-crest">' + (window.SOL_ELG ? window.SOL_ELG(h.el) : "") + "</span>" +
-        '<span class="so-house-n"><small>' + esc(e.n) + "</small><b>" + esc(h.n.replace("Casa ", "")) + "</b></span>" +
+        '<a class="so-house" href="/?f=' + h.f + '" data-k="' + h.k + '" style="--hc:' + h.c + ";--hrgb:" + h.rgb + ";--i:" + i + (im ? ";--img:url(" + esc(im) + ")" : "") + '">' +
+        '<span class="so-house-ph" aria-hidden="true"></span>' +
+        '<span class="so-house-n"><small>' + esc(e.n) + " &middot; Casa " + ["I", "II", "III", "IV"][i] + "</small><b>" + esc(h.n.replace("Casa ", "")) + "</b></span>" +
         '<span class="so-house-m">' + esc(h.motto) + "</span>" +
-        '<span class="so-house-pts"><i style="--w:' + ((p / max) * 100).toFixed(0) + '%"></i><b>' + p + "</b><small>punti</small></span>" +
+        '<span class="so-house-pts"><b>' + p + "</b><small>punti</small><i style=\"--w:" + ((p / max) * 100).toFixed(0) + '%"></i></span>' +
         '<span class="so-house-stu"><b data-sol-hn="' + h.k + '">0</b> studenti</span>' +
-        '<span class="so-house-more"><em>' + esc(h.where) + "</em></span>" +
         "</a>"
       );
     }).join("");
@@ -10095,31 +10093,25 @@ var WG_CONFIG = {
     });
   }
 
-  /* ---------- le sezioni: tre icone come una vetrata, e nella pagina della sezione un trittico ---------- */
+  /* ---------- le sezioni: la fotografia la mette il motore; qui l'etichetta delle Case e la foto grande in testata ---------- */
+  function big(u, w) {
+    return String(u || "").replace(/([?&]w=)\d+/, "$1" + w);
+  }
   function cards() {
     var S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {};
     qa("li.wg-card").forEach(function (li) {
-      if (q(".so-tri", li)) return;
       var cfg = S[li.id] || {};
-      if (!cfg.icons) return;
-      var t = d.createElement("div");
-      t.className = "so-tri";
-      t.setAttribute("aria-hidden", "true");
-      t.innerHTML = cfg.icons
-        .map(function (k, j) {
-          return '<span style="--j:' + j + '"><img src="' + esc(IC(k)) + '" alt="" loading="lazy"></span>';
-        })
-        .join("");
-      li.insertBefore(t, li.firstChild);
-      li.classList.add("so-has-tri");
-      li.style.setProperty("--bg", 'url("' + IC(cfg.icons[0]) + '")');
-      if (cfg.quote && !q(".so-q", li)) {
+      if (cfg.kick && !q(".so-card-k", li)) {
         var top = q(".wg-card-top", li);
-        if (top) top.insertAdjacentHTML("beforeend", '<p class="so-q">' + esc(cfg.quote) + "</p>");
+        if (top) top.insertAdjacentHTML("afterbegin", '<p class="so-card-k">' + esc(cfg.kick) + "</p>");
+      }
+      if (cfg.img && li.id === "f65123499" && !li.getAttribute("data-big")) {
+        li.setAttribute("data-big", "1");
+        li.style.setProperty("--img", 'url("' + big(cfg.img, 1400) + '")');
       }
     });
     var head = q(".wg-sec-head");
-    if (head && !q(".so-tri", head)) {
+    if (head && !head.getAttribute("data-big")) {
       var f = (location.search.match(/[?&]f=(\d+)/) || [])[1] || "";
       var cfg = S["f" + f];
       if (!cfg && B.id === "topic") {
@@ -10128,17 +10120,29 @@ var WG_CONFIG = {
           if (m && S["f" + m[1]]) cfg = S["f" + m[1]];
         });
       }
-      if (cfg && cfg.icons) {
-        head.classList.add("so-has-tri");
-        head.style.setProperty("--bg", 'url("' + IC(cfg.icons[0]) + '")');
-        head.insertAdjacentHTML(
-          "beforeend",
-          '<div class="so-tri is-head" aria-hidden="true">' + cfg.icons.map(function (k, j) {
-            return '<span style="--j:' + j + '"><img src="' + esc(IC(k)) + '" alt=""></span>';
-          }).join("") + "</div>",
-        );
+      if (cfg && cfg.img) {
+        head.setAttribute("data-big", "1");
+        head.classList.add("has-img");
+        head.style.setProperty("--img", 'url("' + big(cfg.img, 2000) + '")');
       }
     }
+  }
+
+  /* ---------- l'ora a Tucana, al centro della barra ---------- */
+  function clock() {
+    var bar = q(".wg-topbar");
+    if (!bar || q(".so-clock", bar)) return;
+    var c = d.createElement("div");
+    c.className = "so-clock";
+    c.setAttribute("aria-hidden", "true");
+    bar.appendChild(c);
+    function tick() {
+      var n = new Date(),
+        ph = SL.moonPhase ? SL.moonPhase(n.getTime()) : null;
+      c.innerHTML = "<span>Tucana</span><i></i><b>" + ("0" + n.getHours()).slice(-2) + ":" + ("0" + n.getMinutes()).slice(-2) + "</b><i></i><span>" + GIORNI[n.getDay()].slice(0, 3) + " " + n.getDate() + " " + (MESI[n.getMonth()] || "").slice(0, 3) + "</span>" + (ph ? "<i></i><span>" + esc(ph.n) + "</span>" : "");
+    }
+    tick();
+    setInterval(tick, 20000);
   }
 
   /* nelle discussioni di gioco il testo diventa racconto */
@@ -10150,14 +10154,14 @@ var WG_CONFIG = {
   }
   /* in fondo a ogni pagina: una frase diversa a ogni visita */
   var FRASI = [
-    "Le stelle non obbligano. Inclinano.",
     "A Solaria il potere non si chiede: si dimostra.",
-    "Ogni Fae nasce sotto un cielo. Pochi imparano a leggerlo.",
-    "La luna non giudica chi corre sotto di lei. Il Consiglio sì.",
-    "Il fuoco della Fenice nasce dal Sole. Come le leggende.",
-    "Le stelle hanno già deciso. Tu puoi ancora sorprenderle.",
-    "Nella Biblioteca di Venere c’è un libro per ogni segreto. Tranne il tuo.",
-  ];
+    "Tucana non dorme. Ascolta.",
+    "Le stelle non obbligano. Inclinano.",
+    "Al Palazzo ogni sorriso è una mossa.",
+    "Il regno accanto al nostro ha le stesse strade. E altre regole.",
+    "Ad Alestria la luna piena ha i denti.",
+    "Nessuno ti dirà chi comanda davvero. Guarda chi si alza per ultimo.",
+  ]
   function foot() {
     var q0 = q(".so-foot q");
     if (!q0 || q0.getAttribute("data-on")) return;
@@ -10209,7 +10213,7 @@ var WG_CONFIG = {
   function decorate() {
     gameTopic();
     themeNames();
-    vault();
+    clock();
     foot();
     stamps();
     cards();
@@ -10218,7 +10222,6 @@ var WG_CONFIG = {
     prestavolti();
     if (B.id !== "board") return;
     icons();
-    heroWheel();
     ephemeris();
     horoTicker();
     cup();
@@ -10582,8 +10585,8 @@ var WG_CONFIG = {
   "use strict";
   var d = document,
     H = d.documentElement,
-    CID = "1089935",
-    HOME = "https://violentlittlethings.forumfree.it",
+    CID = "1084099",
+    HOME = "https://solariaprove.forumfree.it",
     MSG = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + CID,
     NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + CID,
     framed = false;
@@ -11328,6 +11331,542 @@ var WG_CONFIG = {
         return "<span>" + esc(c) + "</span>";
       }).join("") + "</p>";
     return "";
+  };
+})();
+
+/* =====================================================================
+   SOLARIA - l'Atlas
+   Il telefono dei Fae e' il menu di tutto il forum: un pulsante nella barra (o Alt+A)
+   apre lo smartphone davanti alla pagina sfocata. Schermata di blocco con l'ora di Tucana
+   e l'oroscopo; poi le app: Sussurri (la chat) e Posta (i messaggi privati) si aprono
+   dentro lo schermo, Luoghi e Oroscopo sono pagine del telefono, il resto apre le
+   finestre del forum. Le voci del menu originale restano nella barra, invisibili.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    H = d.documentElement,
+    B = d.body;
+  var framed = true;
+  try {
+    framed = window.self !== window.top;
+  } catch (e) {}
+  if (framed) return;
+  var SL = window.SOL || {};
+  var HOME = "https://solariaprove.forumfree.it",
+    ROOT = /^msg\./i.test(location.hostname) ? HOME : "",
+    CID = "1084099",
+    MSG_IN = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + CID,
+    MSG_NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + CID;
+  var MESI = SL.MESI || ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"],
+    GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
+  function q(s, r) {
+    return (r || d).querySelector(s);
+  }
+  function qa(s, r) {
+    return Array.prototype.slice.call((r || d).querySelectorAll(s));
+  }
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function pad(n) {
+    return ("0" + n).slice(-2);
+  }
+  function sym(s) {
+    return s ? s.sym + "︎" : "";
+  }
+  function store(k, v) {
+    try {
+      if (v === undefined) return sessionStorage.getItem("sol:" + k);
+      sessionStorage.setItem("sol:" + k, v);
+    } catch (e) {}
+    return null;
+  }
+
+  /* ---------- le icone delle app: linee sottili ---------- */
+  var P = {
+    chat: "M4 5h16v11H9l-5 4zM8 9h8M8 12h5",
+    mail: "M3 6h18v12H3zM3 7l9 6 9-6",
+    bell: "M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0",
+    hour: "M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9",
+    pin: "M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12zM12 11.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z",
+    star: "M12 3l2.4 6.1L21 10l-5 4.3 1.6 6.7L12 17.6 6.4 21 8 14.3 3 10l6.6-.9z",
+    book: "M4 5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0-2 2zM4 19V5M8 7h8",
+    scroll: "M7 3h11v15a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-1h11v1a3 3 0 0 0 3 3M7 3a3 3 0 0 0-3 3v1h3M10 8h5M10 12h5",
+    news: "M4 5h13v14H6a2 2 0 0 1-2-2zM17 9h3v8a2 2 0 0 1-2 2M7 9h7M7 12h7M7 15h4",
+    eye: "M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z",
+    list: "M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01",
+    search: "M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20 20l-4-4",
+    user: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0",
+    swap: "M7 7h13l-4-4M17 17H4l4 4",
+    users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M17 3.5a4 4 0 0 1 0 7.5M22 21a7 7 0 0 0-4-6.3",
+    gear: "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
+    home: "M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z",
+    moon: "M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z",
+    phone: "M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM10.5 5h3M11 18.5h2",
+    back: "M15 5l-7 7 7 7",
+    plus: "M12 5v14M5 12h14",
+    out: "M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 16l4-4-4-4M14 12H3",
+    reload: "M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7",
+    ext: "M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5",
+    crown: "M4 17.5 3 7.5l5 4 4-7 4 7 5-4-1 10zM4 20.5h16",
+  };
+  function ico(k) {
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (P[k] || P.star) + '"/></svg>';
+  }
+
+  /* ---------- le app ---------- */
+  var APPS = [
+    ["chat", "Sussurri", "chat", "#d6b06c"],
+    ["posta", "Posta", "mail", "#9fb4d6"],
+    ["notif", "Notifiche", "bell", "#e08b6a"],
+    ["turno", "Tocca a te", "hour", "#e4c48c"],
+    ["luoghi", "Luoghi", "pin", "#86b06a"],
+    ["oroscopo", "Oroscopo", "star", "#e4c48c"],
+    ["libro", "Libro", "book", "#d8d4cb"],
+    ["registro", "Registro", "scroll", "#d8d4cb"],
+    ["disc", "Discussioni", "news", "#b49ad0"],
+    ["oss", "Osservatorio", "eye", "#9fb4d6"],
+    ["profilo", "Profilo", "user", "#d48c9b"],
+    ["who", "Gioca come", "swap", "#d6b06c"],
+    ["utenti", "Utenti", "users", "#bcb7ac"],
+    ["cerca", "Cerca", "search", "#bcb7ac"],
+    ["bacheca", "Bacheca", "crown", "#e4c48c"],
+    ["home", "Home", "home", "#d8d4cb"],
+  ];
+  var DOCK = [
+    ["chat", "Sussurri", "chat", "#d6b06c"],
+    ["posta", "Posta", "mail", "#9fb4d6"],
+    ["luoghi", "Luoghi", "pin", "#86b06a"],
+    ["set", "Impostazioni", "gear", "#bcb7ac"],
+  ];
+  var LINKS = {
+    libro: "/?f=65115753",
+    registro: "/?f=65115754",
+    oss: "/?sol=firmamento",
+    bacheca: "/?f=65083409",
+    home: "/",
+  };
+  var FRAMES = {
+    chat: { t: "Sussurri", s: "la chat di Solaria · la leggono tutti", url: HOME + "/?olf=falo", acts: [["reload", "reload", "Aggiorna"]] },
+    posta: {
+      t: "Posta",
+      s: "messaggi privati",
+      url: MSG_IN,
+      acts: [
+        ["new", "plus", "Nuovo messaggio"],
+        ["inbox", "list", "In arrivo"],
+        ["full", "ext", "Apri la Posta completa"],
+      ],
+    },
+  };
+  /* i luoghi del forum, per gruppo */
+  var PLACES = [
+    ["Il Cancello", [["Bacheca delle Stelle", 65083409], ["Presentazioni", 65115751], ["Costellazioni amiche", 65115752]]],
+    ["Le Effemeridi", [["Il Libro delle Stelle", 65115753], ["Il Registro", 65115754], ["Prestavolti", 65115755], ["Legami e richieste", 65115756]]],
+    ["Zodiac Academy", [["L'Orbe", 65123486], ["Jupiter Hall", 65123487], ["Biblioteca di Venere", 65123488], ["L'Osservatorio", 65123489], ["Laboratori di Marte", 65123490], ["Infermeria di Urano", 65123491], ["Lunar Leisure", 65123492], ["Lo Stadio di Pitball", 65123493], ["Il Bosco dei Lamenti", 65123494]]],
+    ["Le Quattro Case", [["Casa Aer", 65123495], ["Casa Ignis", 65123496], ["Casa Terra", 65123497], ["Casa Aqua", 65123498]]],
+    ["Il Regno di Solaria", [["Tucana", 65123499], ["Il Palazzo delle Anime", 65123500], ["Alestria", 65123501], ["Le Terre di Solaria", 65123502], ["Il Regno Mortale", 65123503]]],
+    ["Fuori dal cielo", [["Chiacchiere sotto le stelle", 65123504], ["Giochi e contest", 65123505], ["Giocate concluse", 65123506]]],
+  ];
+
+  function orig(sel) {
+    return q(".wg-topbar " + sel) || q(sel);
+  }
+  function num(el) {
+    var m = el ? String(el.textContent || "").match(/\d+/) : null;
+    return m ? +m[0] : 0;
+  }
+  function me() {
+    var who = orig(".olf-who-t b"),
+      pic = orig(".olf-who-pic img"),
+      nick = orig(".nick"),
+      av = orig(".avatar img");
+    var n = who && who.textContent.trim() && who.textContent.trim() !== "…" ? who.textContent.trim() : nick ? nick.textContent.trim() : "";
+    return { name: n, pic: (pic && pic.getAttribute("src")) || (av && av.getAttribute("src")) || "", nick: nick ? nick.textContent.trim() : "" };
+  }
+  function greet(h) {
+    return h < 6 ? "Notte fonda" : h < 13 ? "Buongiorno" : h < 18 ? "Buon pomeriggio" : "Buonasera";
+  }
+
+  var built = false,
+    box,
+    btn,
+    cur = "",
+    timer = 0;
+
+  function build() {
+    if (built || q("#so-atlas") || B.classList.contains("guest")) return;
+    var bar = q(".wg-topbar");
+    if (!bar) return;
+    built = true;
+    H.classList.add("so-atlas");
+    /* il pulsante nella barra */
+    btn = d.createElement("button");
+    btn.type = "button";
+    btn.id = "so-atlas-btn";
+    btn.className = "so-atlas-btn";
+    btn.setAttribute("aria-haspopup", "dialog");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Apri l'Atlas: il menu di Solaria (Alt+A)");
+    btn.innerHTML = '<span class="sab-ic">' + ico("phone") + '</span><span class="sab-t">Atlas</span><em class="sab-n" hidden>0</em><span class="sab-av"></span>';
+    bar.appendChild(btn);
+
+    var grid = APPS.map(function (a) {
+      return appBtn(a);
+    }).join("");
+    var dock = DOCK.map(function (a) {
+      return appBtn(a, true);
+    }).join("");
+    box = d.createElement("div");
+    box.id = "so-atlas";
+    box.hidden = true;
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "Atlas");
+    box.innerHTML =
+      '<div class="sa-veil" data-close="1"></div>' +
+      '<div class="sa-phone"><span class="sa-btn-l" aria-hidden="true"></span><span class="sa-btn-r" aria-hidden="true"></span><div class="sa-screen" data-v="home">' +
+      '<div class="sa-wall" aria-hidden="true"></div>' +
+      '<p class="sa-st"><b class="sa-time">--:--</b><span class="sa-isl" aria-hidden="true"></span><span class="sa-sig" aria-hidden="true"><i></i><i></i><i></i><i></i><em></em></span></p>' +
+      /* blocco */
+      '<section class="sa-v sa-lock" data-view="lock"><p class="sa-l-d"></p><p class="sa-l-t"></p><div class="sa-l-w"></div><div class="sa-l-n"></div><button type="button" class="sa-unl" data-go="home"><span></span>Tocca per aprire</button></section>' +
+      /* home */
+      '<section class="sa-v sa-home" data-view="home"><header class="sa-hi"><span class="sa-hi-av"></span><span class="sa-hi-t"><small></small><b></b></span><button type="button" class="sa-hi-sw" data-app="who">' + ico("swap") + "<span>Cambia</span></button></header>" +
+      '<div class="sa-wid"></div><div class="sa-grid">' + grid + '</div><nav class="sa-dock">' + dock + "</nav></section>" +
+      /* app */
+      '<section class="sa-v sa-app" data-view="app"><header class="sa-ah"><button type="button" class="sa-back" data-go="home" aria-label="Indietro">' + ico("back") + '</button><span class="sa-at"><b></b><small></small></span><span class="sa-acts"></span></header><div class="sa-body"></div></section>' +
+      '<button type="button" class="sa-bar" data-go="home" aria-label="Torna alla home dell\'Atlas"></button>' +
+      "</div></div>";
+    B.appendChild(box);
+
+    btn.addEventListener("click", function () {
+      open(box.hidden);
+    });
+    box.addEventListener("click", onClick);
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && box && !box.hidden) {
+        e.preventDefault();
+        open(false);
+      }
+      if (e.altKey && !e.ctrlKey && !e.metaKey && (e.key === "a" || e.key === "A" || e.code === "KeyA")) {
+        e.preventDefault();
+        open(box.hidden);
+      }
+    });
+    tick();
+    timer = setInterval(tick, 15000);
+  }
+  function appBtn(a, isDock) {
+    return '<button type="button" class="sa-ap" data-app="' + a[0] + '" style="--c:' + a[3] + '"><i>' + ico(a[2]) + '<em class="sa-n" hidden>0</em></i>' + (isDock ? "" : "<span>" + esc(a[1]) + "</span>") + "</button>";
+  }
+
+  /* ---------- l'ora, i numeri delle novita', chi sei ---------- */
+  function tick() {
+    var n = new Date(),
+      hm = pad(n.getHours()) + ":" + pad(n.getMinutes());
+    qa(".sa-time", box).forEach(function (x) {
+      x.textContent = hm;
+    });
+    var tot = 0;
+    [["posta", "li.av-m-msg > a"], ["notif", "a[title=Notifiche]"], ["turno", ".al-tt-btn"]].forEach(function (x) {
+      var c = num(orig(x[1]));
+      qa('.sa-ap[data-app="' + x[0] + '"] .sa-n', box).forEach(function (bd) {
+        bd.hidden = !c;
+        bd.textContent = c;
+      });
+      if (x[0] !== "turno") tot += c;
+    });
+    var em = q(".sab-n", btn);
+    em.hidden = !tot;
+    em.textContent = tot;
+    btn.classList.toggle("has-new", tot > 0);
+    var m = me(),
+      av = q(".sab-av", btn);
+    av.innerHTML = m.pic ? '<img src="' + esc(m.pic) + '" alt="">' : "<i>" + esc((m.name || "?").charAt(0)) + "</i>";
+  }
+  function lockScreen() {
+    var n = new Date();
+    q(".sa-l-d", box).textContent = GIORNI[n.getDay()] + " " + n.getDate() + " " + MESI[n.getMonth()];
+    q(".sa-l-t", box).textContent = pad(n.getHours()) + ":" + pad(n.getMinutes());
+    var w = q(".sa-l-w", box);
+    if (SL.horoscope && SL.sunSign) {
+      var s = mySign(),
+        h = SL.horoscope(s, n);
+      w.innerHTML = '<p class="sa-wk"><span>' + sym(s) + "</span>Oroscopo &middot; " + esc(s.n) + "</p><p>" + esc(h.text) + "</p>";
+    }
+    var msg = num(orig("li.av-m-msg > a")),
+      nt = num(orig("a[title=Notifiche]")),
+      tt = num(orig(".al-tt-btn")),
+      l = [];
+    if (msg) l.push('<p class="sa-nf" data-app="posta"><i>' + ico("mail") + "</i><span><b>Posta</b>" + msg + (msg === 1 ? " messaggio nuovo" : " messaggi nuovi") + "</span></p>");
+    if (nt) l.push('<p class="sa-nf" data-app="notif"><i>' + ico("bell") + "</i><span><b>Notifiche</b>" + nt + (nt === 1 ? " novità" : " novità") + "</span></p>");
+    if (tt) l.push('<p class="sa-nf" data-app="turno"><i>' + ico("hour") + "</i><span><b>Tocca a te</b>" + tt + (tt === 1 ? " giocata ti aspetta" : " giocate ti aspettano") + "</span></p>");
+    q(".sa-l-n", box).innerHTML = l.join("");
+  }
+  function mySign() {
+    var k = store("atlas-sign");
+    var all = SL.SIGNS || [];
+    for (var i = 0; i < all.length; i++) if (all[i].k === k) return all[i];
+    return SL.sunSign(Date.now());
+  }
+  function homeScreen() {
+    var n = new Date(),
+      m = me();
+    q(".sa-hi-t small", box).textContent = greet(n.getHours());
+    q(".sa-hi-t b", box).textContent = m.name || "Fae senza nome";
+    q(".sa-hi-av", box).innerHTML = m.pic ? '<img src="' + esc(m.pic) + '" alt="">' : "<i>" + esc((m.name || "?").charAt(0)) + "</i>";
+    var w = q(".sa-wid", box),
+      t = n.getTime();
+    if (!SL.moonPhase) return;
+    var ph = SL.moonPhase(t),
+      ss = SL.sunSign(t),
+      tm = SL.term ? SL.term(n) : ["", ""],
+      full = SL.nextFull ? Math.ceil((SL.nextFull(t) - n) / 864e5) : 0,
+      s = mySign(),
+      h = SL.horoscope(s, n);
+    w.innerHTML =
+      '<button type="button" class="sa-w is-sky" data-app="oss"><span class="sa-wk">Stanotte</span>' + (window.SOL_MOON ? window.SOL_MOON(ph, "is-w") : "") + "<b>" + esc(ph.n) + "</b><small>Sole in " + esc(ss.n) + " &middot; luna piena " + (ph.k === "piena" ? "stanotte" : full <= 1 ? "domani" : "tra " + full + " giorni") + "</small></button>" +
+      '<button type="button" class="sa-w is-horo" data-app="oroscopo"><span class="sa-wk">' + sym(s) + " " + esc(s.n) + "</span><b>" + esc(h.good.n) + "</b><small>stella favorevole di oggi</small><em>" + esc(tm[0]) + "</em></button>";
+  }
+
+  /* ---------- aprire, chiudere, cambiare schermata ---------- */
+  function view(v) {
+    q(".sa-screen", box).setAttribute("data-v", v);
+    if (v === "lock") lockScreen();
+    if (v === "home") {
+      homeScreen();
+      cur = "";
+    }
+  }
+  function open(on) {
+    if (!box) return;
+    if (on) {
+      box.hidden = false;
+      H.classList.add("so-atlas-open");
+      tick();
+      view(store("atlas-open") ? "home" : "lock");
+      requestAnimationFrame(function () {
+        box.classList.add("is-on");
+      });
+      var f = q(store("atlas-open") ? ".sa-ap" : ".sa-unl", box);
+      if (f)
+        setTimeout(function () {
+          f.focus();
+        }, 80);
+    } else {
+      box.classList.remove("is-on");
+      H.classList.remove("so-atlas-open");
+      setTimeout(function () {
+        if (!box.classList.contains("is-on")) box.hidden = true;
+      }, 320);
+      btn.focus();
+    }
+    btn.setAttribute("aria-expanded", String(on));
+  }
+  function later(fn) {
+    open(false);
+    setTimeout(fn, 120);
+  }
+  function go(href) {
+    location.href = ROOT + href;
+  }
+
+  /* ---------- le schermate interne ---------- */
+  function appView(title, sub, body, acts) {
+    view("app");
+    q(".sa-at b", box).textContent = title;
+    q(".sa-at small", box).textContent = sub || "";
+    q(".sa-acts", box).innerHTML = (acts || [])
+      .map(function (a) {
+        return '<button type="button" data-act="' + a[0] + '" title="' + esc(a[2]) + '" aria-label="' + esc(a[2]) + '">' + ico(a[1]) + "</button>";
+      })
+      .join("");
+    var b = q(".sa-body", box);
+    qa("iframe", b).forEach(function (f) {
+      f.hidden = true;
+    });
+    qa(".sa-page", b).forEach(function (p) {
+      p.parentNode.removeChild(p);
+    });
+    b.classList.remove("is-wait");
+    if (body) b.insertAdjacentHTML("beforeend", '<div class="sa-page">' + body + "</div>");
+  }
+  function frame(k) {
+    var A = FRAMES[k];
+    cur = k;
+    appView(A.t, A.s, "", A.acts);
+    var b = q(".sa-body", box),
+      f = q('iframe[data-k="' + k + '"]', b);
+    if (f) {
+      f.hidden = false;
+      return;
+    }
+    f = d.createElement("iframe");
+    f.name = "sol-atlas-" + k;
+    f.setAttribute("data-k", k);
+    f.title = A.t;
+    b.classList.add("is-wait");
+    f.addEventListener("load", function () {
+      b.classList.remove("is-wait");
+    });
+    f.src = A.url;
+    b.appendChild(f);
+  }
+  function act(a) {
+    var f = q('.sa-body iframe[data-k="' + cur + '"]', box);
+    if (a === "full") return (location.href = MSG_IN);
+    if (!f) return;
+    q(".sa-body", box).classList.add("is-wait");
+    if (a === "new") f.src = MSG_NEW;
+    else if (a === "inbox") f.src = MSG_IN;
+    else f.src = FRAMES[cur].url;
+  }
+  function places() {
+    var S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {};
+    var h = PLACES.map(function (g) {
+      return (
+        '<p class="sa-gh">' + esc(g[0]) + "</p><ul class=\"sa-pl\">" +
+        g[1]
+          .map(function (s) {
+            var c = S["f" + s[1]] || {},
+              im = c.img ? String(c.img).replace(/([?&]w=)\d+/, "$1200") : "";
+            return '<li><a href="' + ROOT + "/?f=" + s[1] + '"><span class="sa-pl-i"' + (im ? ' style="background-image:url(' + esc(im) + ')"' : "") + '></span><span><b>' + esc(s[0]) + "</b>" + (c.quote ? "<small>" + esc(c.quote) + "</small>" : "") + "</span></a></li>";
+          })
+          .join("") +
+        "</ul>"
+      );
+    }).join("");
+    appView("Luoghi", "tutto il forum, a portata di dito", h);
+  }
+  function horo(k) {
+    if (!SL.SIGNS) return;
+    if (k) store("atlas-sign", k);
+    var s = mySign(),
+      n = new Date(),
+      h = SL.horoscope(s, n),
+      e = SL.EL[s.el] || {};
+    var chips = SL.SIGNS.map(function (x) {
+      return '<button type="button" data-sign="' + x.k + '"' + (x.k === s.k ? ' aria-pressed="true"' : "") + ' title="' + esc(x.n) + '">' + sym(x) + "</button>";
+    }).join("");
+    function st(v) {
+      var o = "";
+      for (var i = 1; i <= 5; i++) o += '<i class="' + (i <= v ? "on" : "") + '"></i>';
+      return o;
+    }
+    var body =
+      '<div class="sa-hz">' + chips + "</div>" +
+      '<div class="sa-ho" style="--ec:' + (e.c || "#d6b06c") + '"><p class="sa-ho-g">' + sym(s) + '</p><p class="sa-ho-n">' + esc(s.n) + "<small>" + esc(e.n || "") + " &middot; " + esc(s.ruler || "") + "</small></p>" +
+      '<p class="sa-ho-t">' + esc(h.text) + "</p>" +
+      '<dl class="sa-ho-m"><div><dt>Fortuna</dt><dd>' + st(h.luck) + "</dd></div><div><dt>Amore</dt><dd>" + st(h.love) + "</dd></div><div><dt>Potere</dt><dd>" + st(h.power) + "</dd></div></dl>" +
+      '<p class="sa-ho-f"><span><b>Favorevole</b>' + esc(h.good.n) + "</span><span><b>Avversa</b>" + esc(h.bad.n) + "</span><span><b>Colore</b>" + esc(h.color) + "</span><span><b>Numero</b>" + h.num + "</span></p></div>" +
+      '<a class="sa-more" href="' + ROOT + '/?sol=firmamento">Apri l’Osservatorio</a>';
+    appView("Oroscopo", "dall’Osservatorio · " + GIORNI[n.getDay()] + " " + n.getDate() + " " + MESI[n.getMonth()], body);
+  }
+  function menuList(title, sub, sel, extra) {
+    var items = qa(sel)
+      .map(function (a) {
+        var t = (a.textContent || "").replace(/\s+/g, " ").trim(),
+          href = a.getAttribute("href") || "";
+        if (!t || !href || href === "#" || /^javascript:/i.test(href)) return "";
+        return '<li><a href="' + esc(href) + '"' + (a.target === "_blank" ? ' target="_blank" rel="noopener"' : "") + "><span><b>" + esc(t) + "</b></span><i>" + ico("back") + "</i></a></li>";
+      })
+      .filter(Boolean);
+    appView(title, sub, (extra || "") + (items.length ? '<ul class="sa-ls">' + items.join("") + "</ul>" : '<p class="sa-empty">Niente da mostrare.</p>'));
+  }
+  function settings() {
+    var day = H.classList.contains("wg-light");
+    var ex =
+      '<div class="sa-set"><button type="button" class="sa-tg" data-act="tema" aria-pressed="' + String(day) + '"><span><b>Giorno</b><small>la luce del mattino</small></span><i></i></button></div>';
+    var sel = ".wg-topbar li.av-m-account > ul a, .wg-topbar li.av-m-admin > ul a, .wg-topbar li.av-m-ff > ul a";
+    menuList("Impostazioni", "account, aspetto e ForumFree", sel, ex + '<p class="sa-gh">Account e forum</p>');
+  }
+
+  function onClick(e) {
+    var t = e.target;
+    if (t.closest("[data-close]")) return open(false);
+    var g = t.closest("[data-go]");
+    if (g) {
+      if (g.getAttribute("data-go") === "home") store("atlas-open", "1");
+      return view(g.getAttribute("data-go"));
+    }
+    var sg = t.closest("[data-sign]");
+    if (sg) return horo(sg.getAttribute("data-sign"));
+    var ac = t.closest("[data-act]");
+    if (ac) {
+      var a = ac.getAttribute("data-act");
+      if (a === "tema") {
+        var o = orig(".al-theme button");
+        if (o) o.click();
+        setTimeout(function () {
+          ac.setAttribute("aria-pressed", String(H.classList.contains("wg-light")));
+        }, 60);
+        return;
+      }
+      return act(a);
+    }
+    var ap = t.closest("[data-app]");
+    if (!ap) return;
+    e.preventDefault();
+    var k = ap.getAttribute("data-app"),
+      o2;
+    store("atlas-open", "1");
+    if (FRAMES[k]) return frame(k);
+    if (LINKS[k]) return later(function () {
+      go(LINKS[k]);
+    });
+    if (k === "luoghi") return places();
+    if (k === "oroscopo") return horo();
+    if (k === "set") return settings();
+    if (k === "disc") return menuList("Discussioni", "quello che si muove nel forum", ".wg-topbar li.av-m-disc > ul a");
+    if (k === "utenti") return menuList("Utenti", "chi c'è e chi c'è stato", ".wg-topbar li.av-m-users > ul a");
+    if (k === "cerca")
+      return later(function () {
+        d.dispatchEvent(new KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true }));
+      });
+    if (k === "profilo")
+      return later(function () {
+        (o2 = q("#al-side-tab")) && o2.click();
+      });
+    var map = { notif: "a[title=Notifiche]", turno: ".al-tt-btn", who: ".olf-who-btn" };
+    if (map[k])
+      later(function () {
+        (o2 = orig(map[k])) && o2.click();
+      });
+  }
+
+  /* ---------- avvio: quando il motore ha costruito la barra ---------- */
+  function boot() {
+    try {
+      build();
+    } catch (e) {
+      H.classList.remove("so-atlas");
+    }
+  }
+  function run(W) {
+    W.after = W.after || [];
+    W.after.push(boot);
+  }
+  if (window.WG && window.WG.ready) run(window.WG);
+  else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
+  var tries = 0;
+  (function wait() {
+    boot();
+    if (!built && tries++ < 40) setTimeout(wait, 250);
+    if (!built && tries >= 40) H.classList.remove("so-atlas");
+  })();
+  window.SOL_ATLAS = {
+    open: function () {
+      open(true);
+    },
+    app: function (k) {
+      open(true);
+      store("atlas-open", "1");
+      var b = q('[data-app="' + k + '"]', box);
+      if (b) b.click();
+    },
   };
 })();
 
