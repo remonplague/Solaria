@@ -5499,7 +5499,8 @@ html.wg-light .sh-mist i{background:radial-gradient(ellipse 50% 50% at 50% 50%, 
 .sh-cur{left:0!important; top:0!important; width:320px!important; height:320px!important; margin:-160px 0 0 -160px; border-radius:50%; background:radial-gradient(circle, color-mix(in srgb, var(--sh-el) 30%, transparent), transparent 65%); mix-blend-mode:screen; opacity:0; transition:opacity .4s; will-change:transform}
 .so-hero.is-hover .sh-cur{opacity:1}
 .sh-vig{background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 55%, rgba(0,0,0,.55)), linear-gradient(180deg, transparent 78%, var(--page) 100%)}
-html.wg-light .sh-vig{background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 60%, rgba(20,10,20,.35)), linear-gradient(180deg, transparent 80%, var(--page) 100%)}
+html.wg-light .sh-vig{background:radial-gradient(ellipse 85% 70% at 50% 45%, transparent 60%, rgba(20,10,20,.35)), linear-gradient(180deg, transparent 72%, #120c16 100%)}
+html.wg-light .so-hero{box-shadow:0 1px 0 rgba(167,123,44,.5)}
 /* l'incantesimo: un lampo sul campus */
 .so-hero.is-cast .sh-halo{animation:sh-cast .9s ease-out}
 .so-hero.is-cast .sh-main .w{animation:sh-castw .9s ease-out}
@@ -5674,4 +5675,11 @@ html.wg-light .so-theme-btn .so-tw i{transform:translateX(20px); background:#fff
 .so-horo .so-horo-tabs button::after{content:attr(title); font:500 8.5px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; opacity:.7}
 .so-horo .so-horo-tabs button[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--ec)}
 @media (max-width:760px){.so-horo .so-horo-tabs button::after{display:none}.so-horo .so-horo-tabs button{height:52px}}
+
+/* via le vecchie ali disegnate dietro i titoli dei gruppi */
+html body .board .mback_center{background-image:none!important}
+/* la Luna nuova non e' un buco nero: un filo di luce cinerea */
+.sa-w .so-moon .m-d, .so-eph .so-moon .m-d{fill:#34312b}
+.sa-w .so-moon .m-o, .so-eph .so-moon .m-o{fill:none; stroke:rgba(255,240,210,.45); stroke-width:1}
+.sa-w .so-moon{filter:drop-shadow(0 0 10px rgba(255,236,200,.25))}
 

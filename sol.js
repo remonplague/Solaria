@@ -12566,6 +12566,16 @@ var WG_CONFIG = {
         s.classList.toggle("on", !!li && s.getAttribute("data-i") === li.getAttribute("data-i"));
       });
     }
+    ul.addEventListener(
+      "pointerenter",
+      function () {
+        pl.forEach(function (li) {
+          var u = info(li).img;
+          if (u) new Image().src = u.replace(/([?&]w=)\d+/, "$1700");
+        });
+      },
+      { once: true },
+    );
     pl.forEach(function (li) {
       var x = info(li);
       li.addEventListener("mouseenter", function () {
