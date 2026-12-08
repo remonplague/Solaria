@@ -11694,8 +11694,17 @@ var WG_CONFIG = {
     b.classList.remove("is-wait");
     if (body) b.insertAdjacentHTML("beforeend", '<div class="sa-page">' + body + "</div>");
   }
+  function hasTag() {
+    var tb = q(".container > div.tag") || q("div.tag");
+    if (B.id === "board") store("has-tag", tb ? "1" : "0");
+    return tb ? true : store("has-tag") !== "0";
+  }
   function frame(k) {
     var A = FRAMES[k];
+    if (k === "chat" && !hasTag()) {
+      cur = "";
+      return appView(A.t, A.s, '<div class="sa-note"><b>Sussurri dorme</b>La chat di Solaria si accende quando lo staff attiva la tagboard del forum. Nel frattempo, per parlare con qualcuno, scrivi in privato.<br><button type="button" data-app="posta">Apri la Posta</button></div>');
+    }
     cur = k;
     appView(A.t, A.s, "", A.acts);
     var b = q(".sa-body", box),
