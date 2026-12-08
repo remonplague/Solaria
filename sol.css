@@ -4472,7 +4472,7 @@ html.wg-light .av-cat-le-quattro-case .wg-card .so-card-k{color:color-mix(in srg
 .wg-card .wg-card-title a{color:var(--text-strong)!important}
 .wg-card .wg-card-title a::before{display:none!important}
 .wg-card.on .wg-card-title a::after{content:''; display:inline-block; width:7px; height:7px; margin:0 0 .45em .4em; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(var(--acc-rgb),.8); vertical-align:middle}
-.wg-card .wg-card-desc{order:2; width:auto!important; max-width:none!important; margin:0!important; padding:6px 0 12px!important; text-align:left!important; background:transparent!important; font:400 14px/1.45 var(--f-text)!important; color:var(--muted)!important; display:-webkit-box!important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.wg-card .wg-card-desc{order:2; width:auto!important; max-width:none!important; margin:6px 0 12px!important; padding:0!important; text-align:left!important; background:transparent!important; font:400 14px/1.45 var(--f-text)!important; color:var(--muted)!important; display:-webkit-box!important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .board .big_list>li.wg-card:hover .wg-card-desc{color:var(--soft)!important}
 .wg-card .so-q, .wg-card .wg-card-rule{display:none!important}
 .wg-card .wg-chips{order:3; justify-content:flex-start!important; gap:6px!important; padding:0 11px 12px!important; background:transparent!important}
@@ -5485,7 +5485,6 @@ html.olf-framed .olf-falo-root{text-align:left}
 .so-ds .ex-ds-data dd{margin:7px 0 0!important; font:400 16px/1.35 var(--f-text)!important}
 @media (max-width:900px){.so-cover{grid-template-columns:1fr!important; padding:24px!important}.so-ds .ex-ds-data{grid-template-columns:repeat(2, minmax(0, 1fr))!important}.so-arch{max-width:300px; margin:0 auto!important}}
 html, html body{overflow-x:clip}
-.wg-card .wg-card-top .wg-card-desc{padding-left:0!important; padding-right:0!important}
 
 /* la chat dentro l'Atlas: solo la tagboard, come una conversazione */
 html.olf-fr-falo, html.olf-fr-falo body{background:#0b0b0d!important}
