@@ -1,55 +1,46 @@
-<!-- SOLARIA - HOMEPAGE: il cielo di Solaria con la ruota dello zodiaco (di notte la luna, di giorno il sole); le Effemeridi (data, Sole e Luna veri, luna piena, solstizi ed equinozi, Nebula Inquisition); l'oroscopo del giorno per i dodici segni; la Coppa delle Case; la bacheca, le ultime attivita', chi c'e' sotto lo stesso cielo, il Consiglio e le nuove stelle. Stile in sol.css, script in sol.js (GitHub: remonplague/Solaria).
-     data-sol-cup: i punti delle Case, da aggiornare a mano (aer, ignis, terra, aqua). -->
+<!-- SOLARIA - HOMEPAGE: la testata disegnata (Zodiac Academy di notte, interattiva: il cursore lascia la magia dell'Elemento scelto, un clic lancia un incantesimo); la striscia "Stanotte a Solaria" (data, stagione, Sole e Luna veri, luna piena, solstizi ed equinozi, Nebula Inquisition); il notiziario; l'oroscopo di oggi. Le Case e la Coppa stanno nelle sezioni delle Quattro Case. Stile in sol.css, script in sol.js (GitHub: remonplague/Solaria).
+     data-sol-cup: i punti della Coppa delle Case, da aggiornare a mano (aer, ignis, terra, aqua). -->
+<div class="so-cup-data" data-sol-cup="aer:0, ignis:0, terra:0, aqua:0" hidden></div>
 <section class="so-hero" id="so-land" aria-label="Benvenuto su Solaria">
-<div class="so-hero-sky" aria-hidden="true"><span class="so-hero-neb"></span><span class="so-hero-orb"></span><span class="so-hero-rays"></span><span class="so-hero-wheel" data-sol-wheel="1"></span></div>
+<div class="so-hero-scene" data-sol-hero="1" aria-hidden="true"></div>
 <div class="so-hero-grid">
 <div class="so-hero-t">
-<p class="so-k"><span>Zodiac Academy</span><span data-sol-ic="y">2026</span><span>GDR play by forum</span></p>
+<p class="so-k"><span>Tucana</span><span>Zodiac Academy</span><span>Anno accademico 2026&ndash;2027</span></p>
 <h1 class="so-word">Solaria</h1>
-<p class="so-sub">dove le stelle scelgono</p>
-<p class="so-lede">Un mondo specchio del nostro, dove i Fae regnano e il cielo decide pi&ugrave; di quanto ammettano. A Tucana, oltre un cancello di ferro, Zodiac Academy accoglie chi ha appena Risvegliato la propria magia: quattro Case, dodici segni, Ordini che emergono quando meno te lo aspetti. Il trono dei Vega ha di nuovo un erede. Le stelle stanno guardando. Tu cosa farai?</p>
-<div class="so-cta"><a class="so-btn is-main" href="/?f=65123508">Scrivi la carta natale</a><a class="so-btn" href="/?f=65115753">Il Libro delle Stelle</a><a class="so-btn is-ghost" href="/?sol=firmamento">Il Firmamento</a></div>
+<p class="so-sub">Un regno accanto al nostro. Stesso secolo, altre regole.</p>
 </div>
-<aside class="so-eph" data-sol-eph="1" aria-label="Le Effemeridi di oggi">
-<header class="so-eph-h"><i class="so-i" data-ico="orbit"></i><b>Effemeridi</b><small>il cielo di oggi</small></header>
-<div class="so-eph-date"><b data-eph="d">&middot;</b><span class="so-eph-wd" data-eph="wd">&nbsp;</span><span class="so-eph-my"><i data-eph="m">&nbsp;</i> <i data-eph="y">2026</i></span></div>
-<p class="so-eph-term" data-eph="term">&nbsp;</p>
-<p class="so-eph-note" data-eph="note"></p>
-<div class="so-eph-sky"><p data-eph="sun"></p><p data-eph="moon"></p></div>
-<ul class="so-eph-cd"><li><i class="so-i" data-ico="moon"></i><span>Luna piena</span><em data-eph="full">&nbsp;</em></li><li><i class="so-i" data-ico="sun"></i><span data-eph="turnn">Solstizio</span><em data-eph="turn">&nbsp;</em></li><li><i class="so-i" data-ico="hourglass"></i><span>Nebula Inquisition</span><em data-eph="nebula">&nbsp;</em></li></ul>
-</aside>
+</div>
+<div class="so-hero-els"><div class="so-cta"><a class="so-btn is-main" href="/?f=65123508">Scrivi la carta natale</a><a class="so-btn" href="/?f=65115753">Il Libro delle Stelle</a><a class="so-btn is-ghost" href="/?sol=firmamento">L&rsquo;Osservatorio &rarr;</a></div><p>Quale Elemento si risveglia in te? Scegline uno, poi muovi il cursore sul campus</p><div><button type="button" data-el="fuoco" style="--c:#ff8040" aria-pressed="false"><i>&#9651;&#xFE0E;</i><span>Fuoco</span></button><button type="button" data-el="acqua" style="--c:#60aaff" aria-pressed="false"><i>&#9661;&#xFE0E;</i><span>Acqua</span></button><button type="button" data-el="aria" style="--c:#d6e4ff" aria-pressed="false"><i>&#9651;&#xFE0E;</i><span>Aria</span></button><button type="button" data-el="terra" style="--c:#8cd670" aria-pressed="false"><i>&#9661;&#xFE0E;</i><span>Terra</span></button></div></div>
+</section>
+
+<section class="so-eph so-eph-strip" data-sol-eph="1" aria-label="Stanotte a Solaria">
+<div><div class="so-eph-date"><b data-eph="d">&middot;</b><p class="so-eph-my"><i data-eph="m">&nbsp;</i> <i data-eph="y">2026</i><small data-eph="wd">&nbsp;</small></p></div></div>
+<div><small>La stagione</small><p class="so-eph-term" data-eph="term">&nbsp;</p><p class="so-eph-note" data-eph="note"></p></div>
+<div><p data-eph="sun"></p></div>
+<div><p data-eph="moon"></p></div>
+<div><small>Luna piena</small><em data-eph="full">&nbsp;</em></div>
+<div><small data-eph="turnn">Solstizio</small><em data-eph="turn">&nbsp;</em></div>
+<div><small>Nebula Inquisition</small><em data-eph="nebula">&nbsp;</em></div>
+</section>
+
+<section class="so-hall" aria-label="Il notiziario">
+<div class="so-notes">
+<p class="so-kk2"><span>01</span>Dalla Bacheca</p>
+<a class="so-note" href="/?f=65083409"><time><b>08</b>dic</time><span><b>Il cancello si apre</b><small>Zodiac Academy apre le porte: l&rsquo;anno accademico 2026&ndash;2027 &egrave; appena cominciato.</small></span></a>
+<a class="so-note" href="/?f=65115754"><time><b>08</b>dic</time><span><b>Il Registro accetta carte natali</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda: fino a sei personaggi a testa.</small></span></a>
+<a class="so-note" href="/?f=65115756"><time><b>08</b>dic</time><span><b>Legami cercasi</b><small>Rivali, coinquilini, Fonti, branchi e Legami Stellari: in Legami e richieste.</small></span></a>
+</div>
+<div class="so-latest al-latest">
+<p class="so-kk2"><span>02</span>Ultime attivit&agrave;</p>
+<div class="wg-hub"></div>
+</div>
+<div class="so-side">
+<div class="so-roll"><p class="so-kk2"><span>03</span>Chi c&rsquo;&egrave; adesso</p><ul class="so-roll-l" data-sol-online="1"><li class="is-none">Un attimo&hellip;</li></ul></div>
+<div class="so-staff"><p class="so-kk2"><span>04</span>Lo staff</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
 </div>
 </section>
 
 <section class="so-horo" aria-label="L'oroscopo del giorno">
-<header class="so-sec-h"><p class="so-kk">Dall&rsquo;Osservatorio</p><h2>L&rsquo;oroscopo del giorno</h2><p>Calcolato all&rsquo;alba, uguale per tutti. La stella favorevole d&agrave; un dado in pi&ugrave;, una volta oggi.</p></header>
+<header class="so-sec-h is-row"><div><p class="so-kk">Dall&rsquo;Osservatorio</p><h2>L&rsquo;oroscopo di oggi</h2></div><p>Calcolato all&rsquo;alba, uguale per tutti. La stella favorevole d&agrave; un dado in pi&ugrave;, una volta al giorno. <a href="/?sol=firmamento">Apri l&rsquo;Osservatorio &rarr;</a></p></header>
 <div class="so-horo-in" data-sol-horo="1"></div>
-<p class="so-horo-more"><a href="/?sol=firmamento">Apri il Firmamento &rarr;</a></p>
-</section>
-
-<section class="so-cup-wrap" aria-label="La Coppa delle Case">
-<header class="so-sec-h"><p class="so-kk">Le Quattro Case</p><h2>La Coppa delle Case</h2><p><b data-sol-pg="1">0</b> stelle accese sotto il cielo di Solaria</p></header>
-<div class="so-cup" data-sol-cup="aer:0, ignis:0, terra:0, aqua:0"></div>
-</section>
-
-<section class="so-hall" aria-label="Sotto la volta">
-<div class="so-notes">
-<p class="so-kk2"><i class="so-i" data-ico="seal"></i>Bacheca delle Stelle</p>
-<a class="so-note" href="/?f=65083409"><span class="so-note-g" aria-hidden="true">&#9737;&#xFE0E;</span><time><b>08</b>dic</time><span><b>Il cancello si apre</b><small>Solaria apre le porte di Zodiac Academy: l&rsquo;anno accademico 2026&ndash;2027 &egrave; appena cominciato.</small></span></a>
-<a class="so-note" href="/?f=65115754"><span class="so-note-g" aria-hidden="true">&#9790;&#xFE0E;</span><time><b>08</b>dic</time><span><b>Il Registro accetta carte natali</b><small>Prenota il volto in Prestavolti, poi scrivi la scheda: fino a sei personaggi per account.</small></span></a>
-<a class="so-note" href="/?f=65115756"><span class="so-note-g" aria-hidden="true">&#10022;</span><time><b>08</b>dic</time><span><b>Fili d&rsquo;oro cercasi</b><small>Rivali, coinquilini, Fonti, branchi e Legami Stellari: in Legami e richieste.</small></span></a>
-</div>
-<div class="so-latest al-latest">
-<p class="so-kk2"><i class="so-i" data-ico="scroll"></i>Ultime attivit&agrave;</p>
-<div class="wg-hub"></div>
-</div>
-<div class="so-side">
-<div class="so-roll"><p class="so-kk2"><i class="so-i" data-ico="sparkle"></i>Sotto lo stesso cielo <small>chi c&rsquo;&egrave; adesso</small></p><ul class="so-roll-l" data-sol-online="1"><li class="is-none">Si accendono le stelle&hellip;</li></ul></div>
-<div class="so-staff"><p class="so-kk2"><i class="so-i" data-ico="crown"></i>Il Consiglio</p><div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">S</span><span class="tc-mem-t"><b>Skylark</b><small>amministrazione</small></span></span></div></div>
-</div>
-</section>
-
-<section class="so-new-wrap" aria-label="Nuove stelle">
-<header class="so-sec-h is-sm"><p class="so-kk">Il Registro</p><h2>Nuove stelle</h2></header>
-<div class="so-new-row"><p class="so-new-wait">Nessuna stella ancora: la prima carta natale pu&ograve; essere la tua.</p></div>
 </section>
