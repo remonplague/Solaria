@@ -4372,6 +4372,11 @@ html.wg-light .board>li.skin_tbl{box-shadow:inset 0 1px 0 #fff, 0 30px 60px -40p
 .board .mainbg{padding:0!important; background:transparent!important}
 /* la cornice: angoli d'oro, un filo interno, le stelle sparse, il sigillo */
 .board>li.skin_tbl>.so-deco{position:absolute!important; inset:0; z-index:0!important; overflow:hidden; border-radius:inherit; pointer-events:none}
+.so-plate{position:relative!important; isolation:isolate; background:radial-gradient(ellipse 50% 200px at 90% 0, rgba(var(--acc-rgb),.07), transparent 70%), var(--plate)!important; border:1px solid var(--line2)!important; border-radius:4px!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 30px 60px -36px rgba(0,0,0,.7)!important}
+html.wg-light .so-plate{box-shadow:inset 0 1px 0 #fff, 0 24px 50px -34px rgba(60,48,26,.3)!important}
+.so-plate>.so-deco{position:absolute!important; inset:0; z-index:0; display:block; overflow:hidden; border-radius:inherit; pointer-events:none}
+.so-plate>:not(.so-deco){position:relative; z-index:1}
+.so-sec-h>div{margin-left:0!important; margin-right:0!important}
 .so-deco::before{content:''; position:absolute; inset:9px; border:1px solid var(--line); border-radius:2px}
 .so-deco>b{position:absolute; width:22px; height:22px; border:0 solid var(--gold); opacity:.85}
 .so-deco>b:nth-of-type(1){left:9px; top:9px; border-left-width:1px; border-top-width:1px}
@@ -4396,7 +4401,7 @@ html.wg-light .so-seal{opacity:.45}
 .so-seal .g{fill:currentColor; font:13px/1 var(--f-sym); text-anchor:middle; dominant-baseline:central; opacity:.9}
 .so-seal .n{fill:none; stroke:currentColor; stroke-width:.8; font:400 62px/1 var(--f-display); text-anchor:middle; dominant-baseline:central; letter-spacing:-2px}
 .so-seal .c{fill:currentColor}
-.so-seal .k{stroke:currentColor; stroke-width:.5; stroke-dasharray:2 3; opacity:.7}
+.so-seal .k{fill:none; stroke:currentColor; stroke-width:.5; stroke-dasharray:2 3; opacity:.7}
 @keyframes so-rot{to{transform:rotate(360deg)}}
 .so-seal svg{transform-origin:50% 50%}
 .so-seal .n{animation:so-rot 240s linear infinite reverse; transform-origin:100px 100px; transform-box:view-box}
@@ -4427,7 +4432,7 @@ html.wg-light .so-seal{opacity:.45}
 
 /* ---------- le sezioni: lo stesso biglietto per tutte ---------- */
 .board .big_list:has(>li.wg-card){display:grid!important; grid-template-columns:repeat(12, minmax(0, 1fr))!important; grid-template-areas:none!important; gap:18px!important; padding:28px 0 0!important; flex-wrap:nowrap!important}
-.board .big_list>li.wg-card{grid-column:span 4!important; grid-area:auto!important}
+.board .big_list>li.wg-card{grid-area:auto!important; grid-column:span 4!important}
 .board .big_list>li.wg-card[data-span="3"]{grid-column:span 3!important}
 .board .big_list>li.wg-card[data-span="6"]{grid-column:span 6!important}
 .board .big_list>li.wg-card[data-span="12"]{grid-column:span 12!important}
@@ -5462,7 +5467,6 @@ html.olf-framed .olf-falo-root{text-align:left}
 @media (max-width:900px){.so-cover{grid-template-columns:1fr!important; padding:24px!important}.so-ds .ex-ds-data{grid-template-columns:repeat(2, minmax(0, 1fr))!important}.so-arch{max-width:300px; margin:0 auto!important}}
 html, html body{overflow-x:clip}
 .wg-card .wg-card-top .wg-card-desc{padding-left:0!important; padding-right:0!important}
-.av-cat-le-quattro-case .wg-card .wg-card-top{margin-top:-92px!important}
 
 /* la chat dentro l'Atlas: solo la tagboard, come una conversazione */
 html.olf-fr-falo, html.olf-fr-falo body{background:#0b0b0d!important}

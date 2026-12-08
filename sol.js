@@ -12591,7 +12591,7 @@ var WG_CONFIG = {
       var html =
         '<div class="so-hcup">' +
         '<span class="so-hcup-p"><b>' + v + "</b><small>punti</small></span>" +
-        '<span class="so-hcup-r">' + (max > 0 ? rank + "\u00aa" : "&mdash;") + "<small>" + (lead ? "in testa" : "nella Coppa") + "</small></span>" +
+        '<span class="so-hcup-r">' + (max > 0 ? rank + "\u00aa" : "&mdash;") + "<small>" + (lead ? "in testa" : "posto") + "</small></span>" +
         '<span class="so-hcup-s"><b data-sol-hn="' + k + '">0</b><small>studenti</small></span>' +
         '<i style="--w:' + (max > 0 ? Math.round((v / max) * 100) : 0) + '%"></i></div>';
       var bar = q(".wg-card-bar", li);
@@ -12617,7 +12617,19 @@ var WG_CONFIG = {
         .catch(function () {});
   }
 
+  /* ---------- la stessa cornice per i pannelli della homepage ---------- */
+  function panels() {
+    qa(".so-hall, .so-horo-card, .so-eph.so-eph-strip").forEach(function (el) {
+      if (q(":scope > .so-deco", el)) return;
+      el.classList.add("so-plate");
+      el.insertAdjacentHTML("afterbegin", '<i class="so-deco" aria-hidden="true"><b></b><b></b><b></b><b></b></i>');
+    });
+  }
+
   function all() {
+    try {
+      panels();
+    } catch (e) {}
     try {
       cup();
     } catch (e) {}
