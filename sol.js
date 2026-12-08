@@ -12495,9 +12495,7 @@ var WG_CONFIG = {
         w = r.width,
         h = r.height,
         cx = w / 2,
-        cy = h / 2,
-        o = orb.querySelector(".so-sun-ph") || orb,
-        orr = orb.getBoundingClientRect();
+        cy = h / 2;
       svg.setAttribute("viewBox", "0 0 " + w + " " + h);
       var rx = 0,
         ry = 0,
@@ -12519,12 +12517,26 @@ var WG_CONFIG = {
           r1 = 1 + (big ? 0.06 : 0.03);
         ticks += '<line class="tk' + (big ? " is-b" : "") + '" x1="' + (cx + Math.cos(a) * rx * 1.02).toFixed(1) + '" y1="' + (cy + Math.sin(a) * ry * 1.02).toFixed(1) + '" x2="' + (cx + Math.cos(a) * rx * (1.02 + r1 - 1)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * ry * (1.02 + r1 - 1)).toFixed(1) + '"/>';
       }
+      var lr = orb.getBoundingClientRect(),
+        mx = (lr.left - r.left - 14).toFixed(1),
+        my = (lr.top - r.top - 14).toFixed(1),
+        mw = (lr.width + 28).toFixed(1),
+        mh = (lr.height + 28).toFixed(1);
       svg.innerHTML =
+        '<defs><mask id="so-om" maskUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" fill="#fff"/><rect class="mk" x="' + mx + '" y="' + my + '" width="' + mw + '" height="' + mh + '" rx="24" fill="#000"/></mask></defs><g mask="url(#so-om)">' +
         '<ellipse class="rg is-o" cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 1.14).toFixed(1) + '" ry="' + (ry * 1.14).toFixed(1) + '"/>' +
         '<ellipse class="rg" cx="' + cx + '" cy="' + cy + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"/>' +
         '<ellipse class="rg is-i" cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.62).toFixed(1) + '" ry="' + (ry * 0.62).toFixed(1) + '"/>' +
         ticks + spokes + dots +
-        '<g class="cm"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.62).toFixed(1) + '" ry="' + (ry * 0.62).toFixed(1) + '"/></g>';
+        '<g class="cm"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.62).toFixed(1) + '" ry="' + (ry * 0.62).toFixed(1) + '"/></g></g>';
+    }
+    function fit() {
+      var mk = q(".mk", svg);
+      if (!mk) return;
+      var r = ul.getBoundingClientRect(),
+        lr = orb.getBoundingClientRect();
+      mk.setAttribute("y", (lr.top - r.top - 14).toFixed(1));
+      mk.setAttribute("height", (lr.height + 28).toFixed(1));
     }
     draw();
     var tm = 0;
@@ -12536,7 +12548,6 @@ var WG_CONFIG = {
     setTimeout(draw, 2000);
     /* la lente: il luogo sotto il cursore appare al centro */
     var lens = q(".so-lens", orb),
-      ph = orb,
       back = 0;
     function show(x, li) {
       clearTimeout(back);
@@ -12550,6 +12561,7 @@ var WG_CONFIG = {
       q(".so-lens-d", lens).textContent = x.d;
       q(".so-lens-q", lens).textContent = x.q;
       q(".so-lens-last", lens).innerHTML = x.last;
+      fit();
       qa(".sp", svg).forEach(function (s) {
         s.classList.toggle("on", !!li && s.getAttribute("data-i") === li.getAttribute("data-i"));
       });
@@ -12568,7 +12580,6 @@ var WG_CONFIG = {
         }, 260);
       });
     });
-    ph = null;
   }
 
   /* ---------- la Coppa dentro le Quattro Case ---------- */

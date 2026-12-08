@@ -4408,38 +4408,6 @@ html.wg-light .board .big_list>li.wg-card::before{background:linear-gradient(180
 .av-cat-le-effemeridi .big_list>li.wg-card::before{aspect-ratio:4/3}
 .av-cat-le-effemeridi .wg-card .wg-card-title{font-size:27px!important}
 
-/* ---------- Zodiac Academy: l'Orbe al centro, il campus intorno ---------- */
-.av-cat-zodiac-academy .big_list:has(>li.wg-card){position:relative; grid-template-columns:repeat(3, minmax(0, 1fr)); grid-template-areas:"jup bib oss" "mar orb inf" "lun pit bos"; gap:26px!important}
-/* le linee del campus: dall'Orbe partono i viali */
-.av-cat-zodiac-academy .big_list:has(>li.wg-card)::before{content:''; position:absolute; inset:30px 0 6px; z-index:0; pointer-events:none; background:
-  linear-gradient(var(--line3), var(--line3)) center / 1px 100% no-repeat,
-  linear-gradient(var(--line3), var(--line3)) center / 100% 1px no-repeat,
-  radial-gradient(circle at 50% 50%, transparent 0 calc(min(19vw, 230px) - 1px), var(--line3) calc(min(19vw, 230px) - 1px) min(19vw, 230px), transparent calc(min(19vw, 230px) + 1px)),
-  radial-gradient(circle at 50% 50%, transparent 0 calc(min(26vw, 330px) - 1px), var(--line) calc(min(26vw, 330px) - 1px) min(26vw, 330px), transparent calc(min(26vw, 330px) + 1px))}
-#f65123486{grid-area:orb}
-#f65123487{grid-area:jup}
-#f65123488{grid-area:bib}
-#f65123489{grid-area:oss}
-#f65123490{grid-area:mar}
-#f65123491{grid-area:inf}
-#f65123492{grid-area:lun}
-#f65123493{grid-area:pit}
-#f65123494{grid-area:bos}
-.av-cat-zodiac-academy .big_list>li.wg-card{z-index:1}
-.av-cat-zodiac-academy .big_list>li.wg-card::before{aspect-ratio:16/9}
-.av-cat-zodiac-academy .wg-card .wg-card-title{font-size:28px!important}
-/* l'Orbe: una cupola d'oro, rotonda */
-.av-cat-zodiac-academy .big_list>li#f65123486{align-self:center; align-items:center; background:transparent!important; border:0!important; overflow:visible; text-align:center}
-.av-cat-zodiac-academy .big_list>li#f65123486:hover{transform:none!important}
-.av-cat-zodiac-academy .big_list>li#f65123486::before{width:78%!important; aspect-ratio:1; margin:0 auto!important; border-radius:50%!important; box-shadow:0 0 0 1px var(--gold), 0 0 0 10px var(--page), 0 0 0 11px var(--line3), 0 30px 80px rgba(0,0,0,.6), 0 0 120px rgba(var(--acc-rgb),.18)!important; background:radial-gradient(circle at 50% 30%, transparent 30%, rgba(5,5,6,.55)), var(--img) center / cover no-repeat!important}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-top, .av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-desc, .av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-bar{background:transparent!important; align-items:center; text-align:center!important; border:0!important}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-top{padding-top:26px!important}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-title{font-size:44px!important; text-align:center!important}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-title a::before{content:'Il cuore del campus'!important; display:block!important; position:static!important; margin:0 0 8px; background:none!important; font:600 9.5px/1 var(--f-title); letter-spacing:.28em; text-transform:uppercase; color:var(--gold-text)}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-desc{max-width:300px; margin:0 auto; padding-bottom:6px!important}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-bar{padding-top:6px!important}
-@media (max-width:1000px){.av-cat-zodiac-academy .big_list:has(>li.wg-card){grid-template-columns:repeat(2, minmax(0, 1fr)); grid-template-areas:"orb orb" "jup bib" "oss mar" "inf lun" "pit bos"}.av-cat-zodiac-academy .big_list:has(>li.wg-card)::before{display:none}.av-cat-zodiac-academy .big_list>li#f65123486::before{width:min(320px, 70%)!important}}
-@media (max-width:620px){.av-cat-zodiac-academy .big_list:has(>li.wg-card){grid-template-columns:1fr; grid-template-areas:"orb" "jup" "bib" "oss" "mar" "inf" "lun" "pit" "bos"}}
 
 /* ---------- le Quattro Case: quattro manifesti uguali, nel colore dell'Elemento ---------- */
 .av-cat-le-quattro-case .big_list:has(>li.wg-card){grid-template-columns:repeat(4, minmax(0, 1fr)); gap:18px!important}
@@ -5427,7 +5395,6 @@ html.olf-framed .olf-falo-root{text-align:left}
 .wg-card .wg-card-desc{width:auto!important; max-width:none!important; margin:0!important}
 .wg-card .wg-card-top, .wg-card .wg-card-title{width:auto!important; max-width:none!important}
 .board .av-cat-le-effemeridi .big_list>li.wg-card::before{aspect-ratio:4/3!important}
-.board .av-cat-zodiac-academy .big_list>li.wg-card:not(#f65123486)::before{aspect-ratio:16/9!important}
 /* le Case: il manifesto verticale */
 .board .av-cat-le-quattro-case .big_list>li.wg-card::before{aspect-ratio:3/4!important}
 .av-cat-le-quattro-case .wg-card .wg-card-title{font-size:17px!important; letter-spacing:.24em!important}
@@ -5435,14 +5402,6 @@ html.olf-framed .olf-falo-root{text-align:left}
 .av-cat-le-quattro-case .wg-card .wg-card-top{align-items:center!important}
 /* il Regno Mortale: una fascia piu' bassa */
 #f65123503::before{aspect-ratio:21/5!important}
-/* il campus: i viali si fermano prima dell'Orbe */
-.av-cat-zodiac-academy .big_list:has(>li.wg-card)::before{background:
-  linear-gradient(var(--line3), var(--line3)) center / 1px 100% no-repeat,
-  linear-gradient(var(--line3), var(--line3)) center / 100% 1px no-repeat!important;
-  -webkit-mask:radial-gradient(circle at 50% 50%, transparent 0 min(20vw, 250px), #000 calc(min(20vw, 250px) + 1px)); mask:radial-gradient(circle at 50% 50%, transparent 0 min(20vw, 250px), #000 calc(min(20vw, 250px) + 1px))}
-.av-cat-zodiac-academy .big_list:has(>li.wg-card)::after{content:''; position:absolute; left:50%; top:calc(50% + 12px); z-index:0; width:min(40vw, 500px); aspect-ratio:1; transform:translate(-50%, -50%); border-radius:50%; border:1px solid var(--line3); outline:1px solid var(--line); outline-offset:70px; pointer-events:none}
-@media (max-width:1000px){.av-cat-zodiac-academy .big_list:has(>li.wg-card)::after{display:none}}
-.av-cat-zodiac-academy .big_list>li#f65123486 .wg-card-bar{display:none!important}
 
 /* la carta natale: una copertina da rivista, niente ruote */
 .so-cover{grid-template-columns:300px minmax(0,1fr)!important; gap:44px!important; align-items:start!important; padding:40px!important; border:1px solid var(--line2)!important; border-radius:3px!important; background:var(--panel)!important; box-shadow:none!important}
@@ -5599,41 +5558,41 @@ html.wg-light .so-hero .so-hero-grid::before{background:radial-gradient(ellipse 
    SOLARIA - il campus intorno all'Orbe, la Coppa nelle Case, i dettagli
    ===================================================================== */
 /* ---------- Zodiac Academy: l'orbita ---------- */
-.av-cat-zodiac-academy .big_list.so-orbit{--rx:min(38vw, 470px); --ry:330px; position:relative; display:block!important; height:calc(var(--ry) * 2 + 300px); margin:10px 0 0!important; padding:0!important; background:radial-gradient(ellipse 46% 42% at 50% 50%, rgba(var(--acc-rgb),.07), transparent 70%)}
-.av-cat-zodiac-academy .big_list.so-orbit::before, .av-cat-zodiac-academy .big_list.so-orbit::after{content:none!important; display:none!important}
-.so-orbit-art{position:absolute!important; inset:0; z-index:0; list-style:none; pointer-events:none}
-.so-orbit-art svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
-.so-orbit-art .rg{fill:none; stroke:var(--line3); stroke-width:1}
-.so-orbit-art .rg.is-o{stroke:var(--line); stroke-dasharray:2 6}
-.so-orbit-art .rg.is-i{stroke:var(--line2)}
-.so-orbit-art .tk{stroke:var(--line2); stroke-width:1}
-.so-orbit-art .tk.is-b{stroke:var(--gold); stroke-width:1.4}
-.so-orbit-art .sp{stroke:var(--line2); stroke-width:1; stroke-dasharray:3 5; transition:stroke .4s}
-.so-orbit-art .sp.on{stroke:var(--gold); stroke-dasharray:none; stroke-width:1.4}
-.so-orbit-art .dt{fill:var(--gold)}
-.so-orbit-art .cm ellipse{fill:none; stroke:rgba(var(--acc-rgb),.5); stroke-width:1.2; stroke-dasharray:1 14; transform-box:fill-box; transform-origin:center; animation:so-rot 90s linear infinite}
+.board .av-cat-zodiac-academy .big_list.so-orbit{--rx:min(38vw, 480px); --ry:400px; position:relative; display:block!important; height:calc(var(--ry) * 2 + 250px); margin:10px 0 0!important; padding:0!important; background:radial-gradient(ellipse 46% 42% at 50% 50%, rgba(var(--acc-rgb),.07), transparent 70%)}
+.board .av-cat-zodiac-academy .big_list.so-orbit::before, .board .av-cat-zodiac-academy .big_list.so-orbit::after{content:none!important; display:none!important}
+.board .so-orbit-art{position:absolute!important; inset:0; z-index:0; list-style:none; pointer-events:none}
+.board .so-orbit-art svg{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+.board .so-orbit-art .rg{fill:none; stroke:var(--line3); stroke-width:1}
+.board .so-orbit-art .rg.is-o{stroke:var(--line); stroke-dasharray:2 6}
+.board .so-orbit-art .rg.is-i{stroke:var(--line2)}
+.board .so-orbit-art .tk{stroke:var(--line2); stroke-width:1}
+.board .so-orbit-art .tk.is-b{stroke:var(--gold); stroke-width:1.4}
+.board .so-orbit-art .sp{stroke:var(--line2); stroke-width:1; stroke-dasharray:3 5; transition:stroke .4s}
+.board .so-orbit-art .sp.on{stroke:var(--gold); stroke-dasharray:none; stroke-width:1.4}
+.board .so-orbit-art .dt{fill:var(--gold)}
+.board .so-orbit-art .cm ellipse{fill:none; stroke:rgba(var(--acc-rgb),.5); stroke-width:1.2; stroke-dasharray:1 14; transform-box:fill-box; transform-origin:center; animation:so-rot 90s linear infinite}
 @keyframes so-rot{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.so-orbit-art .cm ellipse{animation:none}}
+@media (prefers-reduced-motion:reduce){.board .so-orbit-art .cm ellipse{animation:none}}
 /* i pianeti: un tondo di fotografia e il nome */
-.so-orbit>li.so-planet{position:absolute!important; left:calc(50% + cos(var(--a)) * var(--rx))!important; top:calc(50% + sin(var(--a)) * var(--ry))!important; z-index:2; width:200px!important; transform:translate(-50%, -66px)!important; display:flex!important; flex-direction:column!important; align-items:center!important; background:transparent!important; border:0!important; overflow:visible!important; text-align:center!important}
-.so-orbit>li.so-planet:hover{transform:translate(-50%, -66px)!important}
-.so-orbit>li.so-planet::before, .so-orbit>li.so-planet.has-img::before{width:132px!important; height:132px!important; aspect-ratio:1!important; flex:none!important; margin:0 auto!important; border-radius:50%!important; box-shadow:0 0 0 1px var(--line3), 0 0 0 7px var(--page), 0 0 0 8px var(--line2), 0 20px 40px rgba(0,0,0,.5)!important; transition:transform .6s var(--ease), box-shadow .5s, filter .6s!important}
-.so-orbit>li.so-planet:hover::before{transform:scale(1.07)!important; box-shadow:0 0 0 1px var(--gold), 0 0 0 7px var(--page), 0 0 0 8px var(--gold), 0 0 50px rgba(var(--acc-rgb),.35)!important}
-.so-orbit>li.so-planet .wg-card-top{background:transparent!important; padding:16px 0 0!important; align-items:center!important}
-.so-orbit>li.so-planet .wg-card-title{font-size:23px!important; text-align:center!important; line-height:1.05!important}
-.so-orbit>li.so-planet .wg-card-desc, .so-orbit>li.so-planet .wg-card-bar, .so-orbit>li.so-planet .wg-chips, .so-orbit>li.so-planet .so-card-k{display:none!important}
+.board .big_list.so-orbit>li.so-planet{position:absolute!important; left:calc(50% + cos(var(--a)) * var(--rx))!important; top:calc(50% + sin(var(--a)) * var(--ry))!important; z-index:2; width:200px!important; transform:translate(-50%, -66px)!important; display:flex!important; flex-direction:column!important; align-items:center!important; background:transparent!important; border:0!important; overflow:visible!important; text-align:center!important}
+.board .big_list.so-orbit>li.so-planet:hover{transform:translate(-50%, -66px)!important}
+.board .big_list.so-orbit>li.so-planet::before, .board .big_list.so-orbit>li.so-planet.has-img::before{width:132px!important; height:132px!important; aspect-ratio:1!important; flex:none!important; margin:0 auto!important; border-radius:50%!important; box-shadow:0 0 0 1px var(--line3), 0 0 0 7px var(--page), 0 0 0 8px var(--line2), 0 20px 40px rgba(0,0,0,.5)!important; transition:transform .6s var(--ease), box-shadow .5s, filter .6s!important}
+.board .big_list.so-orbit>li.so-planet:hover::before{transform:scale(1.07)!important; box-shadow:0 0 0 1px var(--gold), 0 0 0 7px var(--page), 0 0 0 8px var(--gold), 0 0 50px rgba(var(--acc-rgb),.35)!important}
+.board .big_list.so-orbit>li.so-planet .wg-card-top{background:transparent!important; padding:16px 0 0!important; align-items:center!important}
+.board .big_list.so-orbit>li.so-planet .wg-card-title{font-size:23px!important; text-align:center!important; line-height:1.05!important}
+.board .big_list.so-orbit>li.so-planet .wg-card-desc, .board .big_list.so-orbit>li.so-planet .wg-card-bar, .board .big_list.so-orbit>li.so-planet .wg-chips, .board .big_list.so-orbit>li.so-planet .so-card-k{display:none!important}
 .so-pl-n{position:absolute; left:50%; top:-14px; z-index:3; transform:translateX(-50%); padding:3px 7px 2px; border-radius:2px; background:var(--page); box-shadow:0 0 0 1px var(--line3); font:500 9.5px/1 var(--f-mono); letter-spacing:.1em; color:var(--gold-text)}
 /* il centro: l'Orbe, che fa da lente */
-.so-orbit>li.so-sun{position:absolute!important; left:50%!important; top:50%!important; z-index:3; width:340px!important; transform:translate(-50%, -150px)!important; display:flex!important; flex-direction:column!important; align-items:center!important; background:transparent!important; border:0!important; overflow:visible!important; text-align:center!important}
-.so-orbit>li.so-sun:hover{transform:translate(-50%, -150px)!important}
-.so-orbit>li.so-sun::before, .so-orbit>li.so-sun.has-img::before{width:240px!important; height:240px!important; aspect-ratio:1!important; flex:none!important; margin:0 auto!important; border-radius:50%!important; background:radial-gradient(circle at 50% 35%, transparent 35%, rgba(5,5,6,.55)), var(--lens, var(--img)) center / cover no-repeat!important; box-shadow:0 0 0 1px var(--gold), 0 0 0 10px var(--page), 0 0 0 11px rgba(var(--acc-rgb),.5), 0 0 0 26px var(--page), 0 0 0 27px var(--line2), 0 0 90px rgba(var(--acc-rgb),.22), 0 30px 70px rgba(0,0,0,.6)!important; transition:background .5s!important; filter:saturate(.9) brightness(.85)!important}
-.so-orbit>li.so-sun.is-lens::before{filter:saturate(1) brightness(.95)!important}
-.so-orbit>li.so-sun>.wg-card-top, .so-orbit>li.so-sun>.wg-card-bar, .so-orbit>li.so-sun>.wg-chips{display:none!important}
-.so-lens{display:flex; flex-direction:column; align-items:center; width:340px; padding-top:40px}
+.board .big_list.so-orbit>li.so-sun{position:absolute!important; left:50%!important; top:50%!important; z-index:3; width:340px!important; transform:translate(-50%, -180px)!important; display:flex!important; flex-direction:column!important; align-items:center!important; background:transparent!important; border:0!important; overflow:visible!important; text-align:center!important}
+.board .big_list.so-orbit>li.so-sun:hover{transform:translate(-50%, -180px)!important}
+.board .big_list.so-orbit>li.so-sun::before, .board .big_list.so-orbit>li.so-sun.has-img::before{width:240px!important; height:240px!important; aspect-ratio:1!important; flex:none!important; margin:0 auto!important; border-radius:50%!important; background:radial-gradient(circle at 50% 35%, transparent 35%, rgba(5,5,6,.55)), var(--lens, var(--img)) center / cover no-repeat!important; box-shadow:0 0 0 1px var(--gold), 0 0 0 10px var(--page), 0 0 0 11px rgba(var(--acc-rgb),.5), 0 0 0 26px var(--page), 0 0 0 27px var(--line2), 0 0 90px rgba(var(--acc-rgb),.22), 0 30px 70px rgba(0,0,0,.6)!important; transition:background .5s!important; filter:saturate(.9) brightness(.85)!important}
+.board .big_list.so-orbit>li.so-sun.is-lens::before{filter:saturate(1) brightness(.95)!important}
+.board .big_list.so-orbit>li.so-sun>.wg-card-top, .board .big_list.so-orbit>li.so-sun>.wg-card-bar, .board .big_list.so-orbit>li.so-sun>.wg-chips{display:none!important}
+.so-lens{display:flex; flex-direction:column; align-items:center; width:330px; padding-top:38px}
 .so-lens-k{margin:0 0 10px; font:500 9.5px/1 var(--f-mono); letter-spacing:.18em; text-transform:uppercase; color:var(--gold-text)}
 .so-lens-t{font:400 42px/1 var(--f-display); color:var(--text-strong)!important; text-decoration:none!important}
 .so-lens-t:hover{color:var(--gold-text)!important}
-.so-lens-d{margin:10px 0 0; font:400 14.5px/1.45 var(--f-text); color:var(--muted); max-width:300px}
+.so-lens-d{margin:10px 0 0; font:400 14px/1.45 var(--f-text); color:var(--muted); max-width:290px}
 .so-lens-q{margin:8px 0 0; font:italic 400 17px/1.3 var(--f-display); color:var(--gold-text)}
 .so-lens-q:empty{display:none}
 .so-lens-last{margin-top:12px; font-size:12px}
@@ -5643,11 +5602,11 @@ html.wg-light .so-hero .so-hero-grid::before{background:radial-gradient(ellipse 
 .so-lens-last .wg-last-when, .so-lens-last .wg-last-who{font:400 10px/1.5 var(--f-mono)!important; color:var(--muted)!important}
 .so-lens-last .wg-count{display:none}
 @media (max-width:1000px){
-  .av-cat-zodiac-academy .big_list.so-orbit{display:grid!important; grid-template-columns:repeat(2, minmax(0, 1fr)); height:auto; gap:30px 16px!important; padding-top:20px!important}
-  .so-orbit-art{display:none!important}
-  .so-orbit>li.so-planet, .so-orbit>li.so-sun{position:relative!important; left:auto!important; top:auto!important; width:auto!important; transform:none!important}
-  .so-orbit>li.so-sun{grid-column:1 / -1; order:-1}
-  .so-orbit>li.so-planet:hover, .so-orbit>li.so-sun:hover{transform:none!important}
+  .board .av-cat-zodiac-academy .big_list.so-orbit{display:grid!important; grid-template-columns:repeat(2, minmax(0, 1fr)); height:auto; gap:30px 16px!important; padding-top:20px!important}
+  .board .so-orbit-art{display:none!important}
+  .board .big_list.so-orbit>li.so-planet, .board .big_list.so-orbit>li.so-sun{position:relative!important; left:auto!important; top:auto!important; width:auto!important; transform:none!important}
+  .board .big_list.so-orbit>li.so-sun{grid-column:1 / -1; order:-1}
+  .board .big_list.so-orbit>li.so-planet:hover, .board .big_list.so-orbit>li.so-sun:hover{transform:none!important}
 }
 
 /* ---------- le Quattro Case con la Coppa ---------- */
@@ -5708,4 +5667,11 @@ html.wg-light .so-theme-btn .so-tw i{transform:translateX(20px); background:#fff
 .so-foot-q i{height:1px; background:var(--line2)}
 .so-foot q{font:italic 400 24px/1.35 var(--f-display); color:var(--soft)}
 @media (max-width:900px){.so-foot-top{grid-template-columns:1fr; justify-items:center}.so-foot-nav{justify-content:center}}
+
+/* ---------- l'oroscopo: la fila dei segni occupa tutta la larghezza ---------- */
+.so-horo .so-horo-tabs{width:100%; box-sizing:border-box; margin:0 0 18px}
+.so-horo .so-horo-tabs button{display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; height:72px; font-size:21px}
+.so-horo .so-horo-tabs button::after{content:attr(title); font:500 8.5px/1 var(--f-mono); letter-spacing:.14em; text-transform:uppercase; opacity:.7}
+.so-horo .so-horo-tabs button[aria-selected="true"]{box-shadow:inset 0 -2px 0 var(--ec)}
+@media (max-width:760px){.so-horo .so-horo-tabs button::after{display:none}.so-horo .so-horo-tabs button{height:52px}}
 
