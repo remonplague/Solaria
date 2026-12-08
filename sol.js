@@ -12420,11 +12420,11 @@ var WG_CONFIG = {
 })();
 
 /* =====================================================================
-   SOLARIA - il campus di Zodiac Academy intorno all'Orbe
-   Sulla homepage le otto sezioni dell'Accademia girano intorno all'Orbe su un'orbita
-   ellittica. L'Orbe e' una lente: passando su un luogo, al centro compaiono la sua foto,
-   il nome, la descrizione e l'ultimo messaggio. Viali d'oro collegano tutto al centro.
-   E le Quattro Case portano la Coppa: punti, posizione e studenti di ogni Casa.
+   SOLARIA - le tavole dei gruppi e la Coppa delle Case
+   Ogni gruppo di sezioni diventa una tavola incorniciata, tutte uguali: angoli d'oro,
+   un filo interno, qualche stella, un sigillo astronomico col numero del capitolo,
+   il conto dei luoghi e delle discussioni. Le sezioni hanno tutte lo stesso biglietto
+   e le righe sono sempre piene. Le Quattro Case portano la Coppa nei loro biglietti.
    ===================================================================== */
 (function () {
   "use strict";
@@ -12441,153 +12441,115 @@ var WG_CONFIG = {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
-  var NS = "http://www.w3.org/2000/svg";
-
-  function info(li) {
-    var a = q(".wg-card-title a", li),
-      ds = q(".wg-card-desc", li),
-      bar = q(".wg-card-bar", li),
-      S = (window.WG_CONFIG && window.WG_CONFIG.sections) || {},
-      cfg = S[li.id] || {};
-    return {
-      t: a ? a.textContent.trim() : "",
-      href: a ? a.getAttribute("href") : "#",
-      d: ds ? ds.childNodes.length && ds.firstChild.nodeType === 3 ? ds.firstChild.nodeValue.trim() : ds.textContent.trim() : "",
-      q: cfg.quote || "",
-      img: cfg.img || "",
-      last: bar ? bar.innerHTML : "",
-    };
+  function two(n) {
+    return ("0" + n).slice(-2);
   }
-  function campus() {
-    if (B.id !== "board") return;
-    var ul = q(".av-cat-zodiac-academy .big_list");
-    if (!ul || ul.getAttribute("data-orbit")) return;
-    var orb = q("#f65123486", ul),
-      lis = qa(":scope > li.wg-card", ul);
-    if (!orb || lis.length < 5) return;
-    ul.setAttribute("data-orbit", "1");
-    ul.classList.add("so-orbit");
-    var pl = lis.filter(function (li) {
-      return li !== orb;
+  var SIGNS = ["\u2648", "\u2649", "\u264a", "\u264b", "\u264c", "\u264d", "\u264e", "\u264f", "\u2650", "\u2651", "\u2652", "\u2653"];
+
+  /* ---------- il sigillo: anelli, tacche, i dodici segni, il numero ---------- */
+  function seal(n, seed) {
+    var s = seed || 7;
+    function R() {
+      s = (s * 9301 + 49297) % 233280;
+      return s / 233280;
+    }
+    function P(a, r) {
+      return (100 + Math.cos(a) * r).toFixed(1) + " " + (100 + Math.sin(a) * r).toFixed(1);
+    }
+    var o = "",
+      k,
+      a;
+    for (k = 0; k < 72; k++) {
+      a = (k * Math.PI) / 36;
+      var big = k % 6 === 0;
+      o += '<path class="t' + (big ? " is-b" : "") + '" d="M' + P(a, big ? 88 : 91) + "L" + P(a, 96) + '"/>';
+    }
+    for (k = 0; k < 12; k++) {
+      a = (k * Math.PI) / 6;
+      o += '<path class="t" d="M' + P(a, 58) + "L" + P(a, 66) + '"/>';
+      o += '<text class="g" x="' + P(a + Math.PI / 12, 76).split(" ")[0] + '" y="' + P(a + Math.PI / 12, 76).split(" ")[1] + '">' + SIGNS[k] + "\ufe0e</text>";
+    }
+    var st = [],
+      pts = [];
+    for (k = 0; k < 5; k++) {
+      var aa = (3 * Math.PI) / 4 + (k - 2) * 0.2 + (R() - 0.5) * 0.12,
+        rr = 108 + R() * 26;
+      st.push(P(aa, rr));
+    }
+    st.forEach(function (p) {
+      pts.push(p);
     });
-    pl.forEach(function (li, i) {
-      li.classList.add("so-planet");
-      li.style.setProperty("--a", (-90 + (i * 360) / pl.length).toFixed(2) + "deg");
-      li.style.setProperty("--i", i);
-      li.setAttribute("data-i", i);
-      if (!q(".so-pl-n", li)) li.insertAdjacentHTML("afterbegin", '<span class="so-pl-n" aria-hidden="true">' + ("0" + (i + 1)).slice(-2) + "</span>");
-    });
-    orb.classList.add("so-sun");
-    var me = info(orb);
-    orb.insertAdjacentHTML(
-      "beforeend",
-      '<div class="so-lens" aria-live="polite"><p class="so-lens-k">Il cuore del campus</p><a class="so-lens-t" href="' + esc(me.href) + '">' + esc(me.t) + '</a><p class="so-lens-d">' + esc(me.d) + '</p><p class="so-lens-q">' + esc(me.q) + '</p><div class="so-lens-last">' + me.last + "</div></div>",
+    var stars = st
+      .map(function (p, i) {
+        var xy = p.split(" ");
+        return '<circle class="c" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (i % 2 ? 1.4 : 2.2) + '"/>';
+      })
+      .join("");
+    return (
+      '<svg viewBox="0 0 200 200" aria-hidden="true">' +
+      '<circle class="r is-b" cx="100" cy="100" r="96"/><circle class="r" cx="100" cy="100" r="88"/><circle class="r" cx="100" cy="100" r="66"/><circle class="r" cx="100" cy="100" r="58"/><circle class="r" cx="100" cy="100" r="40" stroke-dasharray="1 4"/>' +
+      o +
+      '<path class="k" d="M' + pts.join("L") + '"/>' + stars +
+      '<text class="n" x="100" y="104">' + esc(n) + "</text></svg>"
     );
-    var art = d.createElement("li");
-    art.className = "so-orbit-art";
-    art.setAttribute("aria-hidden", "true");
-    art.innerHTML = '<svg xmlns="' + NS + '"></svg>';
-    ul.insertBefore(art, ul.firstChild);
-    var svg = q("svg", art);
-    function draw() {
-      if (getComputedStyle(art).display === "none") return;
-      var r = ul.getBoundingClientRect(),
-        w = r.width,
-        h = r.height,
-        cx = w / 2,
-        cy = h / 2;
-      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
-      var rx = 0,
-        ry = 0,
-        spokes = "",
-        dots = "";
-      pl.forEach(function (li, i) {
-        var b = li.getBoundingClientRect(),
-          px = b.left - r.left + b.width / 2,
-          py = b.top - r.top + 66;
-        rx = Math.max(rx, Math.abs(px - cx));
-        ry = Math.max(ry, Math.abs(py - cy));
-        spokes += '<line class="sp" data-i="' + i + '" x1="' + cx.toFixed(1) + '" y1="' + cy.toFixed(1) + '" x2="' + px.toFixed(1) + '" y2="' + py.toFixed(1) + '"/>';
-        dots += '<circle class="dt" cx="' + px.toFixed(1) + '" cy="' + py.toFixed(1) + '" r="2.5"/>';
-      });
-      var ticks = "";
-      for (var k = 0; k < 72; k++) {
-        var a = (k * Math.PI) / 36,
-          big = k % 9 === 0,
-          r1 = 1 + (big ? 0.06 : 0.03);
-        ticks += '<line class="tk' + (big ? " is-b" : "") + '" x1="' + (cx + Math.cos(a) * rx * 1.02).toFixed(1) + '" y1="' + (cy + Math.sin(a) * ry * 1.02).toFixed(1) + '" x2="' + (cx + Math.cos(a) * rx * (1.02 + r1 - 1)).toFixed(1) + '" y2="' + (cy + Math.sin(a) * ry * (1.02 + r1 - 1)).toFixed(1) + '"/>';
+  }
+
+  /* ---------- le tavole ---------- */
+  function plates() {
+    if (!d.querySelector(".board")) return;
+    var all = qa(".board>li.skin_tbl");
+    all.forEach(function (li, gi) {
+      var ul = q(".big_list", li),
+        cards = ul ? qa(":scope > li.wg-card", ul) : [],
+        h = q(".mback_center", li),
+        k = h ? (h.getAttribute("data-k") || "").replace(/\D/g, "") : "",
+        num = k || two(gi + 1),
+        name = (q(".mtitle", li) || {}).textContent || "";
+      name = name.trim();
+      if (!q(":scope > .so-deco", li)) {
+        var dots = "",
+          s = (+num || gi + 1) * 97;
+        for (var i = 0; i < 16; i++) {
+          s = (s * 9301 + 49297) % 233280;
+          var x = (s / 233280) * 100;
+          s = (s * 9301 + 49297) % 233280;
+          var y = (s / 233280) * 100;
+          s = (s * 9301 + 49297) % 233280;
+          dots += '<s style="--x:' + x.toFixed(1) + "%;--y:" + y.toFixed(1) + "%;--s:" + (1 + (s % 3) * 0.6).toFixed(1) + "px;--d:-" + (s % 40) / 10 + 's"></s>';
+        }
+        li.insertAdjacentHTML("afterbegin", '<div class="so-deco" aria-hidden="true"><b></b><b></b><b></b><b></b>' + dots + '<div class="so-seal">' + seal(num, (+num || gi + 1) * 31) + "</div></div>");
       }
-      var lr = orb.getBoundingClientRect(),
-        mx = (lr.left - r.left - 14).toFixed(1),
-        my = (lr.top - r.top - 14).toFixed(1),
-        mw = (lr.width + 28).toFixed(1),
-        mh = (lr.height + 28).toFixed(1);
-      svg.innerHTML =
-        '<defs><mask id="so-om" maskUnits="userSpaceOnUse" x="0" y="0" width="' + w + '" height="' + h + '"><rect width="' + w + '" height="' + h + '" fill="#fff"/><rect class="mk" x="' + mx + '" y="' + my + '" width="' + mw + '" height="' + mh + '" rx="24" fill="#000"/></mask></defs><g mask="url(#so-om)">' +
-        '<ellipse class="rg is-o" cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 1.14).toFixed(1) + '" ry="' + (ry * 1.14).toFixed(1) + '"/>' +
-        '<ellipse class="rg" cx="' + cx + '" cy="' + cy + '" rx="' + rx.toFixed(1) + '" ry="' + ry.toFixed(1) + '"/>' +
-        '<ellipse class="rg is-i" cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.62).toFixed(1) + '" ry="' + (ry * 0.62).toFixed(1) + '"/>' +
-        ticks + spokes + dots +
-        '<g class="cm"><ellipse cx="' + cx + '" cy="' + cy + '" rx="' + (rx * 0.62).toFixed(1) + '" ry="' + (ry * 0.62).toFixed(1) + '"/></g></g>';
-    }
-    function fit() {
-      var mk = q(".mk", svg);
-      if (!mk) return;
-      var r = ul.getBoundingClientRect(),
-        lr = orb.getBoundingClientRect();
-      mk.setAttribute("y", (lr.top - r.top - 14).toFixed(1));
-      mk.setAttribute("height", (lr.height + 28).toFixed(1));
-    }
-    draw();
-    var tm = 0;
-    window.addEventListener("resize", function () {
-      clearTimeout(tm);
-      tm = setTimeout(draw, 120);
-    });
-    setTimeout(draw, 600);
-    setTimeout(draw, 2000);
-    /* la lente: il luogo sotto il cursore appare al centro */
-    var lens = q(".so-lens", orb),
-      back = 0;
-    function show(x, li) {
-      clearTimeout(back);
-      orb.classList.toggle("is-lens", !!li);
-      if (x.img) orb.style.setProperty("--lens", 'url("' + x.img.replace(/([?&]w=)\d+/, "$1700") + '")');
-      else orb.style.removeProperty("--lens");
-      q(".so-lens-k", lens).textContent = li ? "N° " + ("0" + (+li.getAttribute("data-i") + 1)).slice(-2) + " · Zodiac Academy" : "Il cuore del campus";
-      var t = q(".so-lens-t", lens);
-      t.textContent = x.t;
-      t.setAttribute("href", x.href);
-      q(".so-lens-d", lens).textContent = x.d;
-      q(".so-lens-q", lens).textContent = x.q;
-      q(".so-lens-last", lens).innerHTML = x.last;
-      fit();
-      qa(".sp", svg).forEach(function (s) {
-        s.classList.toggle("on", !!li && s.getAttribute("data-i") === li.getAttribute("data-i"));
-      });
-    }
-    ul.addEventListener(
-      "pointerenter",
-      function () {
-        pl.forEach(function (li) {
-          var u = info(li).img;
-          if (u) new Image().src = u.replace(/([?&]w=)\d+/, "$1700");
+      if (gi > 0 && !q(":scope > .so-sep", li)) li.insertAdjacentHTML("afterbegin", '<div class="so-sep" aria-hidden="true"><i></i><b>\u2726\ufe0e</b><i></i></div>');
+      /* il conto: luoghi, discussioni, risposte */
+      if (h && cards.length && !q(".so-cat-meta", h)) {
+        var t = 0,
+          r = 0;
+        cards.forEach(function (c) {
+          var m = ((q(".wg-count", c) || {}).textContent || "").match(/(\d+)\D+(\d+)/);
+          if (m) {
+            t += +m[1];
+            r += +m[2];
+          }
         });
-      },
-      { once: true },
-    );
-    pl.forEach(function (li) {
-      var x = info(li);
-      li.addEventListener("mouseenter", function () {
-        show(x, li);
-      });
-      li.addEventListener("focusin", function () {
-        show(x, li);
-      });
-      li.addEventListener("mouseleave", function () {
-        back = setTimeout(function () {
-          show(me, null);
-        }, 260);
+        h.insertAdjacentHTML(
+          "beforeend",
+          '<p class="so-cat-meta"><span><b>' + cards.length + "</b> " + (cards.length === 1 ? "luogo" : "luoghi") + "</span><i></i><span><b>" + t + "</b> " + (t === 1 ? "discussione" : "discussioni") + "</span><i></i><span><b>" + r + "</b> " + (r === 1 ? "risposta" : "risposte") + "</span></p>",
+        );
+      }
+      /* le righe sempre piene */
+      var n = cards.length;
+      cards.forEach(function (c, i) {
+        var sp = 4;
+        if (n === 1) sp = 12;
+        else if (n === 2) sp = 6;
+        else if (n === 4) sp = 3;
+        else if (n % 3 === 2 && i >= n - 2) sp = 6;
+        else if (n % 3 === 1 && i >= n - 4) sp = 3;
+        c.setAttribute("data-span", sp);
+        if (!q(".so-card-n", c)) c.insertAdjacentHTML("afterbegin", '<span class="so-card-n" aria-hidden="true">' + two(i + 1) + '</span><span class="so-card-go" aria-hidden="true">Entra</span>');
+        var top = q(".wg-card-top", c);
+        var cfg = ((window.WG_CONFIG && window.WG_CONFIG.sections) || {})[c.id] || {};
+        if (top && !q(".so-card-k", c)) top.insertAdjacentHTML("afterbegin", '<span class="so-card-k">' + esc(cfg.kick || name + " \u00b7 N\u00b0 " + two(i + 1)) + "</span>");
       });
     });
   }
@@ -12629,7 +12591,7 @@ var WG_CONFIG = {
       var html =
         '<div class="so-hcup">' +
         '<span class="so-hcup-p"><b>' + v + "</b><small>punti</small></span>" +
-        '<span class="so-hcup-r">' + (max > 0 ? rank + "ª" : "&mdash;") + "<small>" + (lead ? "in testa" : "nella Coppa") + "</small></span>" +
+        '<span class="so-hcup-r">' + (max > 0 ? rank + "\u00aa" : "&mdash;") + "<small>" + (lead ? "in testa" : "nella Coppa") + "</small></span>" +
         '<span class="so-hcup-s"><b data-sol-hn="' + k + '">0</b><small>studenti</small></span>' +
         '<i style="--w:' + (max > 0 ? Math.round((v / max) * 100) : 0) + '%"></i></div>';
       var bar = q(".wg-card-bar", li);
@@ -12655,34 +12617,12 @@ var WG_CONFIG = {
         .catch(function () {});
   }
 
-  /* ---------- i dettagli: numeri dei gruppi, numeri delle sezioni ---------- */
-  function details() {
-    qa(".board>li.skin_tbl").forEach(function (li) {
-      if (li.getAttribute("data-n")) return;
-      var h = q(".mback_center", li),
-        k = h ? (h.getAttribute("data-k") || "").replace(/\D/g, "") : "";
-      if (k) li.setAttribute("data-n", k);
-    });
-    qa(".board .big_list").forEach(function (ul) {
-      if (ul.closest(".av-cat-zodiac-academy")) return;
-      var n = 0;
-      qa(":scope > li.wg-card", ul).forEach(function (li) {
-        n++;
-        if (q(".so-card-n", li) || li.classList.contains("so-planet")) return;
-        li.insertAdjacentHTML("afterbegin", '<span class="so-card-n" aria-hidden="true">' + ("0" + n).slice(-2) + '</span><span class="so-card-go" aria-hidden="true">Entra</span>');
-      });
-    });
-  }
-
   function all() {
     try {
-      details();
-    } catch (e) {}
-    try {
-      campus();
-    } catch (e) {}
-    try {
       cup();
+    } catch (e) {}
+    try {
+      plates();
     } catch (e) {}
   }
   function run(W) {
