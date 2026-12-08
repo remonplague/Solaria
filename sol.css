@@ -5653,4 +5653,6 @@ html body .board .mback_center, html.wg-light body .board .mback_center{backgrou
 .sa-w .so-moon{filter:drop-shadow(0 0 10px rgba(255,236,200,.25))}
 /* una regola di ForumFree (div ...top {margin:0 auto}) centrava le schede senza descrizione */
 .board .big_list>li.wg-card>.wg-card-top{margin-left:0!important; margin-right:0!important}
+/* niente alone intorno alla colonna della pagina: le tavole bastano */
+html .container, html.wg-light .container{box-shadow:none!important}
 

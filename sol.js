@@ -12506,6 +12506,7 @@ var WG_CONFIG = {
         num = k || two(gi + 1),
         name = (q(".mtitle", li) || {}).textContent || "";
       name = name.trim();
+      if (B.id === "forum") name = (d.title.split(" - ")[0] || name).trim();
       if (!q(":scope > .so-deco", li)) {
         var dots = "",
           s = (+num || gi + 1) * 97;
@@ -12619,7 +12620,7 @@ var WG_CONFIG = {
 
   /* ---------- la stessa cornice per i pannelli della homepage ---------- */
   function panels() {
-    qa(".so-hall, .so-horo-card, .so-eph.so-eph-strip").forEach(function (el) {
+    qa(".so-hall, .so-horo-card, .so-eph.so-eph-strip, .so-cover").forEach(function (el) {
       if (q(":scope > .so-deco", el)) return;
       el.classList.add("so-plate");
       el.insertAdjacentHTML("afterbegin", '<i class="so-deco" aria-hidden="true"><b></b><b></b><b></b><b></b></i>');
