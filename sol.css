@@ -4180,10 +4180,10 @@ li.vl-cx-post td.right{min-width:0; max-width:100%}
    marchio in Syncopate, numeri e orari in DM Mono.
    ===================================================================== */
 :root{
- --page:#17151a; --frame:transparent; --panel:#201e24; --panel2:#26242b; --panel3:#2d2b33; --tile:#33303a; --head:rgba(23,21,26,.86);
- --solid:#1c1a20; --solid2:#232128;
- --plate:#1f1d23; --card:#29272e;
- --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.15); --line3:rgba(214,176,108,.45);
+ --page:#0c0b09; --frame:transparent; --panel:#17140f; --panel2:#1c1913; --panel3:#231f18; --tile:#2a251d; --head:rgba(12,11,9,.88);
+ --solid:#13110d; --solid2:#1a1712;
+ --plate:rgba(23,20,15,.86); --card:#1d1a14;
+ --line:rgba(236,208,160,.10); --line2:rgba(236,208,160,.17); --line3:rgba(214,176,108,.5);
  --text:#e6e1d6; --text-strong:#fbf7ef; --soft:#d0cabe; --muted:#aba599; --dim:#999386; --faint:#827c71;
  --gold:#d6b06c; --gold-text:#e4c48c; --red:#d8625b; --rose:#d48c9b; --acc:var(--gold); --acc-rgb:214,176,108; --on-acc:#120d05;
  --ember:#e4c48c; --ember-rgb:228,196,140; --storm:#9fb4d6; --storm-rgb:159,180,214; --nebula:#b49ad0; --nebula-rgb:180,154,208;
@@ -4193,7 +4193,7 @@ li.vl-cx-post td.right{min-width:0; max-width:100%}
  --forge:linear-gradient(180deg,#ecd3a0,#d6b06c 55%,#b58c48);
  --brass:var(--forge); --gilt:var(--forge);
  --ink-rgb:245,241,232; --shade-rgb:0,0,0; --radius:3px; --cut:0px;
- --band-ink:#17151a; --band-text:#f5f1e8;
+ --band-ink:#0c0b09; --band-text:#f5f1e8;
  --f-display:'Instrument Serif', 'Times New Roman', Georgia, serif;
  --f-title:'Manrope', 'Segoe UI', system-ui, sans-serif;
  --f-text:'Newsreader', Georgia, 'Times New Roman', serif; --f-thin:'Newsreader', Georgia, serif;
@@ -4206,7 +4206,7 @@ li.vl-cx-post td.right{min-width:0; max-width:100%}
  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
  --dots:none; --bg-photo:none; --bg-filter:none; --hdr-photo:none;
  --photo:saturate(.9) brightness(.9) contrast(1.04); --photo-on:saturate(1) brightness(1) contrast(1.04);
- --veil:rgba(23,21,26,.92);
+ --veil:rgba(12,11,9,.92);
  --hero-title:#f5f1e8; --hero-sub:#bcb7ac;
  --glow:0 0 40px rgba(214,176,108,.12); --halo:0 0 0 1px rgba(214,176,108,.45);
  --chamfer:none;
@@ -4239,9 +4239,11 @@ html.wg-light{
 html{font-synthesis:none; font-variant-numeric:lining-nums; scrollbar-color:rgba(var(--acc-rgb),.4) var(--page); background:var(--page)!important}
 html body{font:400 16.5px/1.62 var(--f-text); color:var(--text); background:transparent!important; -webkit-font-smoothing:antialiased}
 html body::before{background:
-  radial-gradient(ellipse 70% 38% at 50% 108%, rgba(214,150,70,.12), transparent 70%),
-  radial-gradient(ellipse 50% 40% at 0 0, rgba(255,255,255,.035), transparent 70%),
-  radial-gradient(ellipse 50% 40% at 100% 20%, rgba(180,154,208,.05), transparent 70%),
+  radial-gradient(ellipse 60% 45% at 50% -8%, rgba(232,180,100,.16), transparent 70%),
+  radial-gradient(ellipse 45% 35% at 0 55%, rgba(214,150,70,.07), transparent 70%),
+  radial-gradient(ellipse 45% 35% at 100% 80%, rgba(214,150,70,.07), transparent 70%),
+  radial-gradient(ellipse 120% 90% at 50% 40%, transparent 55%, rgba(0,0,0,.55)),
+  url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22480%22 height=%22480%22 viewBox=%220 0 480 480%22%3E%3Cpath d=%22M0 240H480M240 0V480%22 stroke=%22rgba%28230,200,150,.045%29%22 stroke-width=%221%22 stroke-dasharray=%222 6%22/%3E%3Ccircle cx=%22240%22 cy=%22240%22 r=%22170%22 fill=%22none%22 stroke=%22rgba%28230,200,150,.035%29%22 stroke-dasharray=%221 7%22/%3E%3Ccircle cx=%22217%22 cy=%22269%22 r=%221%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22244%22 cy=%22282%22 r=%220.7%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22302%22 cy=%22381%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22146%22 cy=%2244%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22463%22 cy=%22314%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%22299%22 cy=%22399%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%2217%22 cy=%22422%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22373%22 cy=%22157%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%22249%22 cy=%22307%22 r=%221%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22318%22 cy=%22220%22 r=%220.8%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22479%22 cy=%22478%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.32%29%22/%3E%3Ccircle cx=%22151%22 cy=%22110%22 r=%220.8%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%2234%22 cy=%22368%22 r=%221%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22406%22 cy=%22186%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22102%22 cy=%22445%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22180%22 cy=%22340%22 r=%221%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22272%22 cy=%2295%22 r=%220.8%22 fill=%22rgba%28255,240,210,0.32%29%22/%3E%3Ccircle cx=%2242%22 cy=%22160%22 r=%221%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%2265%22 cy=%22339%22 r=%220.6%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%22223%22 cy=%22234%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%22215%22 cy=%2292%22 r=%220.7%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22309%22 cy=%2256%22 r=%221%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%220%22 cy=%22415%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.32%29%22/%3E%3Ccircle cx=%22479%22 cy=%229%22 r=%220.7%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%22478%22 cy=%22289%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Ccircle cx=%2220%22 cy=%2270%22 r=%221%22 fill=%22rgba%28255,240,210,0.32%29%22/%3E%3Ccircle cx=%225%22 cy=%22293%22 r=%220.8%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%2235%22 cy=%2243%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%227%22 cy=%22177%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.45%29%22/%3E%3Ccircle cx=%2261%22 cy=%22282%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%22416%22 cy=%2288%22 r=%220.7%22 fill=%22rgba%28255,240,210,0.32%29%22/%3E%3Ccircle cx=%22436%22 cy=%22393%22 r=%220.7%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%2276%22 cy=%22302%22 r=%221.2%22 fill=%22rgba%28255,240,210,0.25%29%22/%3E%3Ccircle cx=%22330%22 cy=%22186%22 r=%221%22 fill=%22rgba%28255,240,210,0.18%29%22/%3E%3Cpath d=%22M52 92L96 70L138 96L172 84L204 120L186 160%22 fill=%22none%22 stroke=%22rgba%28230,200,150,.10%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2252%22 cy=%2292%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%2296%22 cy=%2270%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22138%22 cy=%2296%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22172%22 cy=%2284%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22204%22 cy=%22120%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22186%22 cy=%22160%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Cpath d=%22M300 330L334 300L372 318L398 286L430 300%22 fill=%22none%22 stroke=%22rgba%28230,200,150,.10%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%22300%22 cy=%22330%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22334%22 cy=%22300%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22372%22 cy=%22318%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22398%22 cy=%22286%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22430%22 cy=%22300%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Cpath d=%22M90 380L120 350L150 372L132 410%22 fill=%22none%22 stroke=%22rgba%28230,200,150,.10%29%22 stroke-width=%22.8%22/%3E%3Ccircle cx=%2290%22 cy=%22380%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22120%22 cy=%22350%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22150%22 cy=%22372%22 r=%221.8%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3Ccircle cx=%22132%22 cy=%22410%22 r=%221.3%22 fill=%22rgba%28240,214,160,.38%29%22/%3E%3C/svg%3E") 0 0 / 480px 480px,
   var(--page)!important; filter:none!important}
 html body::after{background:var(--grain)!important; opacity:1!important}
 html.wg-light body::before{background:
@@ -4254,7 +4256,7 @@ a{color:var(--gold-text); transition:color .25s}
 a:hover{color:var(--text-strong)}
 .container{position:relative; background:transparent!important; border:0!important; box-shadow:none!important; -webkit-backdrop-filter:none; backdrop-filter:none}
 .container::before, .container::after{content:none!important}
-.container, .tabs.top, .tabs.bottom{max-width:1120px}
+.container, .tabs.top, .tabs.bottom{max-width:1040px}
 h1, h2, h3, .mtitle{font-weight:400}
 .al-crest i, .al-rail-btn span, .al-tab-k, .al-kanji, .al-pop-k, .al-ci-pic i, .av-pop-seal, .av-pop-ghost, .al-me-ph{font-family:var(--f-title)!important; font-weight:600!important}
 
@@ -4363,16 +4365,16 @@ input[type=text]:focus, input[type=search]:focus, input[type=number]:focus, text
    il regno come una mappa di destinazioni; poi discussioni e messaggi
    ===================================================================== */
 /* ---------- ogni gruppo e' una tavola incorniciata: stesso disegno per tutti ---------- */
-.board>li.skin_tbl{position:relative; isolation:isolate; margin:0 0 76px!important; padding:44px 44px 40px!important; overflow:visible!important;
+.board>li.skin_tbl{position:relative; isolation:isolate; margin:0 0 46px!important; padding:30px 30px 28px!important; overflow:visible!important;
   background:radial-gradient(ellipse 55% 240px at 88% 0, rgba(var(--acc-rgb),.08), transparent 70%), radial-gradient(ellipse 45% 200px at 0 100%, rgba(var(--nebula-rgb),.05), transparent 70%), var(--plate)!important;
   border:1px solid var(--line2)!important; border-radius:4px!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 40px 70px -40px rgba(0,0,0,.75)!important}
+  box-shadow:inset 0 1px 0 rgba(255,236,200,.06), inset 0 0 60px rgba(214,176,108,.04), 0 30px 60px -30px rgba(0,0,0,.9)!important}
 html.wg-light .board>li.skin_tbl{box-shadow:inset 0 1px 0 #fff, 0 30px 60px -40px rgba(60,48,26,.35)!important}
 .board>li.skin_tbl>*{position:relative; z-index:1}
 .board .mainbg{padding:0!important; background:transparent!important}
 /* la cornice: angoli d'oro, un filo interno, le stelle sparse, il sigillo */
 .board>li.skin_tbl>.so-deco{position:absolute!important; inset:0; z-index:0!important; overflow:hidden; border-radius:inherit; pointer-events:none}
-.so-plate{position:relative!important; isolation:isolate; background:radial-gradient(ellipse 50% 200px at 90% 0, rgba(var(--acc-rgb),.07), transparent 70%), var(--plate)!important; border:1px solid var(--line2)!important; border-radius:4px!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 30px 60px -36px rgba(0,0,0,.7)!important}
+.so-plate{position:relative!important; isolation:isolate; background:radial-gradient(ellipse 50% 200px at 90% 0, rgba(var(--acc-rgb),.08), transparent 70%), var(--plate)!important; border:1px solid var(--line2)!important; border-radius:4px!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 30px 60px -36px rgba(0,0,0,.7)!important}
 html.wg-light .so-plate{box-shadow:inset 0 1px 0 #fff, 0 24px 50px -34px rgba(60,48,26,.3)!important}
 .so-plate>.so-deco{position:absolute!important; inset:0; z-index:0; display:block; overflow:hidden; border-radius:inherit; pointer-events:none}
 .so-plate>:not(.so-deco){position:relative; z-index:1}
@@ -4391,7 +4393,7 @@ html.wg-light .so-plate{box-shadow:inset 0 1px 0 #fff, 0 24px 50px -34px rgba(60
 .so-deco>s{position:absolute; left:var(--x); top:var(--y); width:var(--s); height:var(--s); border-radius:50%; background:#fff6e0; box-shadow:0 0 6px rgba(255,240,200,.8); opacity:.5; animation:so-tw 4s ease-in-out infinite; animation-delay:var(--d)}
 html.wg-light .so-deco>s{background:var(--gold); box-shadow:none; opacity:.35}
 @keyframes so-tw{50%{opacity:.12}}
-.so-seal{position:absolute; right:-70px; top:-70px; width:330px; height:330px; color:var(--gold); opacity:.5}
+.so-seal{position:absolute; right:-60px; top:-60px; width:250px; height:250px; color:var(--gold); opacity:.55; filter:drop-shadow(0 0 8px rgba(214,176,108,.25))}
 html.wg-light .so-seal{opacity:.45}
 .so-seal svg{width:100%; height:100%; overflow:visible; animation:so-rot 240s linear infinite}
 .so-seal .r{fill:none; stroke:currentColor; stroke-width:.6; opacity:.7}
@@ -4407,7 +4409,7 @@ html.wg-light .so-seal{opacity:.45}
 .so-seal .n{animation:so-rot 240s linear infinite reverse; transform-origin:100px 100px; transform-box:view-box}
 @media (prefers-reduced-motion:reduce){.so-seal svg, .so-seal .n, .so-deco>s{animation:none}}
 /* il separatore tra una tavola e l'altra */
-.so-sep{position:absolute!important; left:0; right:0; top:-50px; z-index:1!important; display:flex; align-items:center; justify-content:center; gap:14px; color:var(--gold); pointer-events:none}
+.so-sep{position:absolute!important; left:0; right:0; top:-34px; z-index:1!important; display:flex; align-items:center; justify-content:center; gap:14px; color:var(--gold); pointer-events:none}
 .so-sep::before, .so-sep::after{content:''; flex:0 1 180px; height:1px; background:linear-gradient(90deg, transparent, var(--line3))}
 .so-sep::after{background:linear-gradient(270deg, transparent, var(--line3))}
 .so-sep i{width:5px; height:5px; transform:rotate(45deg); background:currentColor; opacity:.6}
@@ -4415,73 +4417,74 @@ html.wg-light .so-seal{opacity:.45}
 
 /* ---------- l'intestazione del gruppo ---------- */
 .board .mback{position:relative; z-index:1}
-.board .mback_center{position:relative; display:flex!important; flex-direction:column!important; align-items:flex-start!important; justify-content:flex-end!important; height:auto!important; min-height:0!important; padding:0 300px 24px 2px!important; overflow:visible!important; background:none!important; border:0!important; border-bottom:1px solid var(--line2)!important; text-align:left!important}
-.board .mback_center::before{content:attr(data-k)!important; position:static!important; display:flex!important; align-items:center; gap:12px; width:auto!important; height:auto!important; margin:0 0 14px!important; padding:0!important; border:0!important; background:none!important; clip-path:none!important; box-shadow:none!important; filter:none!important; font:500 10.5px/1 var(--f-mono)!important; letter-spacing:.24em!important; text-transform:uppercase!important; color:var(--gold-text)!important; opacity:1!important; transform:none!important}
+.board .mback_center{position:relative; display:flex!important; flex-direction:column!important; align-items:flex-start!important; justify-content:flex-end!important; height:auto!important; min-height:0!important; padding:0 210px 18px 2px!important; overflow:visible!important; background:none!important; border:0!important; border-bottom:1px solid var(--line2)!important; text-align:left!important}
+.board .mback_center::before{content:attr(data-k)!important; position:static!important; display:flex!important; align-items:center; gap:12px; width:auto!important; height:auto!important; margin:0 0 10px!important; padding:0!important; border:0!important; background:none!important; clip-path:none!important; box-shadow:none!important; filter:none!important; font:500 10px/1 var(--f-mono)!important; letter-spacing:.24em!important; text-transform:uppercase!important; color:var(--gold-text)!important; opacity:1!important; transform:none!important}
 .board .mback_center::after{content:''!important; position:absolute!important; left:0; bottom:-1px; top:auto!important; width:96px!important; height:1px!important; margin:0!important; background:var(--gold)!important; transform:none!important; opacity:1!important}
-.board .mtitle{position:relative!important; display:block!important; padding:0!important; border:0!important; background:none!important; box-shadow:none!important; font:400 clamp(42px, 5vw, 64px)/.98 var(--f-display)!important; letter-spacing:-.015em!important; text-transform:none!important; color:var(--text-strong)!important; text-align:left!important}
+.board .mtitle{position:relative!important; display:block!important; padding:0!important; border:0!important; background:none!important; box-shadow:none!important; font:400 clamp(34px, 4vw, 50px)/.98 var(--f-display)!important; letter-spacing:-.01em!important; text-transform:none!important; color:var(--text-strong)!important; text-align:left!important; text-shadow:0 0 30px rgba(232,180,100,.28), 0 0 2px rgba(255,236,200,.25)}
+html.wg-light .board .mtitle{text-shadow:none}
 .board .mtitle a{color:inherit!important}
 .board .mtitle::before{content:none!important}
-.board .mtitle::after{content:attr(data-kick)!important; position:static!important; display:block!important; transform:none!important; margin:14px 0 0!important; white-space:normal; font:600 10.5px/1.5 var(--f-title)!important; letter-spacing:.24em!important; text-transform:uppercase!important; color:var(--soft)!important; text-shadow:none!important}
-.so-cat-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:16px 0 0; font:400 10.5px/1 var(--f-mono); letter-spacing:.08em; color:var(--muted)}
+.board .mtitle::after{content:attr(data-kick)!important; position:static!important; display:block!important; transform:none!important; margin:10px 0 0!important; white-space:normal; font:600 10px/1.5 var(--f-title)!important; letter-spacing:.22em!important; text-transform:uppercase!important; color:var(--soft)!important; text-shadow:none!important}
+.so-cat-meta{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; margin:11px 0 0; font:400 10.5px/1 var(--f-mono); letter-spacing:.08em; color:var(--muted)}
 .so-cat-meta b{font-weight:500; color:var(--text-strong)}
 .so-cat-meta i{width:4px; height:4px; transform:rotate(45deg); background:var(--gold); opacity:.7}
 #forum .container>.board .mback_center{padding-top:0!important}
 #forum .container>.board .mtitle{font-size:40px!important}
-@media (max-width:860px){.board .mback_center{padding-right:120px!important}.so-seal{width:220px; height:220px; right:-60px; top:-60px}.board>li.skin_tbl{padding:34px 22px 26px!important}}
+@media (max-width:860px){.board .mback_center{padding-right:110px!important}.so-seal{width:190px; height:190px; right:-50px; top:-50px}.board>li.skin_tbl{padding:26px 18px 22px!important}}
 @media (max-width:760px){.board .mtitle{font-size:40px!important}}
 
 /* ---------- le sezioni: lo stesso biglietto per tutte ---------- */
-.board .big_list:has(>li.wg-card){display:grid!important; grid-template-columns:repeat(12, minmax(0, 1fr))!important; grid-template-areas:none!important; gap:18px!important; padding:28px 0 0!important; flex-wrap:nowrap!important}
+.board .big_list:has(>li.wg-card){display:grid!important; grid-template-columns:repeat(12, minmax(0, 1fr))!important; grid-template-areas:none!important; gap:14px!important; padding:20px 0 0!important; flex-wrap:nowrap!important}
 .board .big_list>li.wg-card{grid-area:auto!important; grid-column:span 4!important}
 .board .big_list>li.wg-card[data-span="3"]{grid-column:span 3!important}
 .board .big_list>li.wg-card[data-span="6"]{grid-column:span 6!important}
 .board .big_list>li.wg-card[data-span="12"]{grid-column:span 12!important}
 @media (max-width:1000px){.board .big_list>li.wg-card, .board .big_list>li.wg-card[data-span]{grid-column:span 6!important}}
 @media (max-width:620px){.board .big_list>li.wg-card, .board .big_list>li.wg-card[data-span]{grid-column:span 12!important}}
-.board .big_list>li.wg-card{--band:var(--card); --ac:var(--acc, var(--gold)); position:relative; display:flex!important; flex-direction:column!important; align-items:stretch!important; flex:none!important; width:auto!important; min-width:0!important; max-width:none!important; margin:0!important; padding:7px 7px 0!important; text-align:left!important;
+.board .big_list>li.wg-card{--band:var(--card); --ac:var(--acc, var(--gold)); position:relative; display:flex!important; flex-direction:column!important; align-items:stretch!important; flex:none!important; width:auto!important; min-width:0!important; max-width:none!important; margin:0!important; padding:6px 6px 0!important; text-align:left!important;
   background:linear-gradient(180deg, color-mix(in srgb, var(--card), #fff 3%), var(--card))!important; border:1px solid var(--line2)!important; border-radius:3px!important; overflow:hidden;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 22px 40px -26px rgba(0,0,0,.8)!important; transition:transform .5s var(--ease), border-color .35s, box-shadow .5s!important}
 html.wg-light .board .big_list>li.wg-card{background:var(--card)!important; box-shadow:0 1px 0 rgba(255,255,255,.9) inset, 0 18px 34px -24px rgba(60,48,26,.35)!important}
 .board .big_list>li.wg-card:hover{border-color:var(--line3)!important; transform:translateY(-4px)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 30px 50px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(var(--acc-rgb),.18), 0 0 40px rgba(var(--acc-rgb),.08)!important}
 /* la fotografia, incorniciata come una stampa */
-.board .big_list>li.wg-card::before, .board .big_list>li.wg-card.has-img::before{content:''!important; display:block!important; position:relative!important; inset:auto!important; order:0; flex:none!important; width:100%!important; height:178px!important; aspect-ratio:auto!important; min-height:0!important; margin:0!important; border:0!important; border-radius:2px!important;
+.board .big_list>li.wg-card::before, .board .big_list>li.wg-card.has-img::before{content:''!important; display:block!important; position:relative!important; inset:auto!important; order:0; flex:none!important; width:100%!important; height:134px!important; aspect-ratio:auto!important; min-height:0!important; margin:0!important; border:0!important; border-radius:2px!important;
   background:linear-gradient(180deg, rgba(0,0,0,.12), transparent 30%, transparent 55%, rgba(0,0,0,.45)), var(--img, linear-gradient(135deg, #2e2b33, #1d1b21)) center / cover no-repeat!important;
-  filter:var(--photo)!important; outline:1px solid rgba(255,255,255,.22); outline-offset:-7px; transition:filter .6s, outline-color .4s!important; transform:none!important; opacity:1!important; clip-path:none!important; mask:none!important; -webkit-mask:none!important}
+  filter:var(--photo)!important; outline:1px solid rgba(255,236,200,.24); outline-offset:-6px; transition:filter .6s, outline-color .4s!important; transform:none!important; opacity:1!important; clip-path:none!important; mask:none!important; -webkit-mask:none!important}
 html.wg-light .board .big_list>li.wg-card::before{background:linear-gradient(180deg, transparent 55%, rgba(0,0,0,.25)), var(--img, linear-gradient(135deg, #ddd, #eee)) center / cover no-repeat!important; outline-color:rgba(255,255,255,.6)}
 .board .big_list>li.wg-card:hover::before{filter:var(--photo-on)!important; outline-color:rgba(var(--acc-rgb),.85)}
 /* la riga di colore in fondo: oro per tutti, il colore dell'Elemento per le Case */
 .board .big_list>li.wg-card::after{content:''!important; display:block!important; position:absolute!important; left:0; right:0; top:auto!important; bottom:0; height:2px!important; z-index:3; background:linear-gradient(90deg, transparent, var(--ac), transparent)!important; opacity:0!important; transform:none!important; filter:none!important; transition:opacity .4s}
 .board .big_list>li.wg-card:hover::after{opacity:1!important}
 /* numero, invito, gioiello */
-.so-card-n{position:absolute; left:17px; top:17px; z-index:3; padding:4px 7px 3px; border-radius:2px; background:rgba(15,13,18,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); font:500 9.5px/1 var(--f-mono); letter-spacing:.1em; color:#f5f1e8}
-.so-card-go{position:absolute; right:17px; top:17px; z-index:3; padding:5px 9px 4px; border-radius:2px; background:#f5f1e8; color:#17151a; font:700 9px/1 var(--f-title); letter-spacing:.2em; text-transform:uppercase; opacity:0; transform:translateY(-4px); transition:opacity .35s, transform .35s var(--ease)}
+.so-card-n{position:absolute; left:14px; top:14px; z-index:3; padding:4px 7px 3px; border-radius:2px; background:rgba(15,13,18,.6); -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px); box-shadow:inset 0 0 0 1px rgba(255,255,255,.2); font:500 9.5px/1 var(--f-mono); letter-spacing:.1em; color:#f5f1e8}
+.so-card-go{position:absolute; right:14px; top:14px; z-index:3; padding:5px 9px 4px; border-radius:2px; background:#f5f1e8; color:#17151a; font:700 9px/1 var(--f-title); letter-spacing:.2em; text-transform:uppercase; opacity:0; transform:translateY(-4px); transition:opacity .35s, transform .35s var(--ease)}
 li.wg-card:hover .so-card-go{opacity:1; transform:none}
-.board .big_list>li.wg-card>.wg-card-top::before{content:''; position:absolute; left:17px; top:-5px; width:9px; height:9px; transform:rotate(45deg); background:var(--card); box-shadow:inset 0 0 0 1px var(--ac); transition:background .4s}
+.board .big_list>li.wg-card>.wg-card-top::before{content:''; position:absolute; left:14px; top:-5px; width:9px; height:9px; transform:rotate(45deg); background:var(--card); box-shadow:inset 0 0 0 1px var(--ac); transition:background .4s}
 .board .big_list>li.wg-card:hover>.wg-card-top::before{background:var(--ac)}
 /* il testo */
-.wg-card .wg-card-top{position:relative; z-index:1; order:1; display:flex; flex-direction:column; align-items:flex-start; margin:0!important; padding:18px 14px 0!important; text-align:left!important; background:transparent!important}
-.wg-card .so-card-k{order:0; margin:0 0 9px; font:500 9.5px/1.3 var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--gold-text)}
+.wg-card .wg-card-top{position:relative; z-index:1; order:1; display:flex; flex-direction:column; align-items:flex-start; margin:0!important; padding:13px 11px 0!important; text-align:left!important; background:transparent!important}
+.wg-card .so-card-k{order:0; margin:0 0 6px; font:500 9px/1.3 var(--f-mono); letter-spacing:.16em; text-transform:uppercase; color:var(--gold-text)}
 .av-cat-le-quattro-case .wg-card .so-card-k{color:color-mix(in srgb, var(--ac) 70%, #fff)}
 html.wg-light .av-cat-le-quattro-case .wg-card .so-card-k{color:color-mix(in srgb, var(--ac) 60%, #000)}
-.wg-card .wg-card-title{position:static!important; order:1; padding:0!important; margin:0!important; font:400 29px/1.02 var(--f-display)!important; letter-spacing:-.005em!important; text-transform:none!important; text-align:left!important; background:transparent!important}
-.board .big_list>li.wg-card[data-span="3"] .wg-card-title{font-size:26px!important}
+.wg-card .wg-card-title{position:static!important; order:1; padding:0!important; margin:0!important; font:400 24px/1.04 var(--f-display)!important; letter-spacing:-.005em!important; text-transform:none!important; text-align:left!important; background:transparent!important}
+.board .big_list>li.wg-card[data-span="3"] .wg-card-title{font-size:22px!important}
 .wg-card .wg-card-title::before{content:none!important}
 .wg-card .wg-card-title a{color:var(--text-strong)!important}
 .wg-card .wg-card-title a::before{display:none!important}
 .wg-card.on .wg-card-title a::after{content:''; display:inline-block; width:7px; height:7px; margin:0 0 .45em .4em; border-radius:50%; background:var(--gold); box-shadow:0 0 10px rgba(var(--acc-rgb),.8); vertical-align:middle}
-.wg-card .wg-card-desc{order:2; width:auto!important; max-width:none!important; margin:0!important; padding:9px 0 16px!important; text-align:left!important; background:transparent!important; font:400 15px/1.5 var(--f-text)!important; color:var(--muted)!important}
+.wg-card .wg-card-desc{order:2; width:auto!important; max-width:none!important; margin:0!important; padding:6px 0 12px!important; text-align:left!important; background:transparent!important; font:400 14px/1.45 var(--f-text)!important; color:var(--muted)!important; display:-webkit-box!important; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .board .big_list>li.wg-card:hover .wg-card-desc{color:var(--soft)!important}
 .wg-card .so-q, .wg-card .wg-card-rule{display:none!important}
-.wg-card .wg-chips{order:3; justify-content:flex-start!important; gap:6px!important; padding:0 14px 16px!important; background:transparent!important}
+.wg-card .wg-chips{order:3; justify-content:flex-start!important; gap:6px!important; padding:0 11px 12px!important; background:transparent!important}
 .wg-card .wg-chips a{border:1px solid var(--line2)!important; border-radius:2px!important; padding:7px 10px 6px!important; font:700 9.5px/1 var(--f-title)!important; letter-spacing:.16em!important; text-transform:uppercase; color:var(--soft)!important; background:transparent!important}
 .wg-card .wg-chips a:hover{border-color:var(--gold)!important; color:var(--text-strong)!important}
 /* il vassoio dell'ultimo messaggio */
-.board .big_list>li.wg-card .wg-card-bar{order:5; position:relative; margin:auto -7px 0!important; border-top:1px solid var(--line)!important; border-bottom:0!important; padding:12px 21px!important; background:rgba(0,0,0,.16)!important}
+.board .big_list>li.wg-card .wg-card-bar{order:5; position:relative; margin:auto -6px 0!important; border-top:1px solid var(--line)!important; border-bottom:0!important; padding:9px 17px!important; background:rgba(0,0,0,.22)!important}
 html.wg-light .board .big_list>li.wg-card .wg-card-bar{background:rgba(60,48,26,.035)!important}
-.wg-card .wg-last-title{font:500 14px/1.3 var(--f-title)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text)!important}
+.wg-card .wg-last-title{font:500 13px/1.3 var(--f-title)!important; letter-spacing:0!important; text-transform:none!important; color:var(--text)!important}
 .wg-card .wg-last-when, .wg-card .wg-last-who{font:400 10px/1.6 var(--f-mono)!important; letter-spacing:.02em!important; text-transform:none!important; color:var(--muted)!important}
 .wg-card .wg-last-who a{color:var(--gold-text)!important}
-.wg-card .wg-last-empty{font:italic 400 14px/1.3 var(--f-text)!important; color:var(--dim)!important}
+.wg-card .wg-last-empty{font:italic 400 13px/1.3 var(--f-text)!important; color:var(--dim)!important}
 .wg-card .wg-count{font:500 9.5px/1 var(--f-mono)!important; letter-spacing:.1em!important; text-transform:uppercase; color:var(--dim)!important}
 .wg-card .wg-ava{border-radius:50%!important; clip-path:none!important; box-shadow:0 0 0 1px var(--line2)!important}
 /* le Case: stesso biglietto, nel colore dell'Elemento */
@@ -4594,6 +4597,22 @@ html .al-kick, html.wg-light .al-kick{display:inline-block!important; padding:6p
 .olf-chi-k{font:700 10px/1 var(--f-title)!important; letter-spacing:.22em!important; color:var(--gold-text)!important}
 .olf-chi-c{border-radius:2px!important; border:1px solid var(--line2)!important; background:var(--panel)!important; color:var(--text)!important}
 .olf-chi-c.is-on, .olf-chi-c[aria-pressed="true"], .olf-chi-c.on{border-color:var(--gold)!important; box-shadow:0 0 0 3px rgba(var(--acc-rgb),.14)!important}
+
+/* ---------- il cielo dietro la pagina ---------- */
+canvas.so-night{position:fixed!important; inset:0; z-index:-1; width:100vw; height:100vh; pointer-events:none}
+.so-bgmap{position:fixed; left:50%; top:46%; z-index:-1; width:min(1500px, 150vw); aspect-ratio:1; margin:calc(min(1500px, 150vw) / -2) 0 0 calc(min(1500px, 150vw) / -2); color:#d6b06c; opacity:.075; pointer-events:none; transform:translateY(var(--sy, 0px))}
+.so-bgmap svg{width:100%; height:100%; animation:so-rot 600s linear infinite}
+.so-bgmap circle, .so-bgmap ellipse, .so-bgmap path{fill:none; stroke:currentColor; stroke-width:1.2}
+.so-bgmap .th{stroke-width:.6}
+.so-bgmap .dt{stroke-dasharray:2 8}
+.so-bgmap .sp{stroke-width:.8; stroke-dasharray:1 6}
+.so-bgmap text{fill:currentColor; stroke:none; font:30px/1 var(--f-sym); text-anchor:middle; dominant-baseline:central}
+html.wg-light .so-bgmap{color:#a77b2c; opacity:.07}
+@media (prefers-reduced-motion:reduce){.so-bgmap svg{animation:none}}
+/* un riflesso che attraversa la fotografia */
+.so-sheen{position:absolute; left:6px; right:6px; top:6px; height:134px; z-index:2; overflow:hidden; border-radius:2px; pointer-events:none}
+.so-sheen::after{content:''; position:absolute; top:0; bottom:0; left:-60%; width:45%; background:linear-gradient(100deg, transparent, rgba(255,240,210,.22), transparent); transform:skewX(-18deg); transition:left .9s var(--ease)}
+li.wg-card:hover .so-sheen::after{left:120%}
 
 /* =====================================================================
    SOLARIA - la scheda: la carta natale. Il ritratto in un arco di cattedrale con la ruota
@@ -5624,7 +5643,7 @@ html.wg-light .so-theme-btn .so-tw i{transform:translateX(20px); background:#fff
 @media (max-width:760px){.so-theme-btn b{display:none}.so-theme-btn{padding:0 8px}}
 
 /* ---------- in fondo: marchio, Elementi, scorciatoie ---------- */
-.so-foot{display:block!important; max-width:1120px; margin:40px auto 0; padding:56px 28px 44px; border-top:1px solid var(--line); text-align:center}
+.so-foot{display:block!important; max-width:1040px; margin:40px auto 0; padding:56px 28px 44px; border-top:1px solid var(--line); text-align:center}
 .so-foot-top{display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:30px; padding-bottom:34px; border-bottom:1px solid var(--line)}
 .so-foot .so-foot-g{margin:0; font:700 15px/1 var(--f-brand); letter-spacing:.46em; color:var(--text-strong)}
 .so-foot-els{display:flex; justify-content:center; gap:22px; margin:0}
@@ -5655,4 +5674,17 @@ html body .board .mback_center, html.wg-light body .board .mback_center{backgrou
 .board .big_list>li.wg-card>.wg-card-top{margin-left:0!important; margin-right:0!important}
 /* niente alone intorno alla colonna della pagina: le tavole bastano */
 html .container, html.wg-light .container{box-shadow:none!important}
+
+/* ---------- tutto piu' raccolto: testata, effemeridi, sala, oroscopo ---------- */
+.so-hero{height:88vh!important; height:88svh!important; min-height:600px!important; max-height:900px!important}
+.so-eph-strip>div{padding:13px 16px!important}
+.so-hall{margin:14px 0 0!important}
+.so-hall>div:not(.so-deco){padding:20px 22px 18px!important}
+.so-horo{margin:56px 0 46px!important}
+.so-sec-h{margin:0 0 20px!important; padding:0 0 14px!important}
+.so-sec-h h2{font-size:clamp(34px, 4vw, 50px)!important}
+.so-horo .so-horo-tabs{margin:0 0 12px!important}
+.so-horo .so-horo-tabs button{height:60px!important; gap:6px!important}
+.so-horo-card{padding:22px 24px!important; gap:24px!important}
+html body .board{margin-top:0!important}
 

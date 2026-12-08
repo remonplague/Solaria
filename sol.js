@@ -12548,6 +12548,7 @@ var WG_CONFIG = {
         else if (n % 3 === 1 && i >= n - 4) sp = 3;
         c.setAttribute("data-span", sp);
         if (!q(".so-card-n", c)) c.insertAdjacentHTML("afterbegin", '<span class="so-card-n" aria-hidden="true">' + two(i + 1) + '</span><span class="so-card-go" aria-hidden="true">Entra</span>');
+        if (!q(".so-sheen", c)) c.insertAdjacentHTML("afterbegin", '<i class="so-sheen" aria-hidden="true"></i>');
         var top = q(".wg-card-top", c);
         var cfg = ((window.WG_CONFIG && window.WG_CONFIG.sections) || {})[c.id] || {};
         if (top && !q(".so-card-k", c)) top.insertAdjacentHTML("afterbegin", '<span class="so-card-k">' + esc(cfg.kick || name + " \u00b7 N\u00b0 " + two(i + 1)) + "</span>");
@@ -12647,5 +12648,203 @@ var WG_CONFIG = {
   all();
   setTimeout(all, 1200);
   setTimeout(all, 3500);
+})();
+
+/* =====================================================================
+   SOLARIA - il cielo dietro la pagina
+   Di notte, dietro a tutto: un grande astrolabio d'oro che gira piano, stelle che
+   pulsano, polvere d'oro che sale e ogni tanto una stella cadente. Scorrendo la pagina
+   il cielo si muove piu' lentamente del contenuto, cosi' si sente la profondita'.
+   Di giorno resta solo un po' di polvere d'oro. Niente animazioni se il sistema
+   chiede movimento ridotto; si ferma quando la scheda non e' visibile.
+   ===================================================================== */
+(function () {
+  "use strict";
+  var d = document,
+    H = d.documentElement,
+    W = window;
+  if (W.self !== W.top) return;
+  if (d.querySelector(".so-night")) return;
+  var reduce = W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SIGNS = ["♈", "♉", "♊", "♋", "♌", "♍", "♎", "♏", "♐", "♑", "♒", "♓"];
+
+  function astrolabe() {
+    function P(a, r) {
+      return (500 + Math.cos(a) * r).toFixed(1) + " " + (500 + Math.sin(a) * r).toFixed(1);
+    }
+    var o = "",
+      k,
+      a;
+    for (k = 0; k < 180; k++) {
+      a = (k * Math.PI) / 90;
+      o += '<path d="M' + P(a, k % 15 === 0 ? 452 : k % 5 === 0 ? 462 : 468) + "L" + P(a, 476) + '"/>';
+    }
+    for (k = 0; k < 12; k++) {
+      a = (k * Math.PI) / 6;
+      o += '<path d="M' + P(a, 300) + "L" + P(a, 452) + '" class="sp"/>';
+      var g = P(a + Math.PI / 12, 410).split(" ");
+      o += '<text x="' + g[0] + '" y="' + g[1] + '">' + SIGNS[k] + "︎</text>";
+    }
+    for (k = 0; k < 24; k++) {
+      a = (k * Math.PI) / 12;
+      o += '<path d="M' + P(a, 230) + "L" + P(a, 244) + '"/>';
+    }
+    return (
+      '<svg viewBox="0 0 1000 1000" aria-hidden="true">' +
+      '<circle cx="500" cy="500" r="478"/><circle cx="500" cy="500" r="452"/><circle cx="500" cy="500" r="370" class="th"/><circle cx="500" cy="500" r="300"/><circle cx="500" cy="500" r="244"/><circle cx="500" cy="500" r="230" class="th"/><circle cx="500" cy="500" r="120" class="dt"/>' +
+      '<ellipse cx="500" cy="560" rx="300" ry="150" class="th"/><path d="M200 500H800M500 200V800" class="dt"/>' +
+      o +
+      "</svg>"
+    );
+  }
+
+  function build() {
+    var map = d.createElement("div");
+    map.className = "so-bgmap";
+    map.setAttribute("aria-hidden", "true");
+    map.innerHTML = astrolabe();
+    var cv = d.createElement("canvas");
+    cv.className = "so-night";
+    cv.setAttribute("aria-hidden", "true");
+    d.body.insertBefore(cv, d.body.firstChild);
+    d.body.insertBefore(map, d.body.firstChild);
+    return [cv, map];
+  }
+
+  function start(cv, map) {
+    var x = cv.getContext("2d");
+    if (!x) return;
+    var w = 0,
+      h = 0,
+      dpr = Math.min(W.devicePixelRatio || 1, 1.5),
+      stars = [],
+      motes = [],
+      shoot = null,
+      run = true,
+      last = 0,
+      sy = 0;
+    function size() {
+      w = W.innerWidth;
+      h = W.innerHeight;
+      cv.width = Math.round(w * dpr);
+      cv.height = Math.round(h * dpr);
+      cv.style.width = w + "px";
+      cv.style.height = h + "px";
+      x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round((w * h) / 9000);
+      stars = [];
+      for (var i = 0; i < n; i++)
+        stars.push({
+          x: Math.random() * w,
+          y: Math.random() * h * 1.6,
+          r: Math.random() < 0.08 ? 1.3 + Math.random() * 0.8 : 0.35 + Math.random() * 0.8,
+          p: Math.random() * Math.PI * 2,
+          s: 0.4 + Math.random() * 1.4,
+          z: 0.04 + Math.random() * 0.12,
+          g: Math.random() < 0.25,
+        });
+    }
+    function mote() {
+      return { x: Math.random() * w, y: h + 10, vy: 0.12 + Math.random() * 0.3, vx: (Math.random() - 0.5) * 0.15, r: 0.6 + Math.random() * 1.4, a: 0, life: 0, max: 500 + Math.random() * 700, ph: Math.random() * 6 };
+    }
+    size();
+    W.addEventListener("resize", size);
+    W.addEventListener(
+      "scroll",
+      function () {
+        sy = W.scrollY || 0;
+        if (map) map.style.setProperty("--sy", (-sy * 0.05).toFixed(1) + "px");
+      },
+      { passive: true },
+    );
+    d.addEventListener("visibilitychange", function () {
+      run = !d.hidden;
+      if (run) requestAnimationFrame(loop);
+    });
+    function loop(t) {
+      if (!run) return;
+      if (t - last < 33) return requestAnimationFrame(loop);
+      last = t;
+      var day = H.classList.contains("wg-light");
+      x.clearRect(0, 0, w, h);
+      if (!day) {
+        for (var i = 0; i < stars.length; i++) {
+          var s = stars[i],
+            yy = (((s.y - sy * s.z) % (h * 1.6)) + h * 1.6) % (h * 1.6);
+          if (yy > h + 4) continue;
+          var tw = 0.55 + 0.45 * Math.sin(t * 0.001 * s.s + s.p);
+          x.globalAlpha = tw * (s.r > 1.2 ? 0.95 : 0.6);
+          x.fillStyle = s.g ? "#f3d9a0" : "#fff8ea";
+          x.beginPath();
+          x.arc(s.x, yy, s.r, 0, 6.283);
+          x.fill();
+          if (s.r > 1.2) {
+            x.globalAlpha = tw * 0.18;
+            x.beginPath();
+            x.arc(s.x, yy, s.r * 4, 0, 6.283);
+            x.fill();
+          }
+        }
+        if (!shoot && Math.random() < 0.004) shoot = { x: Math.random() * w * 0.8 + w * 0.1, y: Math.random() * h * 0.4, vx: 7 + Math.random() * 5, vy: 3 + Math.random() * 2, l: 0 };
+        if (shoot) {
+          shoot.l++;
+          shoot.x += shoot.vx;
+          shoot.y += shoot.vy;
+          var gr = x.createLinearGradient(shoot.x, shoot.y, shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
+          gr.addColorStop(0, "rgba(255,244,220,.9)");
+          gr.addColorStop(1, "rgba(255,244,220,0)");
+          x.globalAlpha = Math.max(0, 1 - shoot.l / 50);
+          x.strokeStyle = gr;
+          x.lineWidth = 1.4;
+          x.beginPath();
+          x.moveTo(shoot.x, shoot.y);
+          x.lineTo(shoot.x - shoot.vx * 14, shoot.y - shoot.vy * 14);
+          x.stroke();
+          if (shoot.l > 50 || shoot.x > w + 50) shoot = null;
+        }
+      }
+      /* la polvere d'oro che sale */
+      if (motes.length < (day ? 14 : 34) && Math.random() < 0.2) motes.push(mote());
+      for (var m = motes.length - 1; m >= 0; m--) {
+        var o = motes[m];
+        o.life++;
+        o.y -= o.vy;
+        o.x += o.vx + Math.sin((o.life + o.ph * 60) * 0.02) * 0.2;
+        var k = o.life / o.max;
+        o.a = k < 0.15 ? k / 0.15 : k > 0.75 ? (1 - k) / 0.25 : 1;
+        if (o.life > o.max || o.y < -10) {
+          motes.splice(m, 1);
+          continue;
+        }
+        x.globalAlpha = o.a * (day ? 0.35 : 0.55);
+        x.fillStyle = day ? "#b98a3a" : "#f0c878";
+        x.beginPath();
+        x.arc(o.x, o.y, o.r, 0, 6.283);
+        x.fill();
+        x.globalAlpha = o.a * (day ? 0.08 : 0.14);
+        x.beginPath();
+        x.arc(o.x, o.y, o.r * 5, 0, 6.283);
+        x.fill();
+      }
+      x.globalAlpha = 1;
+      requestAnimationFrame(loop);
+    }
+    if (reduce) {
+      /* una sola immagine ferma */
+      last = -1e9;
+      run = true;
+      loop(0);
+      run = false;
+      return;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  function go() {
+    if (!d.body) return setTimeout(go, 50);
+    var b = build();
+    start(b[0], b[1]);
+  }
+  go();
 })();
 
