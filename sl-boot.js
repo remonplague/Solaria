@@ -18,6 +18,9 @@
       });
     });
   } catch (e) {}
+  /* la copertina sta su GitHub accanto a questo file */
+  var BASE = "";
+  try { BASE = (document.currentScript && document.currentScript.src || "").replace(/[^\/?#]*([?#].*)?$/, ""); } catch (e) {}
   var H = document.documentElement, t = null, h = new Date().getHours();
   try { t = localStorage.getItem("um:tema"); } catch (e) {}
   if (h < 5) h += 24;
@@ -34,7 +37,7 @@
     "html.um-locked body>*:not(#um-gate){display:none!important}" +
     "html.um-locked,html.um-locked body{overflow:hidden!important;margin:0!important;padding:0!important;background:" + (light ? "#f1ebdf" : "#0a0a0b") + "!important}" +
     "#um-gate{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;font-family:'Space Mono',monospace;color:" + (light ? "#3a3226" : "#e6e1d6") + "}" +
-    "#um-gate:before{content:'';position:absolute;inset:-30px;background:url('https://images.unsplash.com/photo-1495316364083-b5916626072e?auto=format&fit=crop&w=1600&q=60') center/cover;filter:blur(3px) grayscale(1) brightness(" + (light ? "1.15" : ".5") + ");opacity:" + (light ? ".4" : ".95") + "}" +
+    "#um-gate:before{content:'';position:absolute;inset:-30px;background:url('" + (BASE ? BASE + "copertina.jpg" : "") + "') 62% 50%/cover;filter:blur(3px) brightness(" + (light ? "1.15" : ".5") + ");opacity:" + (light ? ".4" : ".95") + "}" +
     "#um-gate:after{content:'';position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 45%,transparent," + (light ? "rgba(241,235,223,.92)" : "rgba(10,10,11,.9)") + ")}" +
     "#um-gate .ug{position:relative;z-index:1;width:min(470px,88vw);padding:42px 38px 34px;text-align:center;border:1px solid " + (light ? "#d8c9a8" : "rgba(232,176,74,.35)") + ";background:" + (light ? "rgba(251,247,238,.92)" : "rgba(12,11,10,.88)") + ";animation:ugIn .9s cubic-bezier(.2,.8,.2,1)}" +
     "#um-gate svg{width:64px;height:64px;fill:none;stroke:" + acc + ";stroke-width:2;stroke-linecap:round}" +

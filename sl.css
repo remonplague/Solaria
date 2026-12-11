@@ -1396,11 +1396,11 @@ html.um-on{
   --f-sc:"Playfair Display",Georgia,serif; --f-br:"Space Mono",ui-monospace,monospace; --f-sym:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol",sans-serif;
 }
 html.um-ossidiana{
-  --bg:#0a0a0b; --bg2:#0d0d0e; --pan:#101012; --pan2:#151517; --pan3:#1b1b1e;
-  --ln:#1d1d20; --ln2:#28282b; --ln3:#43413c;
+  --bg:#0a0a0a; --bg2:#0d0d0d; --pan:#101010; --pan2:#151515; --pan3:#1b1b1b;
+  --ln:#1d1d1d; --ln2:#282828; --ln3:#43413c;
   --tx:#e6e1d6; --tx2:#a8a296; --mu:#6f6a61; --hd:#f8f3e8; --or:#e8b04a; --or2:#f6d488; --or3:#7c5615; --ink:#140f05;
   --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#140f05;
-  --glass:rgba(10,10,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.12) brightness(.68);
+  --glass:rgba(10,10,10,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.12) brightness(.68);
   --sh:4px 4px 0 #b47b1c; --sh-s:2px 2px 0 #b47b1c; --pq:rgba(255,255,255,.02);
   --lilla:#c9b8e8; --uva:#e8b04a; --luna:#c9cfdc;
 }
@@ -1428,9 +1428,10 @@ html.um-on ::selection{background:var(--or);color:var(--ink)}
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4z' fill='%23e8b04a'/%3E%3C/svg%3E") 100% 100%/12px 12px no-repeat!important}
 
 /* ---------- l'ingresso: una foto vera, come in Oltre la Foschia e a Prythian ---------- */
-/* la foto e' specchiata, cosi' il castello sta a destra e il titolo a sinistra, come la statua di Oltre la Foschia */
-html.um-on .um-hero-img{width:100%;transform:scaleX(-1);background-position:50% 42%!important;filter:grayscale(1) contrast(1.12) brightness(.8)!important;-webkit-mask:linear-gradient(270deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.5) 32%,#000 60%),linear-gradient(0deg,transparent 0%,#000 22%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(270deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.5) 32%,#000 60%) intersect,linear-gradient(0deg,transparent 0%,#000 22%)!important}
-html.um-candele .um-hero-img{filter:grayscale(1) contrast(1.04) brightness(1.04)!important}
+/* la copertina: l'immagine scelta dallo staff, a colori, ritagliata con il castello a destra (a sinistra c'e' il titolo) */
+html.um-on .um-hero-img{width:100%;transform:none;background-position:62% 50%!important;filter:saturate(.96) contrast(1.04) brightness(.88)!important;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.58) 28%,#000 54%),linear-gradient(0deg,transparent 0%,#000 20%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(90deg,rgba(0,0,0,.32) 0%,rgba(0,0,0,.58) 28%,#000 54%) intersect,linear-gradient(0deg,transparent 0%,#000 20%)!important}
+html.um-candele .um-hero{--or:#e8b04a;--or3:#b47b1c;--sh:6px 6px 0 #b47b1c}
+html.um-candele .um-hero-img{filter:saturate(1) contrast(1.02) brightness(.96)!important}
 .um-hero .um-hero-t{z-index:3;pointer-events:none}
 .um-hero .um-hero-t a, .um-hero .um-hero-t button{pointer-events:auto}
 .um-hero h1{font-size:clamp(64px,8vw,132px)!important;color:#f8f3e8!important;text-shadow:6px 6px 0 #b47b1c!important}
@@ -1531,3 +1532,265 @@ html.um-candele .um-tl-t{color:#fbf5ea}
 
 /* la skin di prima lascia nei riquadri homepage e "in fondo" il suo codice: con la skin nuova resta nascosto */
 html.sol-v6 .so-cup-data, html.sol-v6 #so-land, html.sol-v6 .so-eph, html.sol-v6 .so-hall, html.sol-v6 .so-horo, html.sol-v6 .so-foot{display:none!important}
+/* ============ 12. SOLARIA come Oltre la Foschia: striscia larga, Registro compatto, conti in fondo, crediti ============ */
+
+/* ---------- la striscia: una fascia sola, da un bordo all'altro ---------- */
+.um-strip.um-strip-w{grid-template-columns:minmax(0,1.05fr) minmax(0,.85fr) minmax(0,1.15fr) minmax(0,1.4fr) minmax(0,.85fr) minmax(0,1.1fr);margin:0 0 84px;border-bottom:1px solid var(--ln2);background:var(--bg)}
+.um-strip-w .um-sc-c{padding:30px 24px 32px}
+.um-strip-w .um-sc-c:first-child{padding-left:max(30px,3.4vw)}
+.um-strip-w .um-sc-c:last-child{padding-right:max(30px,3.4vw)}
+.um-strip-w .um-big{font-size:28px}
+.um-strip-w .um-sc-c:first-child .um-big{font-size:24px;line-height:1.05}
+.um-strip-w .um-tag b{font-weight:700}
+.um-strip-w .um-tag a{color:inherit!important}
+.um-sc-news article{display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--ln)}
+.um-sc-news article:first-of-type{padding-top:0}
+.um-sc-news article:last-child{border-bottom:0}
+.um-sc-news time{font:700 11px/1.2 var(--f-ui);color:var(--or)}
+.um-sc-news time small{display:block;margin-top:2px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.um-sc-news a, .um-sc-news b{font:400 15px/1.35 var(--f-tx);color:var(--hd)!important}
+.um-ll{list-style:none;margin:0;padding:0}
+.um-ll li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:6px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.um-ll li:first-child{padding-top:0}
+.um-ll li:last-child{border-bottom:0}
+.um-ll em{font:700 10px/1.8 var(--f-ui);font-style:normal;color:var(--or)}
+.um-ll a{display:flex;flex-direction:column;gap:3px;min-width:0;color:var(--hd)!important}
+.um-ll a b{font:900 15px/1.1 var(--f-ti);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.um-ll a small{font:400 9px/1.3 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.um-ll a:hover b{color:var(--or)}
+.um-ll-big li{grid-template-columns:30px minmax(0,1fr) 18px;align-items:center;padding:10px 0}
+.um-ll-big li:first-child{padding-top:4px}
+.um-ll-big a b{font-size:17px}
+.um-ll-big .um-i{width:15px;height:15px;color:var(--tx2)}
+@media (max-width:1280px){
+  .um-strip.um-strip-w{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .um-strip-w .um-sc-c:nth-child(4){border-left:0;padding-left:max(30px,3.4vw)}
+  .um-strip-w .um-sc-c:nth-child(3){padding-right:max(30px,3.4vw)}
+  .um-strip-w .um-sc-c:nth-child(n+4){border-top:1px solid var(--ln2)}
+}
+@media (max-width:700px){
+  .um-strip.um-strip-w{grid-template-columns:1fr}
+  .um-strip-w .um-sc-c{border-left:0!important;padding:22px 20px!important;border-top:1px solid var(--ln2)}
+}
+
+/* ---------- il Registro: compatto, sta tutto in una schermata ---------- */
+.um-sch{align-items:stretch}
+.um-sch-img{height:118px!important;padding:14px 20px!important}
+.um-sch-img b{font-size:34px!important}
+.um-sch-l > p{display:none!important}
+.um-sch-list{padding:2px 20px 6px!important}
+.um-sch-list a{padding:7px 0!important}
+.um-sch-list b{font-size:16px!important}
+.um-sch-how{padding:12px 20px 0!important}
+.um-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;padding:8px 20px 16px!important}
+.um-steps li{grid-template-columns:26px minmax(0,1fr)!important;gap:6px!important;align-items:start!important}
+.um-steps b{font-size:20px!important}
+.um-sch-r{padding:16px 20px 14px!important}
+.um-sch-r h3{font-size:clamp(24px,2.3vw,32px)!important}
+.um-sch-st{margin:0 0 12px!important;padding-bottom:12px!important}
+.um-wall{gap:10px!important;margin:0 0 12px!important}
+.um-face i{aspect-ratio:auto!important;height:100px;margin-bottom:6px!important}
+.um-vie{margin:0 0 10px!important}
+.um-via{min-height:66px!important}
+.um-cg{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:6px!important}
+.um-cgi{min-height:50px!important;padding:7px 8px!important}
+.um-cgi > b{font-size:17px!important}
+.um-cgi span{font-size:7.5px!important;letter-spacing:.04em!important}
+.um-cgi .um-i{top:8px!important;right:8px!important;width:11px!important;height:11px!important}
+.um-sch-f{margin:12px 0 0!important;padding-top:10px!important}
+@media (max-width:1100px){ .um-cg{grid-template-columns:repeat(4,minmax(0,1fr))!important} .um-steps{grid-template-columns:1fr} }
+
+/* ---------- il Regno: il cuore grande e tre luoghi accanto ---------- */
+.um-cap-regno .um-mos-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.um-cap-regno .um-mos-4 .um-tl-big{grid-column:span 2;grid-row:span 2}
+.um-cap-regno .um-mos-4 .um-tl-big .um-tl-a{min-height:470px}
+.um-cap-regno .um-mos-4 .um-tl:nth-child(4){grid-column:span 2}
+.um-cap-regno .um-mos-4 .um-tl:not(.um-tl-big) .um-tl-a{padding-top:58px}
+.um-cap-regno .um-mos-4 .um-tl:not(.um-tl-big) .um-tl-t b{font-size:clamp(20px,1.65vw,27px);overflow-wrap:normal;word-break:keep-all}
+/* oltre il Regno: due finestre larghe sul resto del mondo */
+.um-cap-mondo .um-mos-2 .um-tl-a{min-height:360px}
+.um-cap-mondo .um-tl-t i{max-width:520px}
+.um-lf-none{font:italic 400 13px/1.3 var(--f-tx);color:var(--tx2)}
+@media (max-width:1100px){ .um-cap-regno .um-mos-4{grid-template-columns:repeat(2,minmax(0,1fr))} .um-cap-regno .um-mos-4 .um-tl-big{grid-row:auto} .um-cap-regno .um-mos-4 .um-tl-big .um-tl-a{min-height:0} }
+@media (max-width:700px){ .um-cap-regno .um-mos-4, .um-cap-mondo .um-mos-2{grid-template-columns:1fr} .um-cap-regno .um-mos-4 .um-tl, .um-cap-regno .um-mos-4 .um-tl-big{grid-column:auto} }
+
+/* ---------- in fondo: i conti, chi e' arrivato, le ultime giocate (come in Oltre la Foschia) ---------- */
+.um-stats{margin:84px 0 0;padding:24px 22px 20px;border:1px solid var(--ln2);background:var(--pan)}
+.um-stats .um-k{display:flex;align-items:center;gap:8px;margin-bottom:12px;font:600 10px/1.4 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;color:var(--hd)}
+.um-stats .um-k b{color:var(--or);font-size:9px}
+.um-st-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 30px;margin-bottom:20px;padding-bottom:18px;border-bottom:1px solid var(--ln2)}
+.um-st-top p{margin:0;font:italic 400 16px/1.3 var(--f-tx);color:var(--hd)}
+.um-st-n{color:var(--tx2)!important}
+.um-st-n b{font:900 22px/1 var(--f-ti);font-style:normal;color:var(--or)}
+.um-st-n i{color:var(--hd)}
+.um-st-k{margin-right:6px;font:700 10px/1 var(--f-ui);font-style:normal;letter-spacing:.1em;text-transform:uppercase;color:var(--hd);text-decoration:underline;text-underline-offset:3px}
+.um-st-top a{color:var(--hd)!important}
+.um-st-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.um-st-new{display:flex;gap:16px;align-items:flex-start}
+.um-st-pic{flex:0 0 88px;width:88px;height:88px;padding:3px;border:1px solid var(--ln3);background:var(--bg2)}
+.um-st-pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.um-st-kk{margin:0 0 6px;font:700 10px/1.3 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--hd)}
+.um-st-name{display:block;font:900 34px/.95 var(--f-ti);text-transform:uppercase;color:var(--c,var(--or))!important;text-shadow:2px 2px 0 rgba(0,0,0,.5)}
+.um-st-new small{display:block;margin-top:8px;font:500 9.5px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.um-st-z{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;margin-top:22px;padding-top:20px;border-top:1px solid var(--ln2)}
+.um-st-z span{display:grid;place-items:center;height:46px;border:1px solid var(--ln2);background:var(--pan2);font:22px/1 var(--f-sym);color:var(--c);transition:border-color .2s,box-shadow .2s}
+.um-st-z span:hover{border-color:var(--c);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent)}
+@media (max-width:1000px){ .um-st-g{grid-template-columns:1fr} .um-st-z{grid-template-columns:repeat(6,minmax(0,1fr))} }
+
+/* ---------- i crediti, come in Oltre la Foschia: il nome grande e poi chi ha fatto cosa ---------- */
+html.um-on .um-cred{position:relative;z-index:1;margin:96px 0 0;border-top:1px solid var(--ln2);border-bottom:1px solid var(--ln2);overflow:hidden}
+.um-cred-big{margin:0;padding:30px 0 22px;border-bottom:1px solid var(--ln2);text-align:center;white-space:nowrap;font:900 clamp(80px,14vw,240px)/.9 var(--f-ti);letter-spacing:.03em;text-transform:uppercase;color:transparent;-webkit-text-stroke:1.2px color-mix(in srgb,var(--or) 80%,transparent)}
+.um-cred-l{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px 40px;padding:20px max(30px,3.4vw);font:400 10.5px/1.5 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.um-cred-l b{margin:0 4px;font:900 19px/1 var(--f-ti);letter-spacing:.02em;color:var(--hd)}
+.um-cred-l em{font-style:normal;color:var(--or)}
+.um-cred-l i{text-transform:none}
+.um-cred-l > span:nth-child(2){text-align:center}
+.um-cred-l > span:last-child{text-align:right}
+@media (max-width:900px){ .um-cred-l{grid-template-columns:1fr} .um-cred-l > span{text-align:left!important} }
+
+/* la tagboard non sta in prima pagina: vive nei Sussurri dell'Atlas */
+html.um-p-home .container > div.tag{display:none!important}
+
+/* ---------- la pagina dei Sussurri, dentro il telefono ---------- */
+html.um-tagonly, html.um-tagonly body{margin:0!important;padding:0!important;overflow:hidden!important;background:var(--bg)!important}
+html.um-tagonly body::before, html.um-tagonly body::after{display:none!important}
+html.um-tagonly body > *:not(.container){display:none!important}
+html.um-tagonly .container{display:block!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important}
+html.um-tagonly .container > *:not(.tag){display:none!important}
+html.um-tagonly div.tag, html.um-tagonly div.tag .skin_tbl, html.um-tagonly div.tag .mainbg{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
+html.um-tagonly div.tag .mback{display:none!important}
+html.um-tagonly #tagObject{list-style:none;display:flex;flex-direction:column;gap:8px;height:calc(100vh - 108px);margin:0;padding:14px 12px 10px;overflow:auto}
+html.um-tagonly #tagObject li{align-self:flex-start;max-width:88%;padding:8px 12px 9px;border:1px solid var(--ln2);border-radius:16px 16px 16px 4px;background:var(--pan2);font:400 14px/1.45 var(--f-tx);color:var(--hd)}
+html.um-tagonly #tagObject li:nth-child(even){border-color:color-mix(in srgb,var(--or) 30%,var(--ln2))}
+html.um-tagonly #tagObject img, html.um-tagonly #tagObject .tsep, html.um-tagonly #tagObject br{display:none}
+html.um-tagonly #tagObject .when{display:block;margin-bottom:3px;font:400 9px/1.2 var(--f-ui);color:var(--mu)}
+html.um-tagonly #tagObject .nickname{font:700 10px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--or)!important}
+html.um-tagonly #tagObject .tmsg{display:block;margin-top:3px}
+html.um-tagonly div.tag form{position:fixed;left:0;right:0;bottom:0;padding:8px 10px 10px;background:var(--pan);border-top:1px solid var(--ln2)}
+html.um-tagonly div.tag form table{width:100%!important;border-collapse:collapse}
+html.um-tagonly div.tag form td{padding:2px!important;background:none!important;border:0!important}
+html.um-tagonly div.tag textarea, html.um-tagonly div.tag input[type=text]{box-sizing:border-box;width:100%!important;height:40px;padding:10px 14px;border:1px solid var(--ln3);border-radius:20px;background:var(--bg);color:var(--hd);font:14px/1.3 var(--f-tx);resize:none}
+html.um-tagonly div.tag input[type=submit]{padding:9px 14px;border:1px solid var(--or);border-radius:18px;background:var(--or);color:#140f05;font:700 10px/1 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+html.um-tagonly div.tag input[type=button], html.um-tagonly div.tag select{padding:4px 7px;border:1px solid var(--ln2);border-radius:8px;background:var(--pan2);color:var(--tx2);font:10px/1 var(--f-ui)}
+
+/* ---------- l'Atlas: il telefono, accanto alla colonna di sinistra ---------- */
+#um-lr .um-lr-atlas{position:relative}
+#um-lr .um-lr-atlas.on{color:var(--or)}
+#um-lr .um-lr-n{position:absolute;top:3px;right:5px;min-width:15px;height:15px;padding:0 4px;border-radius:8px;background:#d8625b;color:#fff;font:700 9px/15px var(--f-ui);font-style:normal}
+#um-atlas{position:fixed;inset:0;z-index:2000;pointer-events:none}
+#um-atlas[hidden]{display:none}
+.ua-veil{position:absolute;inset:0;background:rgba(0,0,0,.38);opacity:0;transition:opacity .3s;pointer-events:auto}
+#um-atlas.is-on .ua-veil{opacity:1}
+.ua-phone{position:absolute;left:calc(var(--rail) + 16px);bottom:16px;width:342px;height:min(720px,calc(100vh - var(--bar) - 30px));padding:10px;border:1px solid #2b2b2b;border-radius:52px;background:#050505;box-shadow:inset 0 0 0 2px #151515,0 0 0 1px #000,0 30px 90px rgba(0,0,0,.75);pointer-events:auto;opacity:0;transform:translateX(-26px);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .25s}
+#um-atlas.is-on .ua-phone{opacity:1;transform:none}
+.ua-kb{position:absolute;width:3px;border-radius:2px;background:#262626}
+.ua-kb-l{left:-4px;top:130px;height:54px}
+.ua-kb-r{right:-4px;top:160px;height:84px}
+.ua-screen{position:relative;display:flex;flex-direction:column;height:100%;overflow:hidden;border-radius:42px;background:radial-gradient(120% 55% at 50% 0%,rgba(232,176,74,.16),transparent 62%),var(--bg);color:var(--tx)}
+html.um-candele .ua-screen{background:radial-gradient(120% 55% at 50% 0%,rgba(232,176,74,.22),transparent 62%),var(--bg)}
+.ua-st{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;margin:0;padding:12px 22px 8px;font:700 11px/1 var(--f-ui);color:var(--hd)}
+.ua-isl{width:94px;height:25px;border-radius:14px;background:#000}
+.ua-sig{display:flex;align-items:flex-end;gap:2px}
+.ua-sig i{width:3px;border-radius:1px;background:var(--hd)}
+.ua-sig i:nth-child(1){height:4px} .ua-sig i:nth-child(2){height:7px} .ua-sig i:nth-child(3){height:10px}
+.ua-sig em{margin-left:6px;font:700 9.5px/1 var(--f-ui);font-style:normal;letter-spacing:.08em;text-transform:uppercase;color:var(--or)}
+.ua-v{display:none;flex:1;min-height:0;flex-direction:column}
+.ua-screen[data-v="lock"] .ua-lock, .ua-screen[data-v="home"] .ua-home, .ua-screen[data-v="app"] .ua-app{display:flex}
+.ua-lock{align-items:center;padding:24px 20px 12px;text-align:center}
+.ua-l-d{margin:14px 0 0;font:700 11px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.ua-l-t{margin:6px 0 20px;font:900 78px/1 var(--f-ti);color:var(--hd);text-shadow:var(--sh)}
+.ua-l-w{width:100%;padding:14px 16px;border:1px solid var(--ln2);border-radius:18px;background:color-mix(in srgb,var(--pan) 85%,transparent);text-align:left}
+.ua-wk{display:flex;align-items:center;gap:6px;margin:0 0 6px;font:700 9.5px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--c,var(--or))}
+.ua-wk span{font:15px/1 var(--f-sym)}
+.ua-l-w p:last-child{margin:0;font:italic 400 14.5px/1.45 var(--f-tx);color:var(--hd)}
+.ua-l-n{display:flex;flex-direction:column;gap:8px;width:100%;margin-top:10px}
+.ua-nf{display:flex;align-items:center;gap:10px;margin:0;padding:10px 12px;border-radius:16px;background:var(--pan2);text-align:left;cursor:pointer}
+.ua-nf .um-i{width:18px;height:18px;color:var(--or)}
+.ua-nf span{display:flex;flex-direction:column;font:400 13px/1.3 var(--f-tx);color:var(--hd)}
+.ua-nf b{font:700 9.5px/1.2 var(--f-ui);letter-spacing:.1em;text-transform:uppercase}
+.ua-unl{display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:auto;border:0;background:none;color:var(--tx2);font:600 10px/1 var(--f-ui);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.ua-unl span{width:48px;height:48px;border:1px solid var(--or);border-radius:50%;box-shadow:0 0 22px rgba(232,176,74,.35),inset 0 0 12px rgba(232,176,74,.25)}
+.ua-home{gap:14px;padding:6px 18px 12px}
+.ua-hi{display:flex;align-items:center;gap:10px}
+.ua-hi-av{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;overflow:hidden;border:1px solid var(--or);border-radius:50%;font:900 18px/1 var(--f-ti);color:var(--or)}
+.ua-hi-av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.ua-hi-av i{font-style:normal}
+.ua-hi-t{display:flex;flex:1;flex-direction:column;min-width:0}
+.ua-hi-t small{font:600 9.5px/1.3 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.ua-hi-t b{overflow:hidden;font:900 19px/1.05 var(--f-ti);text-transform:uppercase;text-overflow:ellipsis;white-space:nowrap;color:var(--hd)}
+.ua-x{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border:1px solid var(--ln3);border-radius:50%;background:rgba(0,0,0,.25);color:var(--hd);cursor:pointer}
+.ua-x .um-i{width:14px;height:14px}
+.ua-wid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ua-w{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-height:96px;padding:12px;border:1px solid var(--ln2);border-radius:18px;background:var(--pan2);color:var(--hd);text-align:left;cursor:pointer}
+.ua-w b{font:900 16px/1.05 var(--f-ti);text-transform:uppercase}
+.ua-w small{font:400 9px/1.3 var(--f-ui);letter-spacing:.05em;text-transform:uppercase;color:var(--tx2)}
+.ua-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 6px;margin-top:2px}
+.ua-ap{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--tx);cursor:pointer}
+.ua-ap i{position:relative;display:grid;place-items:center;width:54px;height:54px;border:1px solid var(--ln2);border-radius:16px;background:linear-gradient(160deg,var(--pan3),var(--pan));color:var(--c);transition:border-color .2s,transform .2s}
+.ua-ap i .um-i{width:24px;height:24px}
+.ua-ap:hover i{border-color:var(--c);transform:translateY(-2px)}
+.ua-ap span{font:500 9.5px/1.1 var(--f-ui);color:var(--tx)}
+.ua-n{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#d8625b;color:#fff;font:700 10px/18px var(--f-ui);font-style:normal}
+.ua-dock{display:flex;justify-content:space-around;margin-top:auto;padding:9px;border:1px solid var(--ln2);border-radius:26px;background:rgba(255,255,255,.04)}
+.ua-dock .ua-ap i{width:50px;height:50px}
+.ua-ah{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:4px 12px 10px;border-bottom:1px solid var(--ln2)}
+.ua-back{display:grid;place-items:center;width:32px;height:32px;border:0;background:none;color:var(--or);cursor:pointer}
+.ua-back .um-i{width:18px;height:18px}
+.ua-at{display:flex;flex:1;flex-direction:column;min-width:0;text-align:center}
+.ua-at b{font:900 20px/1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.ua-at small{margin-top:3px;font:500 8.5px/1.3 var(--f-ui);letter-spacing:.08em;text-transform:uppercase;color:var(--tx2)}
+.ua-acts{display:flex;gap:4px}
+.ua-acts button{display:grid;place-items:center;width:30px;height:30px;border:1px solid var(--ln2);border-radius:50%;background:none;color:var(--tx2);cursor:pointer}
+.ua-acts .um-i{width:14px;height:14px}
+.ua-body{position:relative;flex:1;min-height:0;overflow:auto}
+.ua-body iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--bg)}
+.ua-body.is-wait::after{content:"";position:absolute;left:50%;top:40%;width:26px;height:26px;margin:-13px;border:2px solid var(--ln3);border-top-color:var(--or);border-radius:50%;animation:uaSpin .8s linear infinite}
+@keyframes uaSpin{to{transform:rotate(360deg)}}
+.ua-page{padding:10px 14px 20px}
+.ua-gh{display:flex;align-items:center;gap:8px;margin:14px 0 8px;font:700 10px/1 var(--f-ui);letter-spacing:.14em;text-transform:uppercase;color:var(--hd)}
+.ua-gh:first-child{margin-top:4px}
+.ua-gh em{font:900 14px/1 var(--f-ti);font-style:normal;color:var(--or)}
+.ua-pl, .ua-ls{list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0}
+.ua-pl a{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--ln2);border-radius:14px;background:var(--pan);color:var(--hd)!important}
+.ua-pl a:hover{border-color:var(--c,var(--or))}
+.ua-pl-i{flex:0 0 46px;height:46px;border-radius:10px;background:center/cover no-repeat var(--pan3);filter:var(--img-f)}
+.ua-pl a:hover .ua-pl-i{filter:none}
+.ua-pl span{display:flex;flex-direction:column;min-width:0}
+.ua-pl b{font:900 13.5px/1.1 var(--f-ti);text-transform:uppercase}
+.ua-pl small{overflow:hidden;font:400 12px/1.3 var(--f-tx);text-overflow:ellipsis;white-space:nowrap;color:var(--tx2)}
+.ua-ls a{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;border:1px solid var(--ln2);border-radius:12px;color:var(--hd)!important;font:500 12px/1.2 var(--f-ui)}
+.ua-ls .um-i{width:14px;height:14px;color:var(--tx2)}
+.ua-hz{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:12px}
+.ua-hz button{height:38px;border:1px solid var(--ln2);border-radius:10px;background:var(--pan);color:var(--c);font:19px/1 var(--f-sym);cursor:pointer}
+.ua-hz button[aria-pressed="true"]{border-color:var(--c);box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.ua-ho{padding:16px;border:1px solid var(--ln2);border-radius:18px;background:var(--pan)}
+.ua-ho-g{margin:0;font:46px/1 var(--f-sym);color:var(--c)}
+.ua-ho-n{margin:6px 0 10px;font:900 26px/1 var(--f-ti);text-transform:uppercase;color:var(--hd)}
+.ua-ho-n small{display:block;margin-top:5px;font:600 10px/1 var(--f-ui);letter-spacing:.12em;color:var(--c)}
+.ua-ho-t{margin:0 0 12px;font:italic 400 15px/1.5 var(--f-tx);color:var(--hd)}
+.ua-ho-m{display:grid;gap:6px;margin:0 0 12px}
+.ua-ho-m div{display:flex;justify-content:space-between;align-items:center}
+.ua-ho-m dt{font:600 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.ua-ho-m dd{display:flex;gap:4px;margin:0}
+.ua-ho-m i{width:8px;height:8px;border:1px solid var(--ln3);border-radius:50%}
+.ua-ho-m i.on{border-color:var(--c);background:var(--c)}
+.ua-ho-f{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+.ua-ho-f span{display:flex;flex-direction:column;font:400 13px/1.3 var(--f-tx);color:var(--hd)}
+.ua-ho-f b{font:600 9px/1.3 var(--f-ui);letter-spacing:.12em;text-transform:uppercase;color:var(--tx2)}
+.ua-tg{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 14px;border:1px solid var(--ln2);border-radius:14px;background:var(--pan);color:var(--hd);text-align:left;cursor:pointer}
+.ua-tg span{display:flex;flex-direction:column}
+.ua-tg b{font:900 15px/1.1 var(--f-ti);text-transform:uppercase}
+.ua-tg small{font:400 12px/1.3 var(--f-tx);color:var(--tx2)}
+.ua-tg i{position:relative;width:40px;height:22px;border-radius:11px;background:var(--ln3)}
+.ua-tg i::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.ua-tg[aria-pressed="true"] i{background:var(--or)}
+.ua-tg[aria-pressed="true"] i::after{transform:translateX(18px)}
+.ua-bar{flex:0 0 auto;display:block;width:112px;height:5px;margin:8px auto 9px;border:0;border-radius:3px;background:var(--hd);opacity:.65;cursor:pointer}
+@media (max-width:700px){ .ua-phone{left:8px;right:8px;bottom:8px;width:auto;height:calc(100vh - 16px);border-radius:40px} .ua-screen{border-radius:32px} }
+@media (prefers-reduced-motion:reduce){ .ua-phone, .ua-veil{transition:none} }
+
+/* in fondo al Registro, come in Oltre la Foschia: i conti e l'ultima carta natale */
+.um-sch-l{display:flex;flex-direction:column}
+.um-sch-last{margin-top:auto;padding:12px 20px 16px;border-top:1px solid var(--ln2)}
+.um-sch-last p{margin:0 0 6px;font:500 10px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
+.um-sch-last p b{color:var(--hd)} .um-sch-last p i{font-style:normal;color:var(--or)}
