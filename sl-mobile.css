@@ -1,0 +1,126 @@
+
+/* ===================== SOLARIA · versione mobile =====================
+   Skin di Skylark: gli stessi neri, l'oro e i caratteri della versione desktop (come Oltre la Foschia).
+   Questo blocco sta in fondo al CSS di ForumFree: per tornare alla skin di prima basta toglierlo. */
+:root{--bg:#0a0a0a;--pan:#121212;--pan2:#161616;--pan3:#1c1c1c;--ln:rgba(255,255,255,.07);--ln2:rgba(255,255,255,.12);--ln3:rgba(255,255,255,.22);--tx:#cfcac1;--tx2:#a8a298;--mu:#8c877f;--hd:#f4f0e8;--or:#e8b04a;--or-rgb:232,176,74;--f-ti:"Playfair Display",Georgia,serif;--f-tx:"Source Serif 4",Georgia,serif;--f-ui:"Space Mono",ui-monospace,monospace}
+html,body.ffm{background:radial-gradient(700px 420px at 0 -6%,rgba(232,176,74,.09),transparent 62%),#0b0b0b!important;color:var(--tx)!important;font:15px/1.55 var(--f-tx)!important}
+body.ffm a{color:var(--hd)}
+body.ffm a:hover{opacity:1;color:var(--or)}
+body.ffm ::selection{background:var(--or);color:#0a0a0a}
+/* la barra in alto */
+body.ffm nav, body.ffm nav .menuwrap, body.ffm .menuwrap_bg{background:#0b0b0b!important;border-bottom:1px solid var(--ln2)!important;box-shadow:none!important}
+body.ffm nav .menuwrap li, body.ffm nav .menuwrap a, body.ffm nav .menuwrap button, body.ffm nav .menuwrap span{color:var(--hd)!important;background-color:transparent!important;border-color:var(--ln2)!important;font-family:var(--f-ui)!important}
+body.ffm nav .menuwrap img{filter:grayscale(1) contrast(1.1)}
+/* la testata: il quadrante dello zodiaco, il nome grande */
+body.ffm .header{position:relative;height:auto!important;min-height:210px;padding:0 0 12px!important;background:#0d0d0d url("https://images.unsplash.com/photo-1619551847939-bc263f0ab0aa?auto=format&fit=crop&w=1000&q=60") center 40%/cover no-repeat!important;border:0!important;overflow:hidden}
+body.ffm .header::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,9,9,.88),rgba(9,9,9,.35)),linear-gradient(180deg,transparent 50%,#0a0a0a);pointer-events:none}
+body.ffm .header #logo_overlay{display:none!important}
+body.ffm .header a.logo{position:relative;z-index:1;display:block!important;width:auto!important;height:auto!important;margin:0!important;padding:62px 22px 0!important;background:none!important;text-indent:0!important;text-align:left;text-decoration:none!important;filter:none}
+body.ffm .header a.logo::before{content:"Zodiac Academy · Tucana";display:block;margin:0 0 8px;font:700 10px/1 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--or)}
+body.ffm .header a.logo::after{content:"Solaria";display:block;font:900 54px/.9 var(--f-ti);text-transform:uppercase;color:#f4f0e8;text-shadow:3px 3px 0 var(--or)}
+body.ffm .header a.logo img{display:none!important}
+body.ffm .header ul.underheader{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin:18px 16px 0!important;padding:0!important;background:none!important;border:0!important;text-align:left}
+body.ffm .header ul.underheader li{display:block;margin:0!important;padding:0!important;background:none!important;border:0!important}
+body.ffm .header ul.underheader li::before, body.ffm .header ul.underheader li::after{display:none!important}
+body.ffm .header ul.underheader a{display:block;padding:7px 10px!important;border:1px solid rgba(255,255,255,.18);background:rgba(9,9,9,.55)!important;color:#f4f0e8!important;font:700 9.5px/1 var(--f-ui)!important;letter-spacing:.08em;text-transform:uppercase;text-decoration:none!important;text-shadow:none!important}
+body.ffm .header ul.underheader a:hover, body.ffm .header ul.underheader a:active{border-color:var(--or);color:var(--or)!important}
+/* i capitoli: il pianeta, il titolo grande */
+body.ffm .list-group{margin:0 12px 18px!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
+body.ffm .group-section.title, body.ffm .list-group .title{position:relative;display:flex!important;align-items:center;gap:12px;margin:26px 0 12px!important;padding:0 0 10px!important;background:none!important;border:0!important;border-bottom:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important;color:var(--hd)!important;font:900 25px/1 var(--f-ti)!important;text-transform:uppercase;text-shadow:2px 2px 0 rgba(232,176,74,.35)}
+body.ffm .board .group-section.title::before{flex:none;width:44px;font:400 40px/1 "Noto Sans Symbols","Noto Sans Symbols 2","Segoe UI Symbol",serif;color:transparent;-webkit-text-stroke:1px var(--or);text-shadow:none;text-align:center}
+.board .group-section.gs65083409::before{content:"☉"}
+.board .group-section.gs65115753::before{content:"☽"}
+.board .group-section.gs65123486::before{content:"♃"}
+.board .group-section.gs65123495::before{content:"♄"}
+.board .group-section.gs65123499::before{content:"♀"}
+.board .group-section.gs65123504::before{content:"☿"}
+/* le sezioni: una scheda con la foto, in bianco e nero, che si colora */
+body.ffm .board li.list-group-item{position:relative;display:block!important;min-height:76px;margin:0 0 10px!important;padding:14px 14px 12px 104px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important;overflow:hidden;color:var(--tx)!important}
+body.ffm .board li.list-group-item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:90px;background:#1b1b1b var(--img,none) center/cover no-repeat;filter:grayscale(1) contrast(1.08) brightness(.62);transition:filter .4s}
+body.ffm .board li.list-group-item:active::before, body.ffm .board li.list-group-item:hover::before{filter:grayscale(.1) brightness(.85)}
+body.ffm .board li.list-group-item.on{border-left:3px solid var(--or)!important}
+body.ffm .board li.list-group-item h3, body.ffm .board li.list-group-item h3 a{margin:0!important;padding:0!important;background:none!important;color:var(--hd)!important;font:900 19px/1.05 var(--f-ti)!important;text-transform:uppercase;text-decoration:none!important}
+body.ffm .board li.list-group-item h4.desc{margin:5px 0 0!important;color:var(--tx2)!important;font:italic 400 13.5px/1.4 var(--f-tx)!important}
+body.ffm .board li.list-group-item .topics, body.ffm .board li.list-group-item .replies{display:inline-block!important;margin:8px 12px 0 0!important;color:var(--mu)!important;font:700 9.5px/1 var(--f-ui)!important;letter-spacing:.06em;text-transform:uppercase}
+body.ffm .board li.list-group-item .topics b, body.ffm .board li.list-group-item .replies b{color:var(--or)!important}
+body.ffm .board li.list-group-item .last-post{margin:8px 0 0!important;padding:8px 0 0!important;border-top:1px solid var(--ln)!important;color:var(--mu)!important;font:400 10px/1.3 var(--f-ui)!important}
+body.ffm .board li.list-group-item .last-post a{color:var(--or)!important;font:700 12.5px/1.2 var(--f-tx)!important;text-transform:none}
+body.ffm .board li.list-group-item .timeago{color:var(--mu)!important}
+#f65083409{--img:url("https://images.unsplash.com/photo-1642069526127-75907e007187?auto=format&fit=crop&w=600&q=60")}
+#f65115753{--img:url("https://images.unsplash.com/photo-1685478237940-b6c36fe15b3b?auto=format&fit=crop&w=600&q=60")}
+#f65115751{--img:url("https://images.unsplash.com/photo-1784568804809-e2165dc8583c?auto=format&fit=crop&w=600&q=60")}
+#f65115752{--img:url("https://images.unsplash.com/photo-1532980210220-1d5b19dec081?auto=format&fit=crop&w=600&q=60")}
+#f65115754{--img:url("https://images.unsplash.com/photo-1787181237109-070ea1c57ef0?auto=format&fit=crop&w=600&q=60")}
+#f65123507{--img:url("https://images.unsplash.com/photo-1787181236114-a31ca64cc2c2?auto=format&fit=crop&w=600&q=60")}
+#f65123508{--img:url("https://images.unsplash.com/photo-1643377525032-0fb68a40f237?auto=format&fit=crop&w=600&q=60")}
+#f65115755{--img:url("https://images.unsplash.com/photo-1703621297687-e9a6c1c7426d?auto=format&fit=crop&w=600&q=60")}
+#f65115756{--img:url("https://images.unsplash.com/photo-1725023813699-139ab1260cef?auto=format&fit=crop&w=600&q=60")}
+#f65123486{--img:url("https://images.unsplash.com/photo-1765106893132-f57d311b2e3a?auto=format&fit=crop&w=600&q=60")}
+#f65123487{--img:url("https://images.unsplash.com/photo-1736066330610-c102cab4e942?auto=format&fit=crop&w=600&q=60")}
+#f65123488{--img:url("https://images.unsplash.com/photo-1663729222408-13f44951492c?auto=format&fit=crop&w=600&q=60")}
+#f65123489{--img:url("https://images.unsplash.com/photo-1727034393564-dc7b0275686d?auto=format&fit=crop&w=600&q=60")}
+#f65123490{--img:url("https://images.unsplash.com/photo-1583607264434-2d8e199b3a17?auto=format&fit=crop&w=600&q=60")}
+#f65123491{--img:url("https://images.unsplash.com/photo-1704499260423-d70621d960fd?auto=format&fit=crop&w=600&q=60")}
+#f65123492{--img:url("https://images.unsplash.com/photo-1776763255370-544f0a293bc7?auto=format&fit=crop&w=600&q=60")}
+#f65123493{--img:url("https://images.unsplash.com/photo-1679391029864-d46f366a456b?auto=format&fit=crop&w=600&q=60")}
+#f65123494{--img:url("https://images.unsplash.com/photo-1544039161-b0c20826c6f6?auto=format&fit=crop&w=600&q=60")}
+#f65123495{--img:url("https://images.unsplash.com/photo-1601807274234-9c51315a4513?auto=format&fit=crop&w=600&q=60")}
+#f65123496{--img:url("https://images.unsplash.com/photo-1668595146039-919f2f288f80?auto=format&fit=crop&w=600&q=60")}
+#f65123497{--img:url("https://images.unsplash.com/photo-1761487580515-b96a17452f03?auto=format&fit=crop&w=600&q=60")}
+#f65123498{--img:url("https://images.unsplash.com/photo-1766048513907-e16c40902a4d?auto=format&fit=crop&w=600&q=60")}
+#f65123499{--img:url("https://images.unsplash.com/photo-1723469862318-5685c49559ae?auto=format&fit=crop&w=600&q=60")}
+#f65123500{--img:url("https://images.unsplash.com/photo-1505567959736-13553ce10cb4?auto=format&fit=crop&w=600&q=60")}
+#f65123501{--img:url("https://images.unsplash.com/photo-1615828055135-18004ed15196?auto=format&fit=crop&w=600&q=60")}
+#f65123502{--img:url("https://images.unsplash.com/photo-1764867265761-7f3bb48d1acd?auto=format&fit=crop&w=600&q=60")}
+#f65123503{--img:url("https://images.unsplash.com/photo-1571366657764-16ca342d3284?auto=format&fit=crop&w=600&q=60")}
+#f65123504{--img:url("https://images.unsplash.com/photo-1605472878388-32446ae9a869?auto=format&fit=crop&w=600&q=60")}
+#f65123505{--img:url("https://images.unsplash.com/photo-1694144167581-8bc49479f6b7?auto=format&fit=crop&w=600&q=60")}
+#f65123506{--img:url("https://images.unsplash.com/photo-1613324766451-2d03b2ea8190?auto=format&fit=crop&w=600&q=60")}
+/* i Sussurri (la tagboard) come la chat dell'Atlas */
+body.ffm .tagboard{background:var(--pan)!important;border:1px solid var(--ln2)!important;padding:0 0 10px!important}
+body.ffm .tagboard .group-section.title{margin:0!important;padding:14px 14px 10px!important;font-size:21px!important}
+body.ffm .tagboard .group-section.title::before{content:"\263D";flex:none;font:400 26px/1 "Noto Sans Symbols","Segoe UI Symbol",serif;color:transparent;-webkit-text-stroke:1px var(--or)}
+body.ffm #tagObject{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin:10px 0 0!important;padding:0 12px!important;background:none!important}
+body.ffm #tagObject li{align-self:flex-start;max-width:90%;margin:0!important;padding:8px 12px 9px!important;border:1px solid var(--ln2)!important;border-radius:14px 14px 14px 3px!important;background:var(--pan2)!important;color:var(--hd)!important;font:400 14px/1.45 var(--f-tx)!important}
+body.ffm #tagObject li:nth-child(even){border-color:rgba(232,176,74,.3)!important}
+body.ffm #tagObject .tag-time{display:block;color:var(--mu)!important;font:400 9px/1.2 var(--f-ui)!important}
+body.ffm #tagObject .nickname a{color:var(--or)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.06em;text-transform:uppercase}
+body.ffm #tagObject .tsep{display:none}
+body.ffm #tagObject .tmsg{display:block;margin-top:3px}
+body.ffm #tagObject .delete-tag{filter:invert(1) brightness(.6)}
+body.ffm .tagboard form{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 12px 0!important;padding:0!important;background:none!important;border:0!important}
+body.ffm .tagboard textarea, body.ffm .tagboard input[type=text]{flex:1 1 100%;box-sizing:border-box;min-height:42px;padding:10px 14px!important;border:1px solid var(--ln3)!important;border-radius:20px!important;background:var(--bg)!important;color:var(--hd)!important;font:14px/1.3 var(--f-tx)!important}
+/* bottoni e campi */
+body.ffm input[type=submit], body.ffm input[type=button], body.ffm button, body.ffm .btn, body.ffm .buttons a, body.ffm .buttons td a, body.ffm .codebuttons{background:var(--pan2)!important;border:1px solid var(--ln2)!important;border-radius:0!important;color:var(--hd)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.08em;text-transform:uppercase;box-shadow:none!important;text-shadow:none!important}
+body.ffm input[type=submit], body.ffm .tagboard input.codebuttons[type=submit]{background:var(--or)!important;border-color:var(--or)!important;color:#0a0a0a!important}
+body.ffm input[type=text], body.ffm input[type=password], body.ffm textarea, body.ffm select{background:var(--bg)!important;border:1px solid var(--ln3)!important;border-radius:0!important;color:var(--hd)!important;color-scheme:dark}
+/* la discussione: i post come schede */
+body.ffm .topic li.top, body.ffm .forum li.top{margin:0 0 12px!important;padding:16px 14px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important}
+body.ffm .topic li.top .title strong, body.ffm .forum li.top .title strong{display:block;color:var(--hd)!important;font:900 28px/1 var(--f-ti)!important;text-transform:uppercase;text-shadow:2px 2px 0 rgba(232,176,74,.35)}
+body.ffm .topic li.top .title .desc, body.ffm .topic li.top small, body.ffm .forum li.top .title .desc{display:block;margin-top:6px;color:var(--tx2)!important;font:italic 400 14px/1.35 var(--f-tx)!important}
+body.ffm .buttons table, body.ffm .buttons td{background:none!important;border:0!important}
+body.ffm .buttons td a{display:block;padding:11px 10px!important;text-align:center}
+body.ffm li.post{margin:0 0 12px!important;padding:14px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important;color:var(--tx)!important}
+body.ffm li.post .details{display:flex;align-items:center;gap:10px;margin:0 0 12px!important;padding:0 0 12px!important;border-bottom:1px solid var(--ln)!important;background:none!important}
+body.ffm li.post .avatar img{width:46px!important;height:46px!important;border-radius:0!important;object-fit:cover;object-position:top;border:1px solid var(--or)}
+body.ffm li.post a.nick{color:var(--or)!important;font:900 18px/1 var(--f-ti)!important;text-transform:uppercase}
+body.ffm li.post .color, body.ffm li.post .post-text, body.ffm li.post td{color:var(--tx)!important;font:400 15.5px/1.6 var(--f-tx)!important;background:none!important}
+body.ffm li.post .color a{color:var(--or)!important}
+body.ffm .quote, body.ffm .code, body.ffm blockquote{background:var(--pan2)!important;border:0!important;border-left:2px solid var(--or)!important;color:var(--tx2)!important}
+body.ffm .forum li.list-group-item{margin:0 0 8px!important;padding:12px 14px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important}
+body.ffm .forum li.list-group-item h3, body.ffm .forum li.list-group-item h3 a{color:var(--hd)!important;font:800 18px/1.15 var(--f-ti)!important}
+body.ffm .forum li.list-group-item h4, body.ffm .forum li.list-group-item small, body.ffm .forum li.list-group-item span{color:var(--mu)!important}
+/* i pannelli laterali */
+body.ffm aside.sidebar{background:#0d0d0d!important;border-color:var(--ln2)!important;color:var(--tx)!important}
+body.ffm aside.sidebar a, body.ffm aside.sidebar .side_title{color:var(--hd)!important;font-family:var(--f-tx)!important}
+body.ffm aside.sidebar .side_title{color:var(--or)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.1em;text-transform:uppercase}
+body.ffm aside.sidebar li, body.ffm aside.sidebar ul{background:none!important;border-color:var(--ln)!important}
+body.ffm aside.sidebar .user_details{background:var(--pan)!important;border-bottom:1px solid var(--ln2)!important}
+body.ffm aside.sidebar .user_details .nickname{font:900 20px/1 var(--f-ti)!important;text-transform:uppercase}
+body.ffm aside.sidebar .avatar img{border:2px solid var(--or);border-radius:50%}
+/* il fondo e le cose di ForumFree */
+body.ffm .footer, body.ffm footer, body.ffm .copyright{background:#0b0b0b!important;color:var(--mu)!important;border-color:var(--ln)!important}
+body.ffm .pagination a, body.ffm .pages a, body.ffm .jump a{background:var(--pan2)!important;border:1px solid var(--ln2)!important;color:var(--hd)!important}
+body.ffm hr{border-color:var(--ln)!important}
+body.ffm .modal, body.ffm .ff-modal{background:var(--pan)!important;color:var(--tx)!important;border:1px solid var(--ln3)!important;border-radius:0!important}
+/* ===================== fine SOLARIA ===================== */

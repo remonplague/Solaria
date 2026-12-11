@@ -112,6 +112,10 @@
   /* ---------- i luoghi di gioco: l'Accademia, le Quattro Case, il Regno di Solaria ----------
      k chiave, n nome, b etichetta breve, g capitolo, col colore, imgs il muro di icone, fx l'effetto sull'immagine,
      lv quanto e' forte la magia (1-4), mo chi si incontra, chi/cap/terra/oggi/teme/luoghi la scheda del luogo */
+  /* le fotografie dei luoghi: Unsplash (licenza libera), una per sezione, scelte per ogni luogo */
+  var FOTO = { "orbe": "photo-1765106893132-f57d311b2e3a", "venere": "photo-1663729222408-13f44951492c", "osservatorio": "photo-1727034393564-dc7b0275686d", "jupiter": "photo-1736066330610-c102cab4e942", "marte": "photo-1583607264434-2d8e199b3a17", "urano": "photo-1704499260423-d70621d960fd", "lunar": "photo-1776763255370-544f0a293bc7", "pitball": "photo-1679391029864-d46f366a456b", "bosco": "photo-1544039161-b0c20826c6f6", "aer": "photo-1601807274234-9c51315a4513", "ignis": "photo-1668595146039-919f2f288f80", "terra": "photo-1761487580515-b96a17452f03", "aqua": "photo-1766048513907-e16c40902a4d", "tucana": "photo-1723469862318-5685c49559ae", "palazzo": "photo-1505567959736-13553ce10cb4", "alestria": "photo-1615828055135-18004ed15196", "terre": "photo-1764867265761-7f3bb48d1acd", "mortale": "photo-1571366657764-16ca342d3284", "nymph": "photo-1564750575890-a7f5c5e690a9", "bacheca": "photo-1642069526127-75907e007187", "presentazioni": "photo-1784568804809-e2165dc8583c", "alleanze": "photo-1532980210220-1d5b19dec081", "tomo": "photo-1685478237940-b6c36fe15b3b", "libro": "photo-1787181236114-a31ca64cc2c2", "attesa": "photo-1643377525032-0fb68a40f237", "ritratti": "photo-1703621297687-e9a6c1c7426d", "legami": "photo-1725023813699-139ab1260cef", "chiacchiere": "photo-1605472878388-32446ae9a869", "giochi": "photo-1694144167581-8bc49479f6b7", "concluse": "photo-1613324766451-2d03b2ea8190", "schedario": "photo-1787181237109-070ea1c57ef0", "el_fuoco": "photo-1618325508550-951512a1e82d", "el_acqua": "photo-1474267119072-677dd7959e96", "el_aria": "photo-1690762733108-cb8a0ed72880", "el_terra": "photo-1565121374183-30d0bceae7eb" };
+  function foto(k, w) { return FOTO[k] ? "https://images.unsplash.com/" + FOTO[k] + "?auto=format&fit=crop&w=" + (w || 1100) + "&q=70" : ""; }
+  CITY.schedario = [foto("schedario")].concat(CITY.schedario || []);
   var REGNI = [
     /* Zodiac Academy */
     { k: "orbe", giorno: "la mensa. Con un divano rosso.", notte: "il trono degli Eredi: chi si siede dove, qui, è politica.", fx: "sparks", lv: 2, mo: ["tutti", "gli Eredi", "il divano rosso"], n: "L'Orbe", b: "Accademia", g: "accademia", col: "#e8b04a", imgs: scelte("solaria", [7]).concat(scelte("solaria", [4, 1, 6, 0, 3, 7, 5, 8, 2])),
@@ -196,7 +200,7 @@
       oggi: "Nessuno ci va. Qualcuno ne è tornato.", teme: "Niente. Sono loro a far paura.", luoghi: "le foreste grigie, i confini, le rovine" }
   ];
   var RK = {};
-  REGNI.forEach(function (r, i) { r.i = i; r.img = r.imgs ? r.imgs[0] : ""; RK[r.k] = r; });
+  REGNI.forEach(function (r, i) { if (FOTO[r.k]) r.imgs = [foto(r.k)].concat(r.imgs || []); r.i = i; r.img = r.imgs ? r.imgs[0] : ""; RK[r.k] = r; });
   var PERICOLO = ["", "Quieta", "Viva", "Forte", "Eclisse"];
   var CONTINENTE = { k: "solaria", n: "Il Regno di Solaria", b: "Solaria", col: "#e8b04a", img: CITY.hero };
 
@@ -216,10 +220,10 @@
 
   /* gli Elementi: li sceglie il segno di nascita */
   var VIE = [
-    { k: "fuoco", n: "Fuoco", s: "Ariete, Leone, Sagittario", c: "#ff8040", imgs: scelte("fuoco", [5, 7, 0]) },
-    { k: "terra", n: "Terra", s: "Toro, Vergine, Capricorno", c: "#8cc070", imgs: scelte("terra", [5, 2, 4]) },
-    { k: "aria", n: "Aria", s: "Gemelli, Bilancia, Acquario", c: "#cfe0f5", imgs: scelte("aria", [4, 1, 5]) },
-    { k: "acqua", n: "Acqua", s: "Cancro, Scorpione, Pesci", c: "#60aaff", imgs: scelte("acqua", [5, 1, 8]) }
+    { k: "fuoco", n: "Fuoco", s: "Ariete, Leone, Sagittario", c: "#ff8040", imgs: [foto("el_fuoco")].concat(scelte("fuoco", [5, 7, 0])) },
+    { k: "terra", n: "Terra", s: "Toro, Vergine, Capricorno", c: "#8cc070", imgs: [foto("el_terra")].concat(scelte("terra", [5, 2, 4])) },
+    { k: "aria", n: "Aria", s: "Gemelli, Bilancia, Acquario", c: "#cfe0f5", imgs: [foto("el_aria")].concat(scelte("aria", [4, 1, 5])) },
+    { k: "acqua", n: "Acqua", s: "Cancro, Scorpione, Pesci", c: "#60aaff", imgs: [foto("el_acqua")].concat(scelte("acqua", [5, 1, 8])) }
   ];
 
   /* le ore di Solaria */
@@ -441,7 +445,7 @@
     ["concluse", "Giocate concluse", "Storie finite, rilegate e consegnate alle stelle.", "book"]
   ].forEach(function (r) {
     var g = RK[r[0]];
-    var imgs = g ? g.imgs : PH[r[0]] || [];
+    var imgs = g ? g.imgs : (FOTO[r[0]] ? [foto(r[0])] : []).concat(PH[r[0]] || []);
     SEC[r[0]] = { k: r[0], id: S[r[0]] || "", n: r[1], s: r[2], ic: r[3], imgs: imgs, img: imgs[0] || "", col: g ? g.col : "", regno: g || null };
     if (S[r[0]]) BYID[S[r[0]]] = SEC[r[0]];
   });
@@ -828,7 +832,9 @@
     zoneFx($(".um-fx", host), host, kind, k);
   }
   /* il pericolo di un luogo: quattro rombi e una parola */
+  /* il livello di magia nell'aria (Quieta, Viva, Forte, Eclisse) non si mostra piu': come in Oltre la Foschia */
   function pericolo(lv, mini) {
+    return "";
     var s = "";
     for (var i = 1; i <= 4; i++) s += '<i class="' + (i <= lv ? "on" : "") + '"></i>';
     return '<span class="um-dg um-dg-' + lv + (mini ? " um-dg-s" : "") + '" title="Magia nell\'aria: ' + PERICOLO[lv] + '"><span class="um-dm">' + s + "</span><b>" + PERICOLO[lv] + "</b></span>";
@@ -884,7 +890,8 @@
      si aprono dentro lo schermo, Luoghi e Oroscopo sono pagine del telefono,
      il resto porta alle pagine del forum.
      ====================================================================== */
-  var ATLAS_MSG = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + FORUM_CID, ATLAS_NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + FORUM_CID;
+  var ATLAS_PV = (function () { try { return localStorage.getItem("sol:anteprima") ? "&anteprima=1" : ""; } catch (e) { return ""; } })();
+  var ATLAS_MSG = "https://msg.forumfree.it/?act=Msg&CODE=01&c=" + FORUM_CID + ATLAS_PV, ATLAS_NEW = "https://msg.forumfree.it/?act=Msg&CODE=04&c=" + FORUM_CID + ATLAS_PV;
   var GIORNI = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
   var EL_COL = { Fuoco: "#ff8a4c", Terra: "#8cc070", Aria: "#cfe0f5", Acqua: "#60aaff" };
   /* l'oroscopo dell'Osservatorio: uguale per tutti, cambia ogni giorno */
@@ -1474,7 +1481,7 @@
     var els = '<section class="nx-cat" data-dot="Gli Elementi">' + chapterOLF("elementi", "Gli Elementi", "quattro Domini, quattro Case, e le Affinità rare") + '<div class="nx-pcs nx-pcs-4">' +
       L.EL_ORDER.map(function (k, i) {
         var e = L.EL[k], ho = L.HOUSES.filter(function (x) { return x.el === k; })[0], ss = L.SIGNS.filter(function (x) { return x.el === k; }), im = EL_IMG[k] || ["fuoco", 0];
-        return '<article class="nx-pc nx-el" style="--c:' + e.c + '"><a class="nx-pc-ph" href="' + (ho ? fHref(ho.k) : "#") + '"><span class="nx-pc-img" style="background-image:url(\'' + esc((SET[im[0]] || [])[im[1]] || "") + '\')"></span><span class="nx-pc-n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="nx-el-g">' + esc(e.g || "") + "</span></a>" +
+        return '<article class="nx-pc nx-el" style="--c:' + e.c + '"><a class="nx-pc-ph" href="' + (ho ? fHref(ho.k) : "#") + '"><span class="nx-pc-img" style="background-image:url(\'' + esc(foto("el_" + k) || (SET[im[0]] || [])[im[1]] || "") + '\')"></span><span class="nx-pc-n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="nx-el-g">' + esc(e.g || "") + "</span></a>" +
           '<div class="nx-pc-b"><h3>' + esc(e.n) + "</h3><p>" + esc(e.note) + '</p><p class="nx-el-s">' + ss.map(function (x) { return '<a href="#' + x.k + '" data-sg="' + L.SIGNS.indexOf(x) + '">' + sym(x) + " " + esc(x.n) + "</a>"; }).join("") + "</p></div>" +
           (ho ? '<div class="nx-pc-f"><a class="nx-pc-l" href="' + fHref(ho.k) + '"><b>' + esc(ho.n) + "</b><small>" + esc(ho.motto) + "</small></a></div>" : "") + "</article>";
       }).join("") + '</div><div class="nx-aff"><p class="nx-k">Le Affinità</p><div>' + L.AFFINITA.map(function (a) {
@@ -2323,7 +2330,19 @@
     b.addEventListener("click", function (e) { e.preventDefault(); entra(); });
     myChars().then(function (l) { paintMe(pgCurrent(l)); });
   }
+  /* nell'anteprima, i link al Messenger (msg.forumfree.it) si portano dietro l'anteprima: la skin nuova li segue */
+  function carryPreview() {
+    var on = false;
+    try { on = !!localStorage.getItem("sol:anteprima"); } catch (e) {}
+    if (!on) return;
+    $$('a[href*="msg.forumfree.it"]').forEach(function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/[?&]anteprima=/.test(h) || h.indexOf("#") > -1) return;
+      a.setAttribute("href", h + (h.indexOf("?") > -1 ? "&" : "?") + "anteprima=1");
+    });
+  }
   function popsInit() {
+    try { carryPreview(); } catch (e) {}
     try { barPops(); } catch (e) { if (W.console) console.warn("Solaria: finestre", e); }
     try { notifDress(); } catch (e) {}
     try { tips(); } catch (e) {}
@@ -2362,7 +2381,7 @@
       '<div class="um-pros-img" style="--img:url(\'' + img + '\')"></div>' +
       '<div class="um-pros-t">' + crumbs + "<h1>" + esc(title) + "</h1>" +
       ((desc || (s && s.s)) ? '<p class="um-pros-p">' + esc(desc || s.s) + "</p>" : "") +
-      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + " ◆ pericolo " + esc(PERICOLO[r.lv].toLowerCase()) + "</p>" : "") + "</div></section>" + info;
+      (r ? '<p class="um-pros-l">' + esc(r.b) + (fx ? " ◆ " + esc(FXN[fx]) : "") + "</p>" : "") + "</div></section>" + info;
   }
   function forumPage() {
     var fo = $(".forum");

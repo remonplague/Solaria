@@ -2274,7 +2274,7 @@ html body .sl-pop-g h3{display:flex;align-items:center;gap:10px;margin:0 0 10px!
 /* ---------- le Notifiche di ForumFree con lo stesso vestito ---------- */
 .forumfree-modal.blocker.sl-nf, .forumfree-modal.Blocker.sl-nf{background:rgba(7,7,7,.74)!important;-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
 html.um-candele .forumfree-modal.sl-nf{background:rgba(40,34,24,.32)!important}
-.sl-nf #notifications-modal{width:min(620px,calc(100vw - 32px))!important;max-width:none!important;height:auto!important;max-height:calc(100vh - 60px)!important;padding:0!important;display:flex!important;flex-direction:column;color:var(--tx)!important;font-family:var(--f-tx)!important}
+.sl-nf #notifications-modal{width:min(620px,calc(100vw - 32px))!important;max-width:none!important;height:auto!important;max-height:calc(100vh - 60px)!important;padding:0!important;display:inline-flex!important;vertical-align:middle;flex-direction:column;color:var(--tx)!important;font-family:var(--f-tx)!important}
 .sl-nf #notifications-modal::before{display:none!important}
 .sl-nf #notifications-modal > .modal-title{display:none!important}
 .sl-nf #notifications-modal .sl-pop-h{padding-right:70px}
