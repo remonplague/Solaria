@@ -103,7 +103,7 @@
   function muro(set, da, n) { var s = SET[set] || [], o = []; for (var i = 0; i < (n || 9); i++) o.push(s[((da || 0) + i) % s.length]); return o; }
   var CITY = {
     hero: "https://images.unsplash.com/photo-1495316364083-b5916626072e?auto=format&fit=crop&w=2000&q=70",
-    schedario: scelte("fate", [0, 4, 6]).concat(scelte("mente", [7, 0, 2]), scelte("solaria", [2, 1, 3])),
+    schedario: scelte("fate", [0, 4, 6]).concat(scelte("mente", [7, 0, 2]), scelte("solaria", [2, 1, 3, 5])),
     gate: SET.solaria[1]
   };
 
@@ -970,7 +970,7 @@
 
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
-    if (location.search && !/^\?(?:$|act=idx)/.test(location.search)) return;
+    if (location.search && !/^\?(?:$|act=idx|anteprima=[01]$)/.test(location.search)) return;
     var F = boardData(), ST = statsData(), C = homeCfg(), now = new Date();
     H.classList.add("um-p-home");
     var st = stagioneDi(now), ora = oraDi(now), festa = prossimaFesta(now), anno = annoDi();
@@ -1039,7 +1039,7 @@
     if (vis[1].length) {
       var lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
       out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
-        '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '">' + wall(CITY.schedario, 9) + '<span class="um-stamp">Archivio<br>dell\'Accademia</span><b>Il Registro</b><small>Carte natali, volti e legami</small></a>' +
+        '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '">' + wall(CITY.schedario, 10) + '<span class="um-stamp">Archivio<br>dell\'Accademia</span><b>Il Registro</b><small>Carte natali, volti e legami</small></a>' +
         "<p>Ogni Fae che arriva a Solaria passa da qui: lo staff legge la carta natale, la approva e la mette in archivio.</p>" +
         '<ol class="um-sch-list">' + vis[1].map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
         '<p class="um-k um-sch-how"><b>■</b> Come si entra in gioco</p><ol class="um-steps"><li><b>I</b><span>Leggi il Libro delle Stelle<small>il regno, l\'Accademia, la magia</small></span></li><li><b>II</b><span>Prenota un volto<small>nei Prestavolti</small></span></li><li><b>III</b><span>Scrivi la carta natale<small>lo staff la legge e la approva</small></span></li></ol></div>' +
@@ -1109,7 +1109,7 @@
       var cnt = {};
       reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), p = PATRIE.filter(function (k) { return k.re.test(t); })[0]; if (p) cnt[p.k] = (cnt[p.k] || 0) + 1; });
       var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home);
-      if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "carta natale approvata" : "carte natali approvate") + " / <b>" + abit + "</b> " + (abit === 1 ? "regno" : "regni") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
+      if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "carta natale approvata" : "carte natali approvate") + " / <b>" + abit + "</b> " + (abit === 1 ? "città" : "città") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
       $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
       var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
       var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");

@@ -1400,7 +1400,7 @@ html.um-ossidiana{
   --ln:#1d1d20; --ln2:#28282b; --ln3:#43413c;
   --tx:#e6e1d6; --tx2:#a8a296; --mu:#6f6a61; --hd:#f8f3e8; --or:#e8b04a; --or2:#f6d488; --or3:#7c5615; --ink:#140f05;
   --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#140f05;
-  --glass:rgba(10,10,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.08) brightness(.82);
+  --glass:rgba(10,10,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:saturate(.82) contrast(1.05) brightness(.62) sepia(.08);
   --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --pq:rgba(255,255,255,.02);
   --lilla:#c9b8e8; --uva:#e8b04a; --luna:#c9cfdc;
 }
@@ -1408,7 +1408,7 @@ html.um-candele{
   --bg:#f1ede4; --bg2:#e9e4d8; --pan:#faf7f0; --pan2:#fdfbf6; --pan3:#efe9dd;
   --ln:#e0d8c8; --ln2:#d2c8b4; --ln3:#9b907c;
   --tx:#2b2721; --tx2:#615a4e; --mu:#8f877a; --hd:#151210; --or:#a8761c; --or2:#7c5410; --or3:#ecd3a0; --ink:#fff;
-  --on-vivo:#fff; --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --img-f:grayscale(1) contrast(1.04) brightness(.98);
+  --on-vivo:#fff; --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --img-f:saturate(.9) contrast(1.02) brightness(.96);
   --lilla:#7b5fa8; --uva:#a8761c; --luna:#59627a;
 }
 html.um-on ::selection{background:var(--or);color:var(--ink)}
@@ -1459,11 +1459,12 @@ html.um-candele .um-hero:after{background:radial-gradient(ellipse 60% 70% at 78%
 .um-sense-msg a{color:#f6d488!important;font:600 10px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase}
 
 /* ---------- i muri di icone: in bianco e nero, finche' non arriva la luce ---------- */
-.um-iw{position:absolute;inset:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--q,128px),1fr));grid-auto-rows:var(--q,128px);gap:2px;overflow:hidden;background:var(--bg2)}
+.um-iw{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-template-rows:repeat(var(--r,3),minmax(0,1fr));grid-auto-rows:0;gap:2px;overflow:hidden;background:var(--bg2)}
+.um-cd-img .um-iw{--c:3;--r:2} .um-sch-img .um-iw{--c:5;--r:2} .um-via .um-iw{--c:3;--r:1}
 .um-iw i{display:block;background:center/cover no-repeat var(--pan3);filter:var(--img-f);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
 .um-iw i:nth-child(odd){transition-delay:.06s}
 .um-iw i:nth-child(3n){transition-delay:.12s}
-a:hover > .um-iw i, a:hover > .um-tl-i .um-iw i, .um-via:hover .um-iw i{filter:grayscale(0) contrast(1.04) brightness(.9)}
+a:hover > .um-iw i, a:hover > .um-tl-i .um-iw i, .um-via:hover .um-iw i{filter:saturate(1) contrast(1.04) brightness(.88)}
 .um-tl-i{background:none!important;filter:none!important;overflow:hidden}
 .um-tl:hover .um-tl-i{transform:none!important}
 .um-tl:hover .um-iw i{transform:scale(1.04)}
