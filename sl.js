@@ -184,15 +184,15 @@
     { k: "terre", giorno: "dalla Capitale Polare alla Baia di Skybour.", notte: "nel deserto si vedono stelle che non hanno nome.", fx: "snow", lv: 2, mo: ["viaggiatori", "nobili", "Ordini"], n: "Le Terre di Solaria", b: "Regno", g: "regno", col: "#9ec7e8", imgs: scelte("domino", [6, 0, 4]).concat(scelte("solaria", [0, 5]), scelte("linphea", [8]), scelte("ghiaccio", [0, 3]), scelte("terra", [7])),
       chi: "Le casate del regno", cap: "Dalla Capitale Polare alla Baia di Skybour",
       terra: "Dalla Capitale Polare alla Baia di Skybour, dal deserto alle montagne: il resto del regno.",
-      oggi: "Le strade del regno sono aperte.", teme: "I Nymph.", luoghi: "la Capitale Polare, la Baia di Skybour, il deserto, le montagne" },
+      oggi: "Le strade del regno sono aperte.", teme: "Le Ninfe.", luoghi: "la Capitale Polare, la Baia di Skybour, il deserto, le montagne" },
     { k: "mortale", giorno: "il mondo specchio, senza magia.", notte: "qualcuno qui è nato Fae e non lo sa ancora.", fx: "rain", lv: 1, mo: ["mortali", "Fae in incognito"], n: "Il Regno Mortale", b: "Mortali", g: "mondo", col: "#e0739a", imgs: scelte("magix", [6]).concat(scelte("mente", [4, 0, 2]).concat(scelte("magix", [1, 2, 0]), scelte("neon", [5, 1, 7]))),
       chi: "I mortali, che non sanno niente", cap: "Il mondo specchio",
       terra: "Il mondo specchio, senza magia. Ci si nasconde, ci si perde, a volte ci si nasce.",
       oggi: "Strani blackout in città. I telegiornali parlano di guasti.", teme: "Di essere scoperti.", luoghi: "la città, i tetti, la metropolitana" }
     ,
-    { k: "nymph", giorno: "foreste grigie oltre i confini.", notte: "alberi che camminano e nebbia che ascolta.", lore: 1, fx: "mist", lv: 4, mo: ["Nymph", "chi si perde"], n: "Le Terre dei Nymph", b: "Nymph", g: "mondo", col: "#7fa391", imgs: scelte("eraklyon", [8, 6]).concat(scelte("linphea", [6])),
+    { k: "nymph", giorno: "foreste grigie oltre i confini.", notte: "alberi che camminano e nebbia che ascolta.", lore: 1, fx: "mist", lv: 4, mo: ["Ninfe", "chi si perde"], n: "Le Terre delle Ninfe", b: "Ninfe", g: "mondo", col: "#7fa391", imgs: scelte("eraklyon", [8, 6]).concat(scelte("linphea", [6])),
       chi: "Nessuno, e nessuno lo vuole", cap: "Oltre i confini del regno",
-      terra: "Dove la magia si spegne: alberi che camminano, nebbia che ascolta. I Nymph rubano la magia ai Fae, e chi torna da lì non torna uguale.",
+      terra: "Dove la magia si spegne: alberi che camminano, nebbia che ascolta. Le Ninfe rubano la magia ai Fae e la piegano in Ombra; chi torna da lì non torna uguale.",
       oggi: "Nessuno ci va. Qualcuno ne è tornato.", teme: "Niente. Sono loro a far paura.", luoghi: "le foreste grigie, i confini, le rovine" }
   ];
   var RK = {};
@@ -435,7 +435,7 @@
     ["alestria", "Alestria", "Neon, sabbia e due clan in guerra: la Fratellanza Lunare e gli Oscura. Qui la luna ha i denti.", "moon"],
     ["terre", "Le Terre di Solaria", "Dalla Capitale Polare alla Baia di Skybour, dal deserto alle montagne: il resto del regno.", "map"],
     ["mortale", "Il Regno Mortale", "Il mondo specchio, senza magia. Ci si nasconde, ci si perde, a volte ci si nasce.", "eye"],
-    ["nymph", "Le Terre dei Nymph", "Oltre i confini, dove la magia si spegne. Qui non si gioca: si teme.", "tree"],
+    ["nymph", "Le Terre delle Ninfe", "Oltre i confini, dove la magia si spegne e diventa Ombra.", "tree"],
     ["chiacchiere", "Chiacchiere sotto le stelle", "Fuori gioco: libri, serie, playlist, teorie e meme celesti.", "chat"],
     ["giochi", "Giochi e contest", "Sfide, oroscopi impossibili e premi tra una giocata e l'altra.", "dice"],
     ["concluse", "Giocate concluse", "Storie finite, rilegate e consegnate alle stelle.", "book"]
@@ -451,7 +451,7 @@
     { k: "accademia", n: "Zodiac Academy", sub: "lezioni, Pitball, coprifuoco e Eredi da evitare", ids: ["orbe", "jupiter", "venere", "osservatorio", "marte", "urano", "lunar", "pitball", "bosco"] },
     { k: "case", n: "Le Quattro Case", sub: "Aria, Fuoco, Terra, Acqua: e la Coppa", ids: ["aer", "ignis", "terra", "aqua"] },
     { k: "regno", n: "Il Regno di Solaria", sub: "la corona, i clan e le terre del Sole", ids: ["tucana", "palazzo", "alestria", "terre"] },
-    { k: "mondo", n: "Oltre il Regno", sub: "il mondo dei mortali e le terre dei Nymph", ids: ["mortale", "nymph"] },
+    { k: "mondo", n: "Oltre il Regno", sub: "il mondo dei mortali e le terre delle Ninfe", ids: ["mortale", "nymph"] },
     { k: "fuori", n: "Fuori dal Cielo", sub: "fuori dal personaggio", ids: ["chiacchiere", "giochi", "concluse"] }
   ];
   var CATOF = {};
@@ -612,7 +612,7 @@
     }
     /* la colonna di icone a sinistra (come in Oltre la Foschia, nelle Cronache e a Prythian) */
     var f0 = param("f") || "", here = function (k) { return SEC[k] && SEC[k].id === f0 ? " on" : ""; };
-    var lr = el("nav", "", '<a class="um-lr-me" href="' + (u ? "/?act=Profile&amp;MID=" + u.id : "/?act=Login") + '" title="' + (u ? esc(u.nick) : "Entra") + '"><i></i></a><span class="um-lr-sep"></span>' +
+    var lr = el("nav", "", (u ? '<button type="button" class="um-lr-me" title="Con chi entri?"><i>' + esc(String(u.nick).charAt(0)) + "</i></button>" : '<a class="um-lr-me" href="/?act=Login" title="Entra"><i></i></a>') + '<span class="um-lr-sep"></span>' +
       '<a class="um-lr-i' + (H.classList.contains("um-p-home") || !location.search ? " on" : "") + '" href="/" title="La prima pagina: l\'Orbe">' + icon("orbe") + "</a>" +
       '<a class="um-lr-i' + here("tomo") + '" href="' + fHref("tomo") + '" data-um-book="" title="Il Libro delle Stelle">' + icon("libro") + "</a>" +
       '<button type="button" class="um-lr-i" data-um-open="carnet" title="La Carta del Cielo: tutti i luoghi">' + icon("carta") + "</button>" +
@@ -658,17 +658,7 @@
       var tx = el("span", "um-me-t", "<small>Ospite</small><b>" + esc(u.nick) + "</b>");
       meA.insertBefore(tx, meA.firstChild);
       meA.insertBefore(pic, meA.firstChild);
-      registry().then(function (reg) {
-        var mine = reg.byUser[u.id] || reg.byNick[norm(u.nick)] || [];
-        if (!mine.length) return null;
-        return sheet(mine[0].tid);
-      }).then(function (c) {
-        if (!c) return;
-        $("small", tx).textContent = "Gioca come";
-        $("b", tx).textContent = c.nome;
-        if (c.ritratto) { pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">'; if (lrPic) lrPic.innerHTML = pic.innerHTML; }
-        var me2 = $(".um-lr-me", lr); if (me2) { me2.href = "/?t=" + c.tid; me2.title = "Il mio personaggio: " + c.nome; }
-      }).catch(function () {});
+      /* il personaggio in uso lo dipinge whoInit (22-pop.js) */
     }
     var up = el("a", "", icon("up"));
     up.id = "um-up"; up.href = "#"; up.title = "Torna su";
@@ -1124,9 +1114,11 @@
     ["Fulmine", ["aria", "fuoco"], "Il cielo che si spacca. Velocissimo, impossibile da trattenere."],
     ["Magma", ["fuoco", "terra"], "La roccia che ricorda di essere stata fuoco."],
     ["Linfa", ["terra", "acqua"], "Ciò che cresce: piante, guarigione, il respiro delle cose vive."],
-    ["Vapore", ["fuoco", "acqua"], "Nebbia, calore umido, ciò che vela e scotta."],
-    ["Tempesta di sabbia", ["aria", "terra"], "Polvere che acceca, erosione, il deserto che cammina."],
+    ["Luce", ["fuoco", "acqua"], "Il fuoco che l’acqua riflette e moltiplica: bagliori che accecano, guariscono, rivelano."],
+    ["Metalli", ["terra", "aria"], "La terra che il vento tempra: ferro, argento, lame e catene che obbediscono."],
   ];
+  /* l'Ombra non nasce dai quattro Elementi: e' delle Ninfe, ed e' rarissima */
+  var OMBRA = ["Ombra", "nessun Elemento · la magia delle Ninfe", "Non si unisce, si ruba. Le Ninfe la portano dentro; un Fae che la tocca ne resta segnato per sempre."];
   /* ---------- i dodici segni ---------- */
   function sg(k, n, sym, el, from, to, ruler, mode, kw, light, shadow, sol, ic) {
     return { k: k, n: n, sym: sym, el: el, from: from, to: to, ruler: ruler, mode: mode, kw: kw, light: light, shadow: shadow, sol: sol, ic: ic };
@@ -1408,7 +1400,7 @@
       return '<svg viewBox="0 0 80 80" aria-hidden="true"><g class="nx-sun-r">' + r + '</g><circle class="nx-sun-d" cx="40" cy="40" r="12"/><circle class="nx-sun-c" cx="40" cy="40" r="6"/></svg>';
     }
     return {
-      EL: EL, EL_ORDER: EL_ORDER, AFFINITA: AFFINITA, SIGNS: SIGNS, HOUSES: HOUSES, MESI: MESI,
+      EL: EL, EL_ORDER: EL_ORDER, AFFINITA: AFFINITA, OMBRA: OMBRA, SIGNS: SIGNS, HOUSES: HOUSES, MESI: MESI,
       signOfDate: signOfDate, parseBirth: parseBirth, signByText: signByText,
       sunSign: function (t) { return signOfLon(sunLon(t || Date.now())); },
       moonSign: function (t) { return signOfLon(moonLon(t || Date.now())); },
@@ -1475,11 +1467,11 @@
         "<div><dt>Favorevole</dt><dd>" + esc(h.good.n) + "</dd></div><div><dt>Avversa</dt><dd>" + esc(h.bad.n) + "</dd></div><div><dt>Colore</dt><dd>" + esc(h.color) + "</dd></div><div><dt>Numero</dt><dd>" + h.num + "</dd></div><div><dt>Incontro</dt><dd>" + esc(h.match.n) + "</dd></div></dl></div>" +
         '<p class="nx-zd-f"><span><b>Fratelli di Elemento</b>' + mates.map(function (m) { return '<a href="#' + m.k + '" data-sg="' + L.SIGNS.indexOf(m) + '">' + sym(m) + " " + esc(m.n) + "</a>"; }).join("") + "</span>" + (house ? '<span><b>La Casa del segno</b><a href="' + fHref(house.k) + '">' + esc(house.n) + "</a><i>" + esc(house.motto) + "</i></span>" : "") + "</p></article>";
     }
-    var segni = '<section class="nx-cat" id="nx-segni" data-dot="I dodici segni">' + chapterOLF("soglia", "I dodici segni", "tocca una costellazione per leggerla") +
+    var segni = '<section class="nx-cat" id="nx-segni" data-dot="I dodici segni">' + chapterOLF("segni", "I dodici segni", "tocca una costellazione per leggerla") +
       '<div class="nx-zgrid">' + tiles + '</div><div class="nx-zdet" data-nx="det">' + detail(signIx) + "</div></section>";
 
     /* gli Elementi e le Case */
-    var els = '<section class="nx-cat" data-dot="Gli Elementi">' + chapterOLF("case", "Gli Elementi", "quattro Domini, quattro Case, e le Affinità rare") + '<div class="nx-pcs nx-pcs-4">' +
+    var els = '<section class="nx-cat" data-dot="Gli Elementi">' + chapterOLF("elementi", "Gli Elementi", "quattro Domini, quattro Case, e le Affinità rare") + '<div class="nx-pcs nx-pcs-4">' +
       L.EL_ORDER.map(function (k, i) {
         var e = L.EL[k], ho = L.HOUSES.filter(function (x) { return x.el === k; })[0], ss = L.SIGNS.filter(function (x) { return x.el === k; }), im = EL_IMG[k] || ["fuoco", 0];
         return '<article class="nx-pc nx-el" style="--c:' + e.c + '"><a class="nx-pc-ph" href="' + (ho ? fHref(ho.k) : "#") + '"><span class="nx-pc-img" style="background-image:url(\'' + esc((SET[im[0]] || [])[im[1]] || "") + '\')"></span><span class="nx-pc-n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="nx-el-g">' + esc(e.g || "") + "</span></a>" +
@@ -1487,11 +1479,11 @@
           (ho ? '<div class="nx-pc-f"><a class="nx-pc-l" href="' + fHref(ho.k) + '"><b>' + esc(ho.n) + "</b><small>" + esc(ho.motto) + "</small></a></div>" : "") + "</article>";
       }).join("") + '</div><div class="nx-aff"><p class="nx-k">Le Affinità</p><div>' + L.AFFINITA.map(function (a) {
         return '<span><b>' + esc(a[0]) + "</b><em>" + a[1].map(function (k) { return '<i style="--c:' + ELC(k) + '">' + esc(L.EL[k].n) + "</i>"; }).join(" + ") + "</em><small>" + esc(a[2]) + "</small></span>";
-      }).join("") + "</div></div></section>";
+      }).join("") + '<span class="is-ombra"><b>' + esc(L.OMBRA[0]) + "</b><em>" + esc(L.OMBRA[1]) + "</em><small>" + esc(L.OMBRA[2]) + "</small></span></div></div></section>";
 
     /* gli strumenti */
     var opts = function (sel) { return L.SIGNS.map(function (s, i) { return '<option value="' + i + '"' + (i === sel ? " selected" : "") + ">" + sym(s) + " " + esc(s.n) + "</option>"; }).join(""); };
-    var tools = '<section class="nx-cat" id="nx-trova" data-dot="Gli strumenti">' + chapterOLF("fuori", "Gli strumenti dell'Osservatorio", "per chi non sa ancora sotto quale cielo è nato") + '<div class="nx-tools">' +
+    var tools = '<section class="nx-cat" id="nx-trova" data-dot="Gli strumenti">' + chapterOLF("strumenti", "Gli strumenti dell'Osservatorio", "per chi non sa ancora sotto quale cielo è nato") + '<div class="nx-tools">' +
       '<article class="nx-tool"><p class="nx-k">Trova il tuo segno</p><h3>Quando sei nato?</h3><div class="nx-form"><label><span>Giorno</span><input type="number" min="1" max="31" value="' + now.getDate() + '" data-fi="d"></label><label><span>Mese</span><select data-fi="m">' +
         L.MESI.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (i === now.getMonth() ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + '</select></label></div><div class="nx-tool-r" data-fi="out"></div></article>' +
       '<article class="nx-tool"><p class="nx-k">Il Legame delle stelle</p><h3>Due segni, un destino?</h3><div class="nx-form"><label><span>Il tuo segno</span><select data-fi="a">' + opts(signIx) + '</select></label><label><span>Il suo segno</span><select data-fi="b">' + opts((signIx + 6) % 12) + '</select></label></div><div class="nx-tool-r" data-fi="bond"></div></article></div></section>';
@@ -1502,7 +1494,7 @@
       var t = T + i * 864e5, p = L.moonPhase(t), dt = new Date(t);
       moons += '<li class="' + (p.k === "piena" ? "is-full" : p.k === "nuova" ? "is-new" : "") + (i === 0 ? " is-today" : "") + '" title="' + esc(p.n) + '">' + moonSvg(p.age) + "<b>" + dt.getDate() + "</b><small>" + esc(["dom", "lun", "mar", "mer", "gio", "ven", "sab"][dt.getDay()]) + "</small></li>";
     }
-    var luna2 = '<section class="nx-cat" data-dot="La luna">' + chapterOLF("schedario", "La luna dei prossimi trenta giorni", "per i Lupi, le Sirene e i romantici") + '<ol class="nx-moons">' + moons + "</ol></section>";
+    var luna2 = '<section class="nx-cat" data-dot="La luna">' + chapterOLF("luna", "La luna dei prossimi trenta giorni", "per i Lupi, le Sirene e i romantici") + '<ol class="nx-moons">' + moons + "</ol></section>";
 
     page.innerHTML = hero + dash + '<div class="nx-col">' + segni + els + tools + luna2 + "</div>";
     cont.insertBefore(page, cont.firstChild);
@@ -1662,7 +1654,8 @@
   var HERO_BG = "https://images.unsplash.com/photo-1619551847939-bc263f0ab0aa?w=1900&q=60&auto=format&fit=crop";
   var HERO_STATUE = "https://images.unsplash.com/photo-1574359587026-daf1bfd26baa?w=1400&q=70&auto=format&fit=crop";
   /* il segno di ogni capitolo: i pianeti, come le aule dell'Accademia */
-  var CH_SIGN = { soglia: "☉", schedario: "☽", accademia: "♃", case: "♄", regno: "♀", mondo: "♂", fuori: "☿" };
+  /* sette capitoli, sette corpi del cielo; Urano, Marte e Nettuno reggono i capitoli del Firmamento */
+  var CH_SIGN = { soglia: "☉", schedario: "☽", accademia: "♃", case: "♄", regno: "♀", mondo: "♁", fuori: "☿", segni: "♅", elementi: "♂", strumenti: "♆", luna: "☽" };
   /* la forma del mosaico, capitolo per capitolo (griglia di 12 colonne, righe da 212px) */
   var MOSAIC = { accademia: ["f6", "s3", "s3", "s3", "s3", "s3", "s3", "s3", "s3"], case: ["t3", "t3", "t3", "t3"], regno: ["f6", "h6", "h6", "s12"], mondo: ["f6", "f6"] };
   var ORACOLI = [
@@ -1693,7 +1686,7 @@
     var m = String(s || "").match(/(\d{1,2})\/(\d{1,2})/); if (m) return ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2); if (/oggi/i.test(s)) { var t = new Date(); return ("0" + t.getDate()).slice(-2) + "." + ("0" + (t.getMonth() + 1)).slice(-2); } return short(s); }
   /* le ultime giocate vere: dalle API di ForumFree (forum aperto), altrimenti dall'indice */
   function latestGames(F) {
-    var key = "um:latest-g";
+    var key = "um:latest-g2";
     try { var hit = JSON.parse(sessionStorage.getItem(key) || "null"); if (hit && hit.t > Date.now() - 18e4) return Promise.resolve(hit); } catch (e) {}
     var ids = REGNI.map(function (r) { return SEC[r.k] && SEC[r.k].id; }).filter(Boolean);
     return Promise.all(ids.map(function (f) {
@@ -1706,7 +1699,14 @@
       else Object.keys(F).forEach(function (id) { var o = F[id]; if (o.last && isGame(id)) all.push({ href: o.last.href, t: o.last.t, who: o.last.who, when: o.last.when, f: id, d: +parseWhen(o.last.when) }); });
       all.sort(function (a, b) { return b.d - a.d; });
       var wk = Date.now() - 7 * 864e5, act = all.filter(function (x) { return x.d > wk; }).length;
-      var res = { t: Date.now(), l: all.slice(0, 6), a: act };
+      /* finche' non si gioca, la colonna mostra le ultime voci del forum: non resta mai vuota */
+      var kind = "g";
+      if (!all.length) {
+        kind = "f";
+        Object.keys(F).forEach(function (id) { var o = F[id]; if (o.last) all.push({ href: o.last.href, t: o.last.t, who: o.last.who, when: o.last.when, f: id, d: +parseWhen(o.last.when) }); });
+        all.sort(function (a, b) { return b.d - a.d; });
+      }
+      var res = { t: Date.now(), l: all.slice(0, 6), a: act, k: kind };
       try { sessionStorage.setItem(key, JSON.stringify(res)); } catch (e) {}
       return res;
     });
@@ -1822,10 +1822,12 @@
 
     /* le ultime giocate e il Sole dell'Accademia */
     latestGames(F).then(function (res) {
-      var l = res.l || [], lt = $('[data-nx="latest"]', home), ld = $('[data-nx="ldgame"]', home), lw = $('[data-nx="lastwho"]', home);
+      var l = res.l || [], lt = $('[data-nx="latest"]', home), ld = $('[data-nx="ldgame"]', home), lw = $('[data-nx="lastwho"]', home), fo = res.k === "f";
+      if (lt && fo) { var lk = lt.parentNode && $(".nx-k", lt.parentNode); if (lk) lk.textContent = "Ultime dal forum"; }
+      if (fo) { if (ld) ld.innerHTML = '<p class="nx-empty">Ancora nessuna giocata: <a href="' + fHref("orbe") + '">apri la prima all\'Orbe</a>.</p>'; if (lw) lw.textContent = "nessuna"; l = l.slice(0, 4); }
       if (lt) lt.innerHTML = l.length ? l.slice(0, 4).map(function (x) { return '<a class="nx-lt" href="' + esc(x.href) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> · " + esc(ago(x.d)) + "</small></a>"; }).join("") : '<p class="nx-empty">L\'Accademia è ancora silenziosa: apri tu la prima giocata.</p>';
-      if (ld) ld.innerHTML = l.length ? l.slice(0, 5).map(function (x, i) { var s = secOf(x.f); return '<a class="nx-ld-r" href="' + esc(x.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(x.t) + "</b><small><em>" + esc(s ? s.n : "") + "</em> · " + esc(x.who) + " · " + esc(ago(x.d)) + '</small></span><span class="nx-arr">' + icon("right") + "</span></a>"; }).join("") : '<p class="nx-empty">Ancora nessuna giocata.</p>';
-      if (lw) lw.textContent = l[0] ? l[0].who : "nessuna";
+      if (ld && !fo) ld.innerHTML = l.length ? l.slice(0, 5).map(function (x, i) { var s = secOf(x.f); return '<a class="nx-ld-r" href="' + esc(x.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(x.t) + "</b><small><em>" + esc(s ? s.n : "") + "</em> · " + esc(x.who) + " · " + esc(ago(x.d)) + '</small></span><span class="nx-arr">' + icon("right") + "</span></a>"; }).join("") : '<p class="nx-empty">Ancora nessuna giocata.</p>';
+      if (lw && !fo) lw.textContent = l[0] ? l[0].who : "nessuna";
       var act = res.a || 0, lv = act === 0 ? 0 : act <= 2 ? 1 : act <= 5 ? 2 : 3;
       var moods = [["Eclissi", "L'Accademia dorme. Qualcuno riaccenda il cielo.", "#9a7a3a"], ["Alba", "Qualche voce nei corridoi, il resto dorme.", "#d8a24a"], ["Mezzogiorno", "L'Accademia è sveglia: si studia, si litiga, si gioca.", "#e8b04a"], ["Sole allo zenit", "Il sole è altissimo: l'Accademia è in festa.", "#f6d488"]][lv];
       var box = $(".nx-sun", home);
@@ -1995,6 +1997,351 @@
     audioState();
   }
   /* ======================================================================
+     LE FINESTRE DELLA BARRA (come in Oltre la Foschia)
+     Account, Messenger, Discussioni, Amministrazione, Moderazione e ForumFree si aprono
+     in una finestra al centro; le Notifiche di ForumFree prendono lo stesso vestito.
+     Ogni finestra ha il suo pianeta: il Sole per te, Mercurio per i messaggi...
+     ====================================================================== */
+  var PK = {
+    account: ["☉", "Il mio account"],
+    msg: ["☿", "Messenger"],
+    disc: ["♃", "Discussioni"],
+    notif: ["☽", "Notifiche"],
+    admin: ["♄", "Amministrazione"],
+    mod: ["♂", "Moderazione"],
+    ff: ["✦", "Utenti e ForumFree"]
+  };
+  var PI = {
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+    edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>',
+    img: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
+    up: '<path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v4h16v-4"/>',
+    gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+    key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+    out: '<path d="M15 4h4v16h-4"/><path d="M10 17l5-5-5-5M15 12H3"/>',
+    bell: '<path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21h4"/>',
+    talk: '<path d="M4 5h16v11H9l-5 4z"/>',
+    fire: '<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>',
+    folder: '<path d="M3 6h7l2 2h9v11H3z"/>',
+    book: '<path d="M4 4h7a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a2 2 0 0 0-2 2"/><path d="M20 4v14h-6"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    pin: '<path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/>',
+    move: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1"/><path d="M16 4a3.5 3.5 0 0 1 0 7M19 14a5 5 0 0 1 3 5v1"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    star: '<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    check: '<path d="M5 12l5 5 9-10"/>',
+    eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    dot: '<path d="M12 7l5 5-5 5-5-5z"/>'
+  };
+  var PW = [
+    [/esci|logout/, "out"], [/password/, "key"], [/avatar|album|logo|immagin|emotic/, "img"], [/upload/, "up"],
+    [/firma|modifica (profilo|titolo|nome)|modifica$/, "edit"], [/profilo|utente|convalida/, "user"],
+    [/impostaz|opzion|colori|skin|codice|script|grafica|tabs|men[uù]/, "gear"], [/email|newsletter|messagg|invia|rubrica|messenger/, "mail"],
+    [/notific/, "bell"], [/attive|popolari/, "fire"], [/cartell|archivi/, "folder"], [/chiudi|apri discus|blocca/, "lock"],
+    [/rilievo|annuncio|importante/, "pin"], [/spost|trasferisc|unisci|dividi/, "move"], [/elimin|cancell|ban\b/, "trash"],
+    [/gruppi|staff|utenti|membri|livelli/, "users"], [/cerca|search/, "search"], [/online/, "eye"], [/preferit|top /, "star"],
+    [/forumfree|crea il tuo|mobile|app|blog|forum|feed|rss/, "globe"], [/lette|approva/, "check"],
+    [/discussion|post|iscrizion|sezion/, "talk"], [/pagine|wiki|guida|aiuto|categorie|regolam|support/, "book"]
+  ];
+  function pico(label) {
+    var f = norm(label), k = "dot";
+    for (var i = 0; i < PW.length; i++) if (PW[i][0].test(f)) { k = PW[i][1]; break; }
+    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + PI[k] + "</svg>";
+  }
+  function tx(e) { return e ? String(e.textContent || "").replace(/\s+/g, " ").trim() : ""; }
+
+  var POP = null, PLAST = null;
+  function closePop() {
+    if (!POP) return;
+    var p = POP;
+    POP = null;
+    p.classList.remove("is-open");
+    d.body.classList.remove("sl-pop-on");
+    setTimeout(function () { if (p.parentNode) p.parentNode.removeChild(p); }, 220);
+    if (PLAST && PLAST.focus) PLAST.focus();
+  }
+  /* la finestra: intestazione con il pianeta, poi le voci del menu di ForumFree in tessere */
+  function openPop(kind, uls, opt) {
+    closePop();
+    opt = opt || {};
+    var info = PK[kind] || ["✦", opt.title || ""];
+    var groups = [{ h: "", items: [] }], links = [];
+    function add(a, label) {
+      links.push(a);
+      var hr = a.getAttribute("href") || "#";
+      groups[groups.length - 1].items.push('<a class="sl-pop-i" href="' + esc(/^javascript:/i.test(hr) ? "#" : hr) + '"' +
+        (a.target ? ' target="' + esc(a.target) + '" rel="noopener"' : "") + ' data-i="' + (links.length - 1) + '"><i>' + pico(label) + "</i><span>" + esc(label) + "</span></a>");
+    }
+    function walk(u) {
+      $$(":scope > li", u).forEach(function (x) {
+        var sub = $(":scope > ul", x), a = $(":scope > a", x), label = a ? tx(a) : tx(x);
+        if (sub) {
+          groups.push({ h: label || "", items: [] });
+          $$("a", sub).forEach(function (s) { if (tx(s)) add(s, tx(s)); });
+          groups.push({ h: "", items: [] });
+          return;
+        }
+        if (a && label) { add(a, label); return; }
+        if (label) groups.push({ h: label, items: [] });
+        else if (groups[groups.length - 1].items.length) groups.push({ h: "", items: [] });
+      });
+    }
+    (opt.first || []).forEach(function (f) { add(f[0], f[1]); });
+    uls.forEach(function (u) {
+      if (u.h) groups.push({ h: u.h, items: [] });
+      walk(u.ul || u);
+    });
+    var h = '<div class="sl-pop-bg" data-x="1"></div><div class="sl-pop-card" role="dialog" aria-modal="true" aria-labelledby="sl-pop-t">' +
+      '<span class="sl-pop-ghost" aria-hidden="true">' + info[0] + '</span><i class="sl-pop-rod"></i><header class="sl-pop-h">' +
+      (opt.ava ? '<span class="sl-pop-ava"><img src="' + esc(opt.ava) + '" alt=""></span>' : "") +
+      '<span class="sl-pop-seal" aria-hidden="true">' + info[0] + '</span><div class="sl-pop-tt"><small>Solaria · ' + esc(info[1]) + '</small><h2 id="sl-pop-t">' + esc(opt.who || info[1]) + "</h2></div>" +
+      '<button type="button" class="sl-pop-x" data-x="1" aria-label="Chiudi">×</button></header><div class="sl-pop-body">';
+    groups.forEach(function (g) {
+      if (!g.items.length) return;
+      h += '<section class="sl-pop-g">' + (g.h ? "<h3>" + esc(g.h) + "</h3>" : "") + '<div class="sl-pop-grid">' + g.items.join("") + "</div></section>";
+    });
+    h += '</div><i class="sl-pop-rod sl-pop-rod-b"></i></div>';
+    var p = el("div", "sl-pop sl-pop-" + kind, h);
+    d.body.appendChild(p);
+    POP = p;
+    PLAST = opt.trigger || null;
+    d.body.classList.add("sl-pop-on");
+    p.addEventListener("click", function (e) {
+      if (e.target.closest("[data-x]")) { e.preventDefault(); closePop(); return; }
+      var it = e.target.closest(".sl-pop-i");
+      if (!it) return;
+      var orig = links[+it.getAttribute("data-i")];
+      if (!orig) return;
+      var hr = orig.getAttribute("href") || "", special = !hr || /^(#|javascript:)/i.test(hr) || orig.getAttribute("onclick");
+      if (special) {
+        e.preventDefault();
+        closePop();
+        setTimeout(function () { orig.click(); }, 30);
+      }
+    });
+    requestAnimationFrame(function () {
+      p.classList.add("is-open");
+      var f = $(".sl-pop-i", p);
+      if (f) f.focus();
+    });
+  }
+  function kindOf(li) {
+    var a = $(":scope > a", li);
+    if (!a) return "";
+    if (li.classList.contains("um-li-me")) return "account";
+    var t = norm((a.getAttribute("title") || "") + " " + tx(a));
+    if (/messenger/.test(t)) return "msg";
+    if (/amministraz/.test(t)) return "admin";
+    if (/moderaz/.test(t)) return "mod";
+    if (/discussioni/.test(t)) return "disc";
+    return "";
+  }
+  function barPops() {
+    var mw = $(".menuwrap.um-mw");
+    if (!mw || mw.getAttribute("data-slpop")) return;
+    mw.setAttribute("data-slpop", "1");
+    $$(":scope > ul.left > li.menu", mw).forEach(function (li) {
+      var kind = kindOf(li), top = $(":scope > a", li), ul = $(":scope > ul", li);
+      if (!kind || !top || !ul) return;
+      li.classList.add("sl-m", "sl-m-" + kind);
+      top.setAttribute("aria-haspopup", "dialog");
+      top.setAttribute("data-sl-tip", kind === "account" ? "Il mio account" : PK[kind][1]);
+      top.removeAttribute("title");
+      top.addEventListener("click", function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var opt = { trigger: top };
+        if (kind === "account") {
+          var u = me(), av = $(".avatar img", top) || $(".um-me-pic img", top);
+          opt.who = u ? u.nick : "";
+          opt.ava = av ? av.getAttribute("src") : "";
+          if (u) { var pa = d.createElement("a"); pa.setAttribute("href", "/?act=Profile&MID=" + u.id); opt.first = [[pa, "Il mio profilo"]]; }
+        }
+        if (kind === "msg") { var th = top.getAttribute("href"); if (th && !/^(#|javascript:)/i.test(th)) opt.first = [[top, "Apri il Messenger"]]; }
+        openPop(kind, [ul], opt);
+      }, true);
+    });
+    /* Notifiche: il pannello resta quello di ForumFree, con il vestito delle altre finestre */
+    $$(":scope > ul.left > li.menu > a", mw).forEach(function (a) {
+      if (/notific/i.test(tx(a)) && !a.closest(".um-li-me")) { a.setAttribute("data-sl-tip", "Notifiche"); a.removeAttribute("title"); a.parentNode.classList.add("sl-m-notif"); }
+    });
+    /* la stella dopo il nome: utenti, staff, ForumFree e aiuto (il menu a destra di ForumFree) */
+    var right = $(":scope > ul.right", mw), uls = right ? $$(":scope > li.menu", right).filter(function (li) { return $(":scope > ul", li); }) : [];
+    if (uls.length) {
+      var star = el("button", "sl-ff", '<svg viewBox="0 0 24 24" aria-hidden="true">' + PI.star + "</svg>");
+      star.type = "button";
+      star.setAttribute("data-sl-tip", "Utenti e ForumFree");
+      star.setAttribute("aria-label", "Utenti e ForumFree");
+      var logo = $(".um-logo", mw);
+      if (logo) logo.parentNode.insertBefore(star, logo.nextSibling); else mw.appendChild(star);
+      star.addEventListener("click", function () {
+        var on = d.createElement("a");
+        on.setAttribute("href", "/?act=Online");
+        openPop("ff", uls.map(function (li) { return { h: tx($(":scope > a", li)) || "", ul: $(":scope > ul", li) }; }), { trigger: star, first: [[on, "Chi è online"]] });
+      });
+    }
+    if (!d.body.getAttribute("data-slpop")) {
+      d.body.setAttribute("data-slpop", "1");
+      d.addEventListener("keydown", function (e) { if (e.key === "Escape" && POP) closePop(); });
+    }
+  }
+
+  /* le Notifiche di ForumFree: intestazione con la Luna, schede come le altre finestre */
+  function notifDress() {
+    function dress(m) {
+      var box = $("#notifications-modal", m) || $(".ff-modal", m);
+      if (!box || box.getAttribute("data-sl")) return;
+      box.setAttribute("data-sl", "1");
+      m.classList.add("sl-nf");
+      box.insertAdjacentHTML("afterbegin", '<span class="sl-pop-ghost" aria-hidden="true">' + PK.notif[0] + '</span><i class="sl-pop-rod"></i>' +
+        '<header class="sl-pop-h sl-nf-h"><span class="sl-pop-seal" aria-hidden="true">' + PK.notif[0] + '</span><div class="sl-pop-tt"><small>Solaria · Le stelle ti cercano</small><h2>Notifiche</h2></div></header>');
+      box.insertAdjacentHTML("beforeend", '<i class="sl-pop-rod sl-pop-rod-b"></i>');
+    }
+    $$(".notifications-modal").forEach(dress);
+    if (!W.MutationObserver) return;
+    new MutationObserver(function () { $$(".notifications-modal:not(.sl-nf)").forEach(dress); }).observe(d.body, { childList: true });
+  }
+
+  /* i suggerimenti al passaggio del mouse: un'etichetta sola, per la colonna e per la barra */
+  function tips() {
+    var TIP = null;
+    function show(t) {
+      var s = t.getAttribute("data-tip") || t.getAttribute("data-sl-tip");
+      if (!s) return;
+      if (!TIP) { TIP = el("div", "sl-tip"); TIP.setAttribute("role", "tooltip"); d.body.appendChild(TIP); }
+      TIP.textContent = s;
+      TIP.classList.add("is-on");
+      var r = t.getBoundingClientRect(), w = TIP.offsetWidth, h = TIP.offsetHeight, x, y;
+      if (t.closest("#um-lr")) { x = r.right + 12; y = r.top + r.height / 2 - h / 2; TIP.classList.add("is-side"); }
+      else { x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8); y = r.bottom + 10; TIP.classList.remove("is-side"); }
+      TIP.style.left = Math.round(x) + "px";
+      TIP.style.top = Math.round(y) + "px";
+    }
+    function hide() { if (TIP) TIP.classList.remove("is-on"); }
+    d.addEventListener("mouseover", function (e) {
+      var t = e.target.closest ? e.target.closest("#um-lr [data-tip], .menuwrap.um-mw [data-sl-tip], #um-lr [data-sl-tip]") : null;
+      if (t) show(t); else hide();
+    });
+    d.addEventListener("focusin", function (e) { var t = e.target.closest && e.target.closest("#um-lr [data-tip], .menuwrap.um-mw [data-sl-tip]"); if (t) show(t); });
+    d.addEventListener("focusout", hide);
+    W.addEventListener("scroll", hide, { passive: true });
+    d.addEventListener("click", hide, true);
+  }
+
+  /* ---------- chi gioca: il personaggio in uso, scelto dal ritratto in alto a sinistra ---------- */
+  function pgKey() { var u = me(); return u ? "um:pg:" + u.id : ""; }
+  function pgGet() { try { return localStorage.getItem(pgKey()) || ""; } catch (e) { return ""; } }
+  function pgSet(t) { try { localStorage.setItem(pgKey(), String(t)); } catch (e) {} }
+  var MYC = null;
+  function myChars() {
+    if (MYC) return MYC;
+    var u = me();
+    if (!u) return Promise.resolve([]);
+    MYC = registry().then(function (reg) {
+      var mine = reg.byUser[u.id] || reg.byNick[norm(u.nick)] || [];
+      return Promise.all(mine.map(function (x) {
+        return sheet(x.tid).then(function (c) { if (c && !c.tid) c.tid = x.tid; return c; }).catch(function () { return null; });
+      }));
+    }).then(function (l) { return (l || []).filter(Boolean); }).catch(function () { return []; });
+    return MYC;
+  }
+  function pgCurrent(list) {
+    var t = pgGet();
+    return list.filter(function (c) { return String(c.tid) === t; })[0] || list[0] || null;
+  }
+  function pgSub(c) { return [c.titolo || c.prof || "", c.patria || c.razza || ""].filter(Boolean).join(" · "); }
+  /* il ritratto nella colonna e nella barra prendono il personaggio in uso */
+  function paintMe(c) {
+    var lr = $("#um-lr"), b = lr && $(".um-lr-me", lr), pic = b && $("i", b), tx2 = $(".menuwrap.um-mw li.um-li-me .um-me-t"), mp = $(".menuwrap.um-mw li.um-li-me .um-me-pic");
+    if (!c) return;
+    if (b) {
+      b.style.setProperty("--vc", charCol(c));
+      b.setAttribute("data-tip", "Gioca come: " + c.nome);
+      b.setAttribute("aria-label", "Gioca come " + c.nome + ": cambia personaggio");
+      if (c.ritratto && pic) pic.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+    }
+    if (tx2) { $("small", tx2).textContent = "Gioca come"; $("b", tx2).textContent = c.nome; }
+    if (mp && c.ritratto) mp.innerHTML = '<img src="' + esc(c.ritratto) + '" alt="">';
+  }
+  function toast(h) {
+    var t = el("div", "sl-toast", h);
+    d.body.appendChild(t);
+    requestAnimationFrame(function () { t.classList.add("is-on"); });
+    setTimeout(function () { t.classList.remove("is-on"); setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 400); }, 2600);
+  }
+  var entraBox = null;
+  /* "Con chi entri?": si apre solo dal ritratto, mai da solo entrando in una sezione */
+  function entra() {
+    if (entraBox) return;
+    if (!me()) { location.href = "/?act=Login"; return; }
+    myChars().then(function (list) {
+      if (entraBox) return;
+      var cur = pgCurrent(list);
+      var cards = list.map(function (c) {
+        return '<button type="button" class="sl-en-c' + (cur && cur.tid === c.tid ? " is-on" : "") + '" data-t="' + esc(c.tid) + '" style="--vc:' + esc(charCol(c)) + '">' +
+          '<span class="sl-en-pic"' + (c.ritratto ? ' style="background-image:url(\'' + esc(c.ritratto) + '\')"' : "") + ">" + (c.ritratto ? "" : "<b>" + esc(String(c.nome).charAt(0)) + "</b>") + '<i class="sl-en-tag">In gioco</i></span>' +
+          '<span class="sl-en-b"><small>' + esc(c.patria || c.razza || "Zodiac Academy") + "</small><b>" + esc(c.nome) + "</b><em>" + esc(pgSub(c) || "carta natale approvata") + "</em></span></button>";
+      }).join("");
+      cards += '<a class="sl-en-c is-new" href="' + fHref("attesa") + '"><span class="sl-en-pic"><b>+</b></span><span class="sl-en-b"><small>Un posto libero</small><b>Nuova stella</b><em>scrivi la carta natale</em></span></a>';
+      entraBox = el("div", "sl-entra", '<div class="sl-en-bg" data-x="1"></div><div class="sl-en-card" role="dialog" aria-modal="true" aria-labelledby="sl-entra-t"><button type="button" class="sl-en-x" data-x="1" aria-label="Chiudi">×</button>' +
+        '<header><span class="sl-en-k">Il cancello dell\'Accademia</span><h2 id="sl-entra-t">Con chi entri?</h2>' +
+        "<p>Scegli chi gioca: ritratto e carta natale lo seguono in ogni post che scrivi.</p></header>" +
+        '<div class="sl-en-l">' + cards + "</div>" +
+        "<footer><span>" + list.length + (list.length === 1 ? " personaggio" : " personaggi") + '</span><a href="' + fHref("libro") + '">Il Registro ' + icon("arrow") + "</a></footer></div>");
+      d.body.appendChild(entraBox);
+      requestAnimationFrame(function () { entraBox.classList.add("is-on"); });
+      function close() {
+        if (!entraBox) return;
+        var b = entraBox;
+        entraBox = null;
+        b.classList.remove("is-on");
+        d.removeEventListener("keydown", onKey);
+        setTimeout(function () { if (b.parentNode) b.parentNode.removeChild(b); }, 350);
+      }
+      function onKey(e) { if (e.key === "Escape") close(); }
+      d.addEventListener("keydown", onKey);
+      entraBox.addEventListener("click", function (e) {
+        if (e.target.closest("[data-x]")) return close();
+        var c = e.target.closest("button.sl-en-c[data-t]");
+        if (!c) return;
+        $$(".sl-en-c", entraBox).forEach(function (x) { x.classList.remove("is-on"); });
+        c.classList.add("is-on", "is-pick");
+        pgSet(c.getAttribute("data-t"));
+        var pick = list.filter(function (x) { return String(x.tid) === c.getAttribute("data-t"); })[0];
+        paintMe(pick);
+        setTimeout(function () { close(); if (pick) toast("Ora giochi come <b>" + esc(pick.nome) + "</b>"); }, 520);
+      });
+    });
+  }
+  function whoInit() {
+    var b = $("#um-lr .um-lr-me");
+    if (!b || !me()) return;
+    b.addEventListener("click", function (e) { e.preventDefault(); entra(); });
+    myChars().then(function (l) { paintMe(pgCurrent(l)); });
+  }
+  function popsInit() {
+    try { barPops(); } catch (e) { if (W.console) console.warn("Solaria: finestre", e); }
+    try { notifDress(); } catch (e) {}
+    try { tips(); } catch (e) {}
+    try { whoInit(); } catch (e) {}
+    try { cpHead(); } catch (e) {}
+  }
+  /* ---------- il Messenger e il pannello di controllo: una testata come i capitoli ---------- */
+  function cpHead() {
+    var cp = $(".container > .cp");
+    if (!cp || $(".sl-cp-h")) return;
+    var msg = d.body.id === "msg" || /[?&]act=Msg/i.test(location.search);
+    var h = msg ? ["☿", "Solaria · La posta delle stelle", "Il Messenger", "I messaggi privati. Li leggono solo i due capi del filo."]
+      : ["☉", "Solaria · Il mio account", "Il pannello", "Profilo, avatar, firma e impostazioni: le cose che restano tue."];
+    var head = el("header", "sl-cp-h", '<span class="sl-cp-g" aria-hidden="true">' + h[0] + '</span><div><small>' + esc(h[1]) + "</small><h1>" + esc(h[2]) + "</h1><p>" + esc(h[3]) + "</p></div>");
+    cp.parentNode.insertBefore(head, cp);
+    H.classList.add("sl-cp");
+  }
+  /* ======================================================================
      LE SEZIONI: la testata di ogni luogo (con il tempo, il pericolo e i mostri) e l'elenco delle giocate
      ====================================================================== */
   function proscenio(id, title, desc, small) {
@@ -2084,6 +2431,7 @@
     "magie": "magie", "magia": "magie", "segni": "magie", "incantesimi": "magie", "equipaggiamento": "equip", "corone": "corone",
     "ps": "ps", "punti salute": "ps", "res": "res", "resistenza": "res", "vigore": "vig", "rec": "rec", "recupero": "rec",
     "gri": "gri", "grinta": "gri", "corsa": "corsa", "balzo": "balzo", "ingombro": "ing",
+    "segno": "segno", "segno zodiacale": "segno", "casa": "casa", "elemento": "elemento", "elementi": "elemento", "ordine": "ordine",
     "aspetto": "aspetto", "aspetto fisico": "aspetto", "carattere": "carattere", "storia": "storia", "legami": "legami", "note": "note"
   };
   var LONG = { aspetto: 1, carattere: 1, storia: 1, legami: 1, note: 1 };
@@ -2708,7 +3056,7 @@
     registry().then(function (reg) {
       var mine = reg.byUser[u.id] || reg.byNick[norm(u.nick)] || [];
       return Promise.all(mine.map(function (x) { return sheet(x.tid); }));
-    }).then(function (ls) { list = (ls || []).filter(Boolean); cur = list[0] || null; render(); })
+    }).then(function (ls) { list = (ls || []).filter(Boolean); cur = pgCurrent(list); render(); })
       .catch(function () { render(); });
   }
 
@@ -2806,6 +3154,7 @@
     try { frame(); } catch (e) { if (W.console) console.warn("Solaria: cornice", e); }
     try { footer(); } catch (e) {}
     try { atlas(); } catch (e) { if (W.console) console.warn("Solaria: Atlas", e); }
+    popsInit();
     $$(".big_list > li[id^=f]").forEach(function (li) { var s = secOf(li.id.slice(1)); if (s && s.col) li.style.setProperty("--c", s.col); });
     if (firmPage()) { theme(); H.classList.add("um-ready"); return; }
     var run = [homePage, forumPage, topicPage];
