@@ -1792,3 +1792,16 @@ html.um-candele .ua-screen{background:radial-gradient(120% 55% at 50% 0%,rgba(23
 .um-sch-last{margin-top:auto;padding:12px 20px 16px;border-top:1px solid var(--ln2)}
 .um-sch-last p{margin:0 0 6px;font:500 10px/1.3 var(--f-ui);letter-spacing:.1em;text-transform:uppercase;color:var(--tx2)}
 .um-sch-last p b{color:var(--hd)} .um-sch-last p i{font-style:normal;color:var(--or)}
+
+/* ForumFree centra ogni div con margin:0 auto: dentro il telefono lo spegniamo, se no lo schermo delle app si stringe a zero */
+#um-atlas div{margin:0}
+#um-atlas .ua-l-n{margin-top:10px}
+#um-atlas .ua-grid{margin-top:2px}
+#um-atlas .ua-dock{margin-top:auto}
+/* la tagboard nel telefono: i messaggi con un po' d'aria, la casella per scrivere larga */
+html.um-tagonly #tagObject{padding:14px 14px 10px!important}
+html.um-tagonly #tagObject li{margin:0!important}
+html.um-tagonly div.tag form table, html.um-tagonly div.tag form tbody{display:block!important}
+html.um-tagonly div.tag form tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
+html.um-tagonly div.tag form td{display:block!important}
+html.um-tagonly div.tag form td:has(textarea), html.um-tagonly div.tag form td:has(input[type=text]){flex:1 1 55%;min-width:0;order:-1}
