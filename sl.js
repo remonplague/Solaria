@@ -114,83 +114,83 @@
      lv quanto e' forte la magia (1-4), mo chi si incontra, chi/cap/terra/oggi/teme/luoghi la scheda del luogo */
   var REGNI = [
     /* Zodiac Academy */
-    { k: "orbe", fx: "sparks", lv: 2, mo: ["tutti", "gli Eredi", "il divano rosso"], n: "L'Orbe", b: "Accademia", g: "accademia", col: "#e8b04a", imgs: scelte("solaria", [7]).concat(scelte("solaria", [4, 1, 6, 0, 3, 7, 5, 8, 2])),
+    { k: "orbe", giorno: "la mensa. Con un divano rosso.", notte: "il trono degli Eredi: chi si siede dove, qui, è politica.", fx: "sparks", lv: 2, mo: ["tutti", "gli Eredi", "il divano rosso"], n: "L'Orbe", b: "Accademia", g: "accademia", col: "#e8b04a", imgs: scelte("solaria", [7]).concat(scelte("solaria", [4, 1, 6, 0, 3, 7, 5, 8, 2])),
       chi: "Gli Eredi, dal divano rosso", cap: "Al centro del campus",
       terra: "La cupola d'oro al centro di Zodiac Academy: colazioni, cene, annunci e il divano rosso che nessuno osa toccare. Chi si siede dove, qui, è politica.",
       oggi: "L'anno accademico è cominciato e i primini cercano un tavolo libero. Non ce ne sono.",
       teme: "Gli Eredi di cattivo umore.", luoghi: "le tavolate, il divano rosso, il bancone della colazione" },
-    { k: "jupiter", fx: "dust", lv: 2, mo: ["professori", "primini", "ritardatari"], n: "Jupiter Hall", b: "Lezioni", g: "accademia", col: "#e6d4b0", imgs: scelte("alfea", [0, 4, 1, 3, 8, 2, 6, 5, 7]),
+    { k: "jupiter", giorno: "aule di pietra bianca e professori puntuali.", notte: "dopo mezzanotte, dicono, le scale cambiano piano.", fx: "dust", lv: 2, mo: ["professori", "primini", "ritardatari"], n: "Jupiter Hall", b: "Lezioni", g: "accademia", col: "#e6d4b0", imgs: scelte("alfea", [0, 4, 1, 3, 8, 2, 6, 5, 7]),
       chi: "I professori della Magia Cardinale", cap: "L'ala delle lezioni",
       terra: "Pietra bianca e luce obliqua: Magia Cardinale, Tarocchi, Numerologia e lezioni che non perdonano.",
       oggi: "Le prime verifiche di Magia Cardinale sono in calendario.", teme: "Le interrogazioni a sorpresa.", luoghi: "le aule, i corridoi, la scalinata" },
-    { k: "venere", fx: "dust", lv: 1, mo: ["secchioni", "coppie", "chi si nasconde"], n: "Biblioteca di Venere", b: "Biblioteca", g: "accademia", col: "#d6a6b8", imgs: scelte("alfea", [3]).concat(scelte("mente", [1, 8, 6]), scelte("luce", [8, 6]), scelte("fate", [4, 7, 1])),
+    { k: "venere", giorno: "una biblioteca. Silenzio, prego.", notte: "il globo cambia colore quando qualcuno mente.", fx: "dust", lv: 1, mo: ["secchioni", "coppie", "chi si nasconde"], n: "Biblioteca di Venere", b: "Biblioteca", g: "accademia", col: "#d6a6b8", imgs: scelte("alfea", [3]).concat(scelte("mente", [1, 8, 6]), scelte("luce", [8, 6]), scelte("fate", [4, 7, 1])),
       chi: "La bibliotecaria", cap: "Accanto a Jupiter Hall",
       terra: "Un cielo dipinto sul pavimento, un globo che cambia colore e angoli perfetti per sparire.",
       oggi: "Qualcuno ha preso in prestito l'unico libro sugli Ordini estinti.", teme: "Il silenzio rotto.", luoghi: "il globo, gli scaffali alti, gli angoli nascosti" },
-    { k: "osservatorio", fx: "sparks", lv: 3, mo: ["astrologi", "insonni"], n: "L'Osservatorio", b: "Stelle", g: "accademia", col: "#a9c1f0", imgs: scelte("telecinesi", [5, 3]).concat(scelte("aria", [6, 7]), scelte("luce", [3, 7]), scelte("mente", [3, 5]), scelte("fulmine", [2])),
+    { k: "osservatorio", giorno: "telescopi e mappe del cielo.", notte: "la macchina degli oroscopi non sbaglia mai. Quasi.", fx: "sparks", lv: 3, mo: ["astrologi", "insonni"], n: "L'Osservatorio", b: "Stelle", g: "accademia", col: "#a9c1f0", imgs: scelte("telecinesi", [5, 3]).concat(scelte("aria", [6, 7]), scelte("luce", [3, 7]), scelte("mente", [3, 5]), scelte("fulmine", [2])),
       chi: "Il professore di Astrologia", cap: "La torre più alta dell'Accademia",
       terra: "Cupole, telescopi e la macchina che ogni mattina calcola il tuo oroscopo.",
       oggi: "Il Sole è in Sagittario. L'oroscopo di oggi promette guai.", teme: "Le nuvole.", luoghi: "la cupola, i telescopi, la macchina degli oroscopi" },
-    { k: "marte", fx: "embers", lv: 3, mo: ["alchimisti", "pasticcioni"], n: "Laboratori di Marte", b: "Laboratori", g: "accademia", col: "#d36b5c", imgs: scelte("streghe", [2, 5, 0, 7, 3, 8]).concat(scelte("fuoco", [5, 3, 8])),
+    { k: "marte", giorno: "pozioni, calderoni, grembiuli.", notte: "qualcosa fuma sugli scaffali alti, e non è un esperimento.", fx: "embers", lv: 3, mo: ["alchimisti", "pasticcioni"], n: "Laboratori di Marte", b: "Laboratori", g: "accademia", col: "#d36b5c", imgs: scelte("streghe", [2, 5, 0, 7, 3, 8]).concat(scelte("fuoco", [5, 3, 8])),
       chi: "Il professore di Pozioni", cap: "L'edificio di mattoni rossi",
       terra: "Mattoni rossi, pozioni che fumano e scaffali che è meglio non rovesciare.",
       oggi: "Un calderone è esploso al secondo piano. Di nuovo.", teme: "Gli ingredienti sbagliati.", luoghi: "i banconi, la serra delle erbe, il magazzino" },
-    { k: "urano", fx: "mist", lv: 1, mo: ["guaritori", "feriti", "chi finge"], n: "Infermeria di Urano", b: "Infermeria", g: "accademia", col: "#9fd0c8", imgs: scelte("fate", [6, 2, 8]).concat(scelte("acqua", [0, 7]), scelte("luce", [5, 0]), scelte("ghiaccio", [4, 1])),
+    { k: "urano", giorno: "l'infermeria, con le tende tirate.", notte: "i ritratti dorati sussurrano il nome dei pazienti.", fx: "mist", lv: 1, mo: ["guaritori", "feriti", "chi finge"], n: "Infermeria di Urano", b: "Infermeria", g: "accademia", col: "#9fd0c8", imgs: scelte("fate", [6, 2, 8]).concat(scelte("acqua", [0, 7]), scelte("luce", [5, 0]), scelte("ghiaccio", [4, 1])),
       chi: "La guaritrice dell'Accademia", cap: "Il maniero sul lato est",
       terra: "Un maniero più che un ospedale: guarigione, ritratti dorati e silenzi lunghi.",
       oggi: "Dopo l'ultima partita di Pitball, i letti sono tutti occupati.", teme: "Le ferite fatte con la magia oscura.", luoghi: "le corsie, la sala dei ritratti, il giardino" },
-    { k: "lunar", fx: "rain", lv: 1, mo: ["atleti", "nuotatori", "rivali"], n: "Lunar Leisure", b: "Palestra", g: "accademia", col: "#8fb6e0", imgs: scelte("specialisti", [2, 0, 6]).concat(scelte("acqua", [4, 3, 5]), scelte("specialisti", [4, 7, 3])),
+    { k: "lunar", giorno: "palestra, piscina e un allenatore che urla.", notte: "la piscina riflette una luna che in cielo non c'è.", fx: "rain", lv: 1, mo: ["atleti", "nuotatori", "rivali"], n: "Lunar Leisure", b: "Palestra", g: "accademia", col: "#8fb6e0", imgs: scelte("specialisti", [2, 0, 6]).concat(scelte("acqua", [4, 3, 5]), scelte("specialisti", [4, 7, 3])),
       chi: "Gli allenatori", cap: "La mezzaluna di pietra",
       terra: "La mezzaluna di pietra: palestra, piscina e allenamenti che lasciano il segno.",
       oggi: "La piscina è prenotata dalla squadra di Pitball fino a mezzanotte.", teme: "Il coach.", luoghi: "la palestra, la piscina, gli spogliatoi" },
-    { k: "pitball", fx: "lights", lv: 2, mo: ["giocatori", "tifosi", "scommettitori"], n: "Lo Stadio di Pitball", b: "Pitball", g: "accademia", col: "#e0a040", imgs: scelte("specialisti", [1, 5, 8]).concat(scelte("fulmine", [4, 6]), scelte("neon", [2, 4]), scelte("fuoco", [1, 3])),
+    { k: "pitball", giorno: "uno stadio e gli spalti pieni.", notte: "il pozzo al centro non ha fondo. Lo giurano i giocatori.", fx: "lights", lv: 2, mo: ["giocatori", "tifosi", "scommettitori"], n: "Lo Stadio di Pitball", b: "Pitball", g: "accademia", col: "#e0a040", imgs: scelte("specialisti", [1, 5, 8]).concat(scelte("fulmine", [4, 6]), scelte("neon", [2, 4]), scelte("fuoco", [1, 3])),
       chi: "Il capitano della squadra", cap: "La cupola d'argento",
       terra: "Una cupola d'argento, quattro piramidi, un pozzo al centro. E l'Accademia intera sugli spalti.",
       oggi: "Le selezioni per la squadra sono aperte. Si scommette già.", teme: "Il pozzo.", luoghi: "il campo, le piramidi, gli spalti" },
-    { k: "bosco", fx: "mist", lv: 4, mo: ["lupi mannari", "Ordini", "chi non dovrebbe esserci"], n: "Il Bosco dei Lamenti", b: "Bosco", g: "accademia", col: "#7fae6a", imgs: scelte("linphea", [7, 6, 5]).concat(scelte("eraklyon", [8]), scelte("terra", [8, 6]), scelte("alfea", [7]), scelte("linphea", [0, 2])),
+    { k: "bosco", giorno: "un bosco. Non entrateci.", notte: "la Radura degli Ululati, quando la luna è piena.", fx: "mist", lv: 4, mo: ["lupi mannari", "Ordini", "chi non dovrebbe esserci"], n: "Il Bosco dei Lamenti", b: "Bosco", g: "accademia", col: "#7fae6a", imgs: scelte("linphea", [7, 6, 5]).concat(scelte("eraklyon", [8]), scelte("terra", [8, 6]), scelte("alfea", [7]), scelte("linphea", [0, 2])),
       chi: "Nessuno. Per questo è vietato", cap: "Oltre il campus, fino alla Radura degli Ululati",
       terra: "Alberi che sussurrano, la Radura degli Ululati sotto la luna piena, sentieri che non portano dove credi.",
       oggi: "Stanotte c'è la luna piena. Il coprifuoco vale anche per gli Ordini.", teme: "La luna piena.", luoghi: "i sentieri, la Radura degli Ululati, il lago" },
     /* le Quattro Case */
-    { k: "aer", fx: "lights", lv: 2, mo: ["Fae dell'Aria"], n: "Casa Aer", b: "Aria", g: "case", col: "#cfe0f5", imgs: scelte("aria", [0, 2, 6, 8, 3, 1, 7, 4, 5]),
+    { k: "aer", giorno: "una torre sulla scogliera.", notte: "la turbina gira anche quando il vento tace.", fx: "lights", lv: 2, mo: ["Fae dell'Aria"], n: "Casa Aer", b: "Aria", g: "case", col: "#cfe0f5", imgs: scelte("aria", [0, 2, 6, 8, 3, 1, 7, 4, 5]),
       chi: "Il Capo della Casa Aer", cap: "La torre sulla scogliera",
       terra: "Aria. Una torre sulla scogliera, il vento nelle finestre e una turbina che non smette mai di girare.",
       oggi: "La Coppa delle Case è aperta.", teme: "La calma piatta.", luoghi: "la torre, la turbina, la sala comune" },
-    { k: "ignis", fx: "embers", lv: 3, mo: ["Fae del Fuoco"], n: "Casa Ignis", b: "Fuoco", g: "case", col: "#ff8040", imgs: scelte("fuoco", [3, 0, 4, 6, 1, 5, 8, 2, 7]),
+    { k: "ignis", giorno: "una fortezza di pietra lavica.", notte: "il braciere al centro non si è mai spento.", fx: "embers", lv: 3, mo: ["Fae del Fuoco"], n: "Casa Ignis", b: "Fuoco", g: "case", col: "#ff8040", imgs: scelte("fuoco", [3, 0, 4, 6, 1, 5, 8, 2, 7]),
       chi: "Il Capo della Casa Ignis", cap: "Sotto la pietra calda",
       terra: "Fuoco. Sotto la pietra calda batte un cuore di brace: qui non si entra con il cuore tiepido.",
       oggi: "La Coppa delle Case è aperta.", teme: "La pioggia.", luoghi: "la sala del focolare, le stanze, le cantine" },
-    { k: "terra", fx: "dust", lv: 2, mo: ["Fae della Terra"], n: "Casa Terra", b: "Terra", g: "case", col: "#8cc070", imgs: scelte("terra", [8, 1, 5, 6, 0, 7, 3, 2, 4]),
+    { k: "terra", giorno: "stanze nella collina, radici nei muri.", notte: "la porta riconosce chi è dei suoi. E chi no.", fx: "dust", lv: 2, mo: ["Fae della Terra"], n: "Casa Terra", b: "Terra", g: "case", col: "#8cc070", imgs: scelte("terra", [8, 1, 5, 6, 0, 7, 3, 2, 4]),
       chi: "Il Capo della Casa Terra", cap: "Dentro la collina",
       terra: "Terra. Stanze scavate nella collina, radici nei muri e una porta che riconosce chi è dei suoi.",
       oggi: "La Coppa delle Case è aperta.", teme: "Il fuoco.", luoghi: "la porta, le stanze nella roccia, la serra" },
-    { k: "aqua", fx: "rain", lv: 2, mo: ["Fae dell'Acqua"], n: "Casa Aqua", b: "Acqua", g: "case", col: "#60aaff", imgs: scelte("acqua", [3, 0, 4, 6, 2, 8, 1, 5, 7]),
+    { k: "aqua", giorno: "cupole di vetro sul lago.", notte: "di notte i pesci passano sopra i letti.", fx: "rain", lv: 2, mo: ["Fae dell'Acqua"], n: "Casa Aqua", b: "Acqua", g: "case", col: "#60aaff", imgs: scelte("acqua", [3, 0, 4, 6, 2, 8, 1, 5, 7]),
       chi: "Il Capo della Casa Aqua", cap: "Sotto le cupole sul lago",
       terra: "Acqua. Cupole di vetro sul lago, corridoi che respirano la marea, luce verde e silenzio profondo.",
       oggi: "La Coppa delle Case è aperta.", teme: "La siccità.", luoghi: "le cupole, i corridoi sommersi, la sala comune" },
     /* il Regno di Solaria */
-    { k: "tucana", fx: "lights", lv: 1, mo: ["studenti in libera uscita", "baristi", "locali"], n: "Tucana", b: "Città", g: "regno", col: "#f0a86a", imgs: scelte("magix", [3]).concat(scelte("solaria", [5, 3]).concat(scelte("luce", [6, 8]), scelte("magix", [3, 5]), scelte("fate", [8]), scelte("alfea", [2, 5]))),
+    { k: "tucana", giorno: "caffè, locali, vicoli.", notte: "i weekend lontani dalle regole cominciano qui.", fx: "lights", lv: 1, mo: ["studenti in libera uscita", "baristi", "locali"], n: "Tucana", b: "Città", g: "regno", col: "#f0a86a", imgs: scelte("magix", [3]).concat(scelte("solaria", [5, 3]).concat(scelte("luce", [6, 8]), scelte("magix", [3, 5]), scelte("fate", [8]), scelte("alfea", [2, 5]))),
       chi: "Il sindaco, e la barista che sa tutto", cap: "Ai piedi dell'Accademia",
       terra: "La città ai piedi dell'Accademia: caffè, locali, vicoli e fine settimana lontani dalle regole.",
       oggi: "Weekend: i locali di Tucana sono pieni di studenti.", teme: "Gli studenti il sabato sera.", luoghi: "i caffè, i locali, la piazza" },
-    { k: "palazzo", fx: "sparks", lv: 3, mo: ["la corte", "il Consiglio Celeste", "spie"], n: "Il Palazzo delle Anime", b: "Corona", g: "regno", col: "#f2c96a", imgs: scelte("solaria", [8, 7, 4, 6]).concat(scelte("eraklyon", [1, 4, 0]), scelte("luce", [8]), scelte("alfea", [4])),
+    { k: "palazzo", giorno: "la corona, la corte, i giardini.", notte: "il Consiglio Celeste decide mentre la corte dorme.", fx: "sparks", lv: 3, mo: ["la corte", "il Consiglio Celeste", "spie"], n: "Il Palazzo delle Anime", b: "Corona", g: "regno", col: "#f2c96a", imgs: scelte("solaria", [8, 7, 4, 6]).concat(scelte("eraklyon", [1, 4, 0]), scelte("luce", [8]), scelte("alfea", [4])),
       chi: "La corona e il Consiglio Celeste", cap: "La capitale",
       terra: "La corona, la corte e il Consiglio Celeste. Ogni sorriso è una mossa.",
       oggi: "La corte aspetta. Il trono è conteso.", teme: "Il trono vuoto, e chi lo vuole.", luoghi: "la sala del trono, la camera del Consiglio, i giardini" },
-    { k: "alestria", fx: "rain", lv: 3, mo: ["la Fratellanza Lunare", "gli Oscura", "chi si nasconde"], n: "Alestria", b: "Alestria", g: "regno", col: "#b48ae0", imgs: scelte("magix", [7]).concat(scelte("neon", [0, 6, 8]).concat(scelte("magix", [7, 8, 6, 4]), scelte("fulmine", [5]), scelte("neon", [3]))),
+    { k: "alestria", giorno: "neon e sabbia sulla costa.", notte: "due clan e una luna con i denti.", fx: "rain", lv: 3, mo: ["la Fratellanza Lunare", "gli Oscura", "chi si nasconde"], n: "Alestria", b: "Alestria", g: "regno", col: "#b48ae0", imgs: scelte("magix", [7]).concat(scelte("neon", [0, 6, 8]).concat(scelte("magix", [7, 8, 6, 4]), scelte("fulmine", [5]), scelte("neon", [3]))),
       chi: "Due clan, nessuna legge", cap: "La città sulla costa",
       terra: "Neon, sabbia e due clan in guerra: la Fratellanza Lunare e gli Oscura. Qui la luna ha i denti.",
       oggi: "La tregua tra i clan è finita.", teme: "La luna piena.", luoghi: "i locali, la spiaggia, i vicoli" },
-    { k: "terre", fx: "snow", lv: 2, mo: ["viaggiatori", "nobili", "Ordini"], n: "Le Terre di Solaria", b: "Regno", g: "regno", col: "#9ec7e8", imgs: scelte("domino", [6, 0, 4]).concat(scelte("solaria", [0, 5]), scelte("linphea", [8]), scelte("ghiaccio", [0, 3]), scelte("terra", [7])),
+    { k: "terre", giorno: "dalla Capitale Polare alla Baia di Skybour.", notte: "nel deserto si vedono stelle che non hanno nome.", fx: "snow", lv: 2, mo: ["viaggiatori", "nobili", "Ordini"], n: "Le Terre di Solaria", b: "Regno", g: "regno", col: "#9ec7e8", imgs: scelte("domino", [6, 0, 4]).concat(scelte("solaria", [0, 5]), scelte("linphea", [8]), scelte("ghiaccio", [0, 3]), scelte("terra", [7])),
       chi: "Le casate del regno", cap: "Dalla Capitale Polare alla Baia di Skybour",
       terra: "Dalla Capitale Polare alla Baia di Skybour, dal deserto alle montagne: il resto del regno.",
       oggi: "Le strade del regno sono aperte.", teme: "I Nymph.", luoghi: "la Capitale Polare, la Baia di Skybour, il deserto, le montagne" },
-    { k: "mortale", fx: "rain", lv: 1, mo: ["mortali", "Fae in incognito"], n: "Il Regno Mortale", b: "Mortali", g: "mondo", col: "#e0739a", imgs: scelte("magix", [6]).concat(scelte("mente", [4, 0, 2]).concat(scelte("magix", [1, 2, 0]), scelte("neon", [5, 1, 7]))),
+    { k: "mortale", giorno: "il mondo specchio, senza magia.", notte: "qualcuno qui è nato Fae e non lo sa ancora.", fx: "rain", lv: 1, mo: ["mortali", "Fae in incognito"], n: "Il Regno Mortale", b: "Mortali", g: "mondo", col: "#e0739a", imgs: scelte("magix", [6]).concat(scelte("mente", [4, 0, 2]).concat(scelte("magix", [1, 2, 0]), scelte("neon", [5, 1, 7]))),
       chi: "I mortali, che non sanno niente", cap: "Il mondo specchio",
       terra: "Il mondo specchio, senza magia. Ci si nasconde, ci si perde, a volte ci si nasce.",
       oggi: "Strani blackout in città. I telegiornali parlano di guasti.", teme: "Di essere scoperti.", luoghi: "la città, i tetti, la metropolitana" }
     ,
-    { k: "nymph", lore: 1, fx: "mist", lv: 4, mo: ["Nymph", "chi si perde"], n: "Le Terre dei Nymph", b: "Nymph", g: "mondo", col: "#7fa391", imgs: scelte("eraklyon", [8, 6]).concat(scelte("linphea", [6])),
+    { k: "nymph", giorno: "foreste grigie oltre i confini.", notte: "alberi che camminano e nebbia che ascolta.", lore: 1, fx: "mist", lv: 4, mo: ["Nymph", "chi si perde"], n: "Le Terre dei Nymph", b: "Nymph", g: "mondo", col: "#7fa391", imgs: scelte("eraklyon", [8, 6]).concat(scelte("linphea", [6])),
       chi: "Nessuno, e nessuno lo vuole", cap: "Oltre i confini del regno",
       terra: "Dove la magia si spegne: alberi che camminano, nebbia che ascolta. I Nymph rubano la magia ai Fae, e chi torna da lì non torna uguale.",
       oggi: "Nessuno ci va. Qualcuno ne è tornato.", teme: "Niente. Sono loro a far paura.", luoghi: "le foreste grigie, i confini, le rovine" }
@@ -480,6 +480,9 @@
     posta: '<path d="M3 6h18v12H3Z"/><path d="m3 7 9 6.2L21 7"/><path d="m12 15.4.5 1 1.1.15-.8.8.2 1.1-1-.55-1 .55.2-1.1-.8-.8 1.1-.15Z"/>',
     pianeta: '<circle cx="12" cy="12" r="5.2"/><path d="M16.2 8.7c3-1.6 5.2-2 5.6-1.2.7 1.4-3.7 5-9.8 8.1S2.9 19.9 2.2 18.5c-.4-.8 1.2-2.6 4-4.4"/>',
     campana: '<path d="M6.2 16v-5a5.8 5.8 0 0 1 11.6 0v5l2 2H4.2Z"/><path d="M10 20.2a2 2 0 0 0 4 0"/><path d="M19.5 2.8v3M18 4.3h3"/>',
+    firmamento: '<path d="M14.6 3.6a8.6 8.6 0 1 0 5.8 14.6 7 7 0 0 1-5.8-14.6Z"/><path d="m18.6 4.2.5 1.1 1.2.2-.9.8.2 1.2-1-.6-1.1.6.2-1.2-.9-.8 1.2-.2ZM21 10.5v2.4M19.8 11.7h2.4"/>',
+    scintille: '<path d="m10 3 1.6 4.4L16 9l-4.4 1.6L10 15l-1.6-4.4L4 9l4.4-1.6Z"/><path d="m18 13 .8 2.2L21 16l-2.2.8L18 19l-.8-2.2L15 16l2.2-.8ZM17 3.5v3M15.5 5h3"/>',
+    nota: '<path d="M9 18.5V6l11-2.5v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/><path d="M9 9.5 20 7"/>',
     gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/><circle cx="12" cy="12" r="6.4"/>',
     user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
     corona: '<path d="M3.5 17.5 5 8l4.5 4.8L12 5.5l2.5 7.3L19 8l1.5 9.5Z"/><path d="M3.5 20.5h17"/><circle cx="12" cy="3.4" r=".9"/>',
@@ -612,7 +615,8 @@
     var lr = el("nav", "", '<a class="um-lr-me" href="' + (u ? "/?act=Profile&amp;MID=" + u.id : "/?act=Login") + '" title="' + (u ? esc(u.nick) : "Entra") + '"><i></i></a><span class="um-lr-sep"></span>' +
       '<a class="um-lr-i' + (H.classList.contains("um-p-home") || !location.search ? " on" : "") + '" href="/" title="La prima pagina: l\'Orbe">' + icon("orbe") + "</a>" +
       '<a class="um-lr-i' + here("tomo") + '" href="' + fHref("tomo") + '" data-um-book="" title="Il Libro delle Stelle">' + icon("libro") + "</a>" +
-      '<button type="button" class="um-lr-i" data-um-open="carnet" title="La Carta del Cielo: tutti i luoghi">' + icon("carta") + "</button><span class=\"um-lr-sep\"></span>" +
+      '<button type="button" class="um-lr-i" data-um-open="carnet" title="La Carta del Cielo: tutti i luoghi">' + icon("carta") + "</button>" +
+      '<a class="um-lr-i' + (/[?&]sol=firmamento/.test(location.search) ? " on" : "") + '" href="/?sol=firmamento" title="Il Firmamento: segni, oroscopo, luna">' + icon("firmamento") + "</a><span class=\"um-lr-sep\"></span>" +
       '<a class="um-lr-i' + here("libro") + '" href="' + fHref("libro") + '" title="Il Registro: le carte natali approvate">' + icon("ruota") + "</a>" +
       '<a class="um-lr-i' + here("attesa") + '" href="' + fHref("attesa") + '" title="Scrivi la carta natale">' + icon("penna") + "</a>" +
       '<a class="um-lr-i' + here("ritratti") + '" href="' + fHref("ritratti") + '" title="Prestavolti: prenota un volto">' + icon("specchio") + "</a><span class=\"um-lr-sep\"></span>" +
@@ -620,13 +624,20 @@
       '<a class="um-lr-i' + here("legami") + '" href="' + fHref("legami") + '" title="Legami e richieste">' + icon("legame") + "</a>" +
       '<a class="um-lr-i' + here("chiacchiere") + '" href="' + fHref("chiacchiere") + '" title="Chiacchiere sotto le stelle">' + icon("lunachat") + "</a><span class=\"um-lr-sep\"></span>" +
       (u ? '<button type="button" class="um-lr-i um-lr-atlas" data-um-atlas title="L\'Atlas: il telefono di Solaria (Alt+A)">' + icon("atlas") + '<em class="um-lr-n" hidden></em></button>' : "") +
-      '<span class="um-lr-fill"></span><button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
+      '<span class="um-lr-fill"></span>' +
+      '<button type="button" class="um-lr-i um-lr-fx" data-um-fx title="Effetti nelle immagini: accesi">' + icon("scintille") + "</button>" +
+      '<button type="button" class="um-lr-i um-lr-au" data-um-audio title="Musica delle sfere: spenta">' + icon("nota") + "</button><span class=\"um-lr-sep\"></span>" +
+      '<button type="button" class="um-lr-i" data-um-top title="Torna su">' + icon("up") + "</button>" +
       '<button type="button" class="um-lr-i um-theme" title="Cambia tema"></button>' +
       '<button type="button" class="um-lr-i um-lr-dn" data-um-bottom title="In fondo">' + icon("up") + "</button>");
     lr.id = "um-lr";
+    $$("[title]", lr).forEach(function (b) { b.setAttribute("data-tip", b.getAttribute("title")); b.setAttribute("aria-label", b.getAttribute("title")); b.removeAttribute("title"); });
     d.body.appendChild(lr);
     var lrPic = $(".um-lr-me i", lr);
+    fxState(); audioState();
     lr.addEventListener("click", function (e) {
+      if (e.target.closest("[data-um-fx]")) { e.preventDefault(); fxState(!H.classList.contains("um-nofx")); return; }
+      if (e.target.closest("[data-um-audio]")) { e.preventDefault(); audioToggle(); return; }
       if (e.target.closest("[data-um-top]")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
       else if (e.target.closest("[data-um-bottom]")) { e.preventDefault(); scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" }); }
     });
@@ -785,6 +796,8 @@
     if ("IntersectionObserver" in W) new IntersectionObserver(function (es) { on = es[0].isIntersecting; if (on) requestAnimationFrame(tick); }).observe(host);
     function tick() {
       if (!on) return;
+      /* effetti spenti dalla colonna a sinistra: si aspetta, senza disegnare */
+      if (H.classList.contains("um-nofx")) { setTimeout(function () { requestAnimationFrame(tick); }, 600); return; }
       c.clearRect(0, 0, Wd, Ht);
       for (var i = 0; i < P.length; i++) {
         var p = P[i];
@@ -1034,7 +1047,7 @@
         '<div class="ua-hz">' + SEGNI.map(function (x) { return '<button type="button" data-sign="' + x[0] + '"' + (x[0] === s.k ? ' aria-pressed="true"' : "") + ' title="' + esc(x[1]) + '" style="--c:' + EL_COL[x[3]] + '">' + x[2] + "︎</button>"; }).join("") + "</div>" +
         '<div class="ua-ho" style="--c:' + EL_COL[s.el] + '"><p class="ua-ho-g">' + s.g + '︎</p><p class="ua-ho-n">' + esc(s.n) + "<small>" + esc(s.el) + "</small></p><p class=\"ua-ho-t\">" + esc(h.t) + "</p>" +
         '<dl class="ua-ho-m"><div><dt>Fortuna</dt><dd>' + st(h.luck) + "</dd></div><div><dt>Amore</dt><dd>" + st(h.love) + "</dd></div><div><dt>Potere</dt><dd>" + st(h.power) + "</dd></div></dl>" +
-        '<p class="ua-ho-f"><span><b>Favorevole</b>' + esc(h.good) + "</span><span><b>Avversa</b>" + esc(h.bad) + "</span><span><b>Colore</b>" + esc(h.col) + "</span><span><b>Numero</b>" + h.num + "</span></p></div>");
+        '<p class="ua-ho-f"><span><b>Favorevole</b>' + esc(h.good) + "</span><span><b>Avversa</b>" + esc(h.bad) + "</span><span><b>Colore</b>" + esc(h.col) + "</span><span><b>Numero</b>" + h.num + "</span></p></div>" + '<a class="ua-more" href="/?sol=firmamento#' + s.k + '">Apri il Firmamento ' + icon("right") + "</a>");
     }
     function settings() {
       var light = H.classList.contains("um-candele");
@@ -1089,6 +1102,440 @@
     H.classList.add("um-tagonly");
     var t = $("div.tag");
     if (t) d.body.appendChild(t);
+    return true;
+  }
+  /* ======================================================================
+     IL SAPERE DELLE STELLE (dalla Solaria di prima): segni, Elementi, Case, il cielo vero di oggi,
+     l'oroscopo dell'Osservatorio e il Legame tra due segni. Serve al Firmamento e alla prima pagina.
+     ====================================================================== */
+  var LORE = (function () {
+    var IC = function () { return ""; };
+    var AZIONI = [{ n: "Studiare" }, { n: "Duellare" }, { n: "Mentire" }, { n: "Ammaliare" }, { n: "Indagare" }, { n: "Allenarsi" }, { n: "Sgattaiolare" }, { n: "Negoziare" }, { n: "Curare" }, { n: "Volare" }, { n: "Ascoltare" }, { n: "Osare" }];
+  var EL = {
+    fuoco: { k: "fuoco", n: "Fuoco", c: "#E8754A", rgb: "232,117,74", house: "ignis", g: "\u{1F702}", note: "Calore, luce e distruzione. Il Fuoco forgia, scalda, illumina e consuma: è l’Elemento della volontà e del desiderio.", ic: ["fir4", "fir5", "fir0"] },
+    acqua: { k: "acqua", n: "Acqua", c: "#4E95E0", rgb: "78,149,224", house: "aqua", g: "\u{1F704}", note: "Marea, ghiaccio e guarigione. L’Acqua si piega e non si spezza: è l’Elemento delle emozioni e della memoria.", ic: ["wat5", "wat8", "wat2"] },
+    aria: { k: "aria", n: "Aria", c: "#B9CDE6", rgb: "185,205,230", house: "aer", g: "\u{1F701}", note: "Vento, volo, voce e illusione. L’Aria porta lontano e non si lascia stringere: è l’Elemento del pensiero e della libertà.", ic: ["air6", "air8", "air2"] },
+    terra: { k: "terra", n: "Terra", c: "#86B06A", rgb: "134,176,106", house: "terra", g: "\u{1F703}", note: "Pietra, radici, metallo e vita. La Terra regge, nutre e ricorda: è l’Elemento della pazienza e della forza.", ic: ["ear8", "ear1", "ear0"] },
+  };
+  var EL_ORDER = ["fuoco", "acqua", "aria", "terra"];
+  /* combinazioni rare (Affinità): due Elementi che si fondono */
+  var AFFINITA = [
+    ["Ghiaccio", ["acqua", "aria"], "L’acqua che il vento ferma. Lame, ponti e prigioni di gelo."],
+    ["Fulmine", ["aria", "fuoco"], "Il cielo che si spacca. Velocissimo, impossibile da trattenere."],
+    ["Magma", ["fuoco", "terra"], "La roccia che ricorda di essere stata fuoco."],
+    ["Linfa", ["terra", "acqua"], "Ciò che cresce: piante, guarigione, il respiro delle cose vive."],
+    ["Vapore", ["fuoco", "acqua"], "Nebbia, calore umido, ciò che vela e scotta."],
+    ["Tempesta di sabbia", ["aria", "terra"], "Polvere che acceca, erosione, il deserto che cammina."],
+  ];
+  /* ---------- i dodici segni ---------- */
+  function sg(k, n, sym, el, from, to, ruler, mode, kw, light, shadow, sol, ic) {
+    return { k: k, n: n, sym: sym, el: el, from: from, to: to, ruler: ruler, mode: mode, kw: kw, light: light, shadow: shadow, sol: sol, ic: ic };
+  }
+  var SIGNS = [
+    sg("ariete", "Ariete", "♈", "fuoco", [3, 21], [4, 19], "Marte", "Cardinale", "inizio, slancio, sfida",
+      "Coraggioso, diretto, impossibile da fermare quando ha deciso.", "Impaziente, testardo, attacca prima di ascoltare.",
+      "Gli Arieti Risvegliano spesso un fuoco rapido e violento. All’Accademia sono i primi a lanciare una sfida, e gli ultimi ad ammettere di averla persa.", ["fir3", "r8", "s57"]),
+    sg("toro", "Toro", "♉", "terra", [4, 20], [5, 20], "Venere", "Fisso", "radici, piacere, lealtà",
+      "Paziente, sensuale, leale fino all’ostinazione.", "Possessivo, lento a perdonare, chiuso al cambiamento.",
+      "I Tori costruiscono: amicizie, patrimoni, potere. Si dice che un Fae del Toro non dimentichi mai un torto, né un favore.", ["v24", "ear5", "ear8"]),
+    sg("gemelli", "Gemelli", "♊", "aria", [5, 21], [6, 20], "Mercurio", "Mobile", "parola, curiosità, doppiezza",
+      "Brillante, curioso, capace di parlare con chiunque.", "Incostante, superficiale, con due verità sempre pronte.",
+      "Nessuno fa circolare un pettegolezzo all’Orbe più in fretta di un Gemelli. Nessuno lo smentisce con più grazia.", ["c68", "air7", "u60"]),
+    sg("cancro", "Cancro", "♋", "acqua", [6, 21], [7, 22], "Luna", "Cardinale", "casa, memoria, protezione",
+      "Protettivo, intuitivo, profondamente fedele.", "Lunatico, rancoroso, si chiude nel guscio.",
+      "Figli della Luna: i Cancro sentono le maree dell’umore altrui. I Lupi Mannari nati sotto questo segno ululano più forte.", ["u40", "o20", "wat0"]),
+    sg("leone", "Leone", "♌", "fuoco", [7, 23], [8, 22], "Sole", "Fisso", "regalità, cuore, gloria",
+      "Generoso, magnetico, nato per stare al centro.", "Orgoglioso, vanitoso, ferito da ogni indifferenza.",
+      "Il Sole governa il Leone e il Sole governa Solaria: non stupisce che tanti regnanti siano nati in agosto. Né che lo ricordino a tutti.", ["j1", "sol5", "j31"]),
+    sg("vergine", "Vergine", "♍", "terra", [8, 23], [9, 22], "Mercurio", "Mobile", "cura, metodo, purezza",
+      "Precisa, attenta, instancabile nel servire ciò in cui crede.", "Critica, ansiosa, implacabile con sé e con gli altri.",
+      "Le migliori pozioni dei Laboratori di Marte portano la firma di una Vergine. Le peggiori recensioni anche.", ["ear7", "v39", "p120"]),
+    sg("bilancia", "Bilancia", "♎", "aria", [9, 23], [10, 22], "Venere", "Cardinale", "armonia, giustizia, bellezza",
+      "Elegante, diplomatica, capace di vedere tutte le parti.", "Indecisa, compiacente, teme il conflitto più della menzogna.",
+      "Al Palazzo delle Anime si dice che una Bilancia sappia firmare una pace e una condanna con lo stesso sorriso.", ["j2", "p57", "sol4"]),
+    sg("scorpione", "Scorpione", "♏", "acqua", [10, 23], [11, 21], "Marte e Plutone", "Fisso", "segreto, passione, rinascita",
+      "Intenso, magnetico, fedele fino alla morte.", "Geloso, vendicativo, incapace di lasciar andare.",
+      "Lo Scorpione è il segno della morte e della rinascita: le leggende della Fenice parlano sempre di un novembre.", ["wat6", "wit1", "s64"]),
+    sg("sagittario", "Sagittario", "♐", "fuoco", [11, 22], [12, 21], "Giove", "Mobile", "viaggio, verità, libertà",
+      "Ottimista, avventuroso, sincero fino alla brutalità.", "Imprudente, irrequieto, promette più di quanto mantenga.",
+      "I Sagittari partono. Per il Regno Mortale, per le Terre del sud, per il fondo di una bottiglia a Tucana. Tornano sempre con una storia.", ["s23", "fir8", "u69"]),
+    sg("capricorno", "Capricorno", "♑", "terra", [12, 22], [1, 19], "Saturno", "Cardinale", "ambizione, disciplina, vetta",
+      "Ambizioso, disciplinato, costruisce per durare.", "Freddo, calcolatore, scambia l’amore per un investimento.",
+      "Un Capricorno al Consiglio Celeste è una certezza: la domanda è soltanto quanti anni gli ci vorranno.", ["u13", "dom2", "s38"]),
+    sg("acquario", "Acquario", "♒", "aria", [1, 20], [2, 18], "Saturno e Urano", "Fisso", "visione, ribellione, futuro",
+      "Visionario, indipendente, fedele alle idee più che alle persone.", "Distaccato, ribelle per principio, difficile da raggiungere.",
+      "L’Infermeria di Urano porta il nome del pianeta degli Acquario: quelli che rompono le regole per salvare qualcuno.", ["air8", "u51", "lgt8"]),
+    sg("pesci", "Pesci", "♓", "acqua", [2, 19], [3, 20], "Giove e Nettuno", "Mobile", "sogno, empatia, mistero",
+      "Empatico, sognatore, capace di sentire ciò che gli altri nascondono.", "Sfuggente, malinconico, si perde nelle illusioni altrui.",
+      "Le Sirene nate sotto i Pesci sono le più pericolose: non hanno bisogno di cantare per farti piangere.", ["v39", "wat8", "sky8"]),
+  ];
+  function signOfDate(m, d) {
+    for (var i = 0; i < SIGNS.length; i++) {
+      var s = SIGNS[i],
+        a = s.from[0] * 100 + s.from[1],
+        b = s.to[0] * 100 + s.to[1],
+        x = m * 100 + d;
+      if (a <= b ? x >= a && x <= b : x >= a || x <= b) return s;
+    }
+    return SIGNS[9];
+  }
+  /* "14 dicembre", "14/12", "14/12/2005", "2005-12-14" -> segno */
+  var MESI = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"];
+  function parseBirth(s) {
+    s = String(s || "").toLowerCase().trim();
+    if (!s) return null;
+    var m = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (m) return { d: +m[3], m: +m[2], y: +m[1] };
+    m = s.match(/(\d{1,2})\s*[\/.\-]\s*(\d{1,2})(?:\s*[\/.\-]\s*(\d{2,4}))?/);
+    if (m && +m[2] >= 1 && +m[2] <= 12) return { d: +m[1], m: +m[2], y: m[3] ? +m[3] : null };
+    m = s.match(/(\d{1,2})\s*(?:°|º)?\s*([a-zà]+)(?:\s+(\d{4}))?/);
+    if (m) {
+      var mi = MESI.map(function (x) { return x.slice(0, 3); }).indexOf(m[2].slice(0, 3));
+      if (mi >= 0) return { d: +m[1], m: mi + 1, y: m[3] ? +m[3] : null };
+    }
+    return null;
+  }
+  function signByText(s) {
+    s = String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+    for (var i = 0; i < SIGNS.length; i++) if (s.indexOf(SIGNS[i].k) >= 0) return SIGNS[i];
+    var en = ["aries", "taurus", "gemini", "cancer", "leo", "virgo", "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces"];
+    for (var j = 0; j < en.length; j++) if (s.indexOf(en[j]) >= 0) return SIGNS[j];
+    return null;
+  }
+  /* ---------- le Case di Zodiac Academy ---------- */
+  var HOUSES = [
+    { k: "aer", n: "Casa Aer", el: "aria", c: "#C9D9EE", c2: "#8FA9CF", rgb: "201,217,238", motto: "Nessuna gabbia regge il vento.", where: "Una torre di pietra grigia sulla scogliera a ovest, con le finestre strette come feritoie e in cima una turbina di legno che gira giorno e notte. Il Bosco dei Lamenti comincia dove finisce il prato.", traits: "Curiosi, liberi, rapidi di lingua e di pensiero. Gli Aer vincono le discussioni prima che l’altro capisca di averne cominciata una.", ic: ["p12", "c31", "air6"], f: "65123495" },
+    { k: "ignis", n: "Casa Ignis", el: "fuoco", c: "#EE8452", c2: "#C2452B", rgb: "238,132,82", motto: "Chi brucia, brilla.", where: "Una fortezza bassa di pietra lavica scaldata dal basso, con le sale comuni attorno a un braciere che nessuno ha mai visto spento. D’inverno, dalle crepe del suolo sale vapore.", traits: "Ambiziosi, passionali, feroci con i rivali e con gli amici. Gli Ignis non chiedono il permesso: chiedono scusa, ogni tanto.", ic: ["fir4", "r64", "fir5"], f: "65123496" },
+    { k: "terra", n: "Casa Terra", el: "terra", c: "#9CC27F", c2: "#5E8A4C", rgb: "156,194,127", motto: "Le radici reggono il cielo.", where: "Stanze scavate dentro la collina a est, con porte rotonde, radici che attraversano i soffitti e una serra al centro dove l’estate non finisce mai.", traits: "Pazienti, leali, testardi come la pietra. Un Terra non dimentica: né un torto, né una mano tesa.", ic: ["ear8", "v15", "ear1"], f: "65123497" },
+    { k: "aqua", n: "Casa Aqua", el: "acqua", c: "#6FA9EA", c2: "#2F6EB4", rgb: "111,169,234", motto: "Sotto la superficie, tutto.", where: "Cupole di vetro sul lago a sud, mezze sommerse, con corridoi che respirano la marea e una luce verde-azzurra che cambia con le onde. Di notte si vedono i pesci passare sopra i letti.", traits: "Intuitivi, misteriosi, profondi. Gli Aqua sanno aspettare: e sanno esattamente cosa hai provato, prima che tu lo dica.", ic: ["wat5", "u40", "wat8"], f: "65123498" },
+  ];
+  /* ---------- gli Ordini ---------- */
+  function ord(k, n, cls, rec, forma, doni, rare) {
+    return { k: k, n: n, cls: cls, rec: rec, forma: forma, doni: doni, rare: !!rare };
+  }
+  /* ---------- il cielo vero di oggi ---------- */
+  function jd(t) {
+    return t / 864e5 + 2440587.5;
+  }
+  function norm360(x) {
+    x = x % 360;
+    return x < 0 ? x + 360 : x;
+  }
+  var RAD = Math.PI / 180;
+  function sunLon(t) {
+    var n = jd(t) - 2451545.0,
+      L = norm360(280.46 + 0.9856474 * n),
+      g = norm360(357.528 + 0.9856003 * n) * RAD;
+    return norm360(L + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g));
+  }
+  function moonLon(t) {
+    var d = jd(t) - 2451545.0,
+      L = norm360(218.316 + 13.176396 * d),
+      M = norm360(134.963 + 13.064993 * d) * RAD,
+      D = norm360(297.85 + 12.190749 * d) * RAD;
+    return norm360(L + 6.289 * Math.sin(M) + 1.274 * Math.sin(2 * D - M) + 0.658 * Math.sin(2 * D));
+  }
+  function signOfLon(l) {
+    /* 0 gradi = Ariete */
+    return SIGNS[Math.floor(norm360(l) / 30) % 12];
+  }
+  var SYN = 29.530588853,
+    NEW0 = Date.UTC(2000, 0, 6, 18, 14);
+  function moonAge(t) {
+    var a = ((t - NEW0) / 864e5) % SYN;
+    return a < 0 ? a + SYN : a;
+  }
+  var PHASES = [
+    ["Luna nuova", "nuova"],
+    ["Falce crescente", "falce"],
+    ["Primo quarto", "quarto1"],
+    ["Gibbosa crescente", "gibbosa"],
+    ["Luna piena", "piena"],
+    ["Gibbosa calante", "gibbosa2"],
+    ["Ultimo quarto", "quarto2"],
+    ["Falce calante", "falce2"],
+  ];
+  function moonPhase(t) {
+    var a = moonAge(t),
+      i = Math.floor(((a / SYN) * 8 + 0.5)) % 8,
+      illum = (1 - Math.cos((2 * Math.PI * a) / SYN)) / 2;
+    return { age: a, i: i, n: PHASES[i][0], k: PHASES[i][1], illum: illum, waxing: a < SYN / 2 };
+  }
+  function nextFull(t) {
+    var a = moonAge(t),
+      d = SYN / 2 - a;
+    if (d < 0.5) d += SYN;
+    return new Date(t + d * 864e5);
+  }
+  function nextNew(t) {
+    var a = moonAge(t),
+      d = SYN - a;
+    if (d < 0.5) d += SYN;
+    return new Date(t + d * 864e5);
+  }
+  /* equinozi e solstizi (date approssimate al giorno) */
+  var TURNS = [
+    [3, 20, "Equinozio di primavera", "La Notte dell’Equilibrio: luce e buio pari, i giuramenti fatti oggi non si sciolgono."],
+    [6, 21, "Solstizio d’estate", "La Festa del Sole Alto: il giorno più lungo, la magia del Fuoco al suo culmine."],
+    [9, 22, "Equinozio d’autunno", "Il Risveglio: la notte in cui i nuovi Fae ricevono la loro magia."],
+    [12, 21, "Solstizio d’inverno", "La Notte Più Lunga: le stelle sono più vicine, e così le ombre."],
+  ];
+  function nextTurn(now) {
+    var y = now.getFullYear(),
+      best = null;
+    for (var k = 0; k < 2; k++)
+      TURNS.forEach(function (x) {
+        var t = new Date(y + k, x[0] - 1, x[1], 12);
+        if (t > now && (!best || t < best.t)) best = { t: t, n: x[2], note: x[3] };
+      });
+    return best;
+  }
+  /* il calendario dell'Accademia */
+  function term(now) {
+    var md = (now.getMonth() + 1) * 100 + now.getDate();
+    if (md >= 901 && md < 923) return ["L’arrivo", "Valigie, nuove matricole, Case che si studiano a vicenda. Il Risveglio si avvicina."];
+    if (md >= 923 && md < 1101) return ["Il semestre d’autunno", "Le prime lezioni di Magia Cardinale, le prime sfide all’Orbe, i primi Ordini che emergono."];
+    if (md >= 1101 && md < 1220) return ["La stagione di Pitball", "Partite il sabato, studio la domenica, rivalità tutta la settimana."];
+    if (md >= 1220 || md < 107) return ["La pausa d’inverno", "L’Accademia si svuota: si torna a casa, a Palazzo, o si resta tra i corridoi deserti."];
+    if (md >= 107 && md < 320) return ["Il semestre d’inverno", "Neve sulla torre di Aer, vapore da Ignis, esami intermedi e cuori complicati."];
+    if (md >= 320 && md < 515) return ["La primavera", "Il Ballo dell’Equinozio, le finali di Pitball, e la Nebula Inquisition che si avvicina."];
+    if (md >= 515 && md < 615) return ["La Nebula Inquisition", "Le prove di fine anno: chi non è abbastanza forte lascia l’Accademia. Senza eccezioni."];
+    return ["L’estate", "Corsi estivi, viaggi nel Regno Mortale, vacanze a Skybour Bay. Per chi è rimasto."];
+  }
+  function daysTo(now, m, d) {
+    var t = new Date(now.getFullYear(), m - 1, d, 12);
+    if (t < now) t.setFullYear(now.getFullYear() + 1);
+    return Math.ceil((t - now) / 864e5);
+  }
+  /* ---------- l'oroscopo del giorno: lo calcola l'Osservatorio, uguale per tutti ---------- */
+  function rng(seed) {
+    var s = seed >>> 0;
+    return function () {
+      s = (s + 0x6d2b79f5) >>> 0;
+      var t = s;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  var HA = [
+    "Le stelle si allineano a tuo favore, ma non per molto:",
+    "Oggi Venere ti guarda con un sopracciglio alzato:",
+    "Marte attraversa la tua casa delle rivalità:",
+    "La Luna è dalla tua parte, il che non significa che lo sia chiunque altro:",
+    "Mercurio ti porta notizie che non hai chiesto:",
+    "Il Sole illumina un angolo che avresti preferito lasciare in ombra:",
+    "Saturno ti ricorda che ogni scorciatoia ha un pedaggio:",
+    "Giove allarga le possibilità, e i guai di conseguenza:",
+    "Una congiunzione rara accende la tua magia:",
+    "Il cielo è limpido, la tua testa meno:",
+    "Le costellazioni sussurrano un nome:",
+    "Un’ombra passa davanti al tuo segno:",
+  ];
+  var HB = [
+    "un Fae del segno di {S} incrocerà la tua strada",
+    "qualcuno all’Orbe ti osserva più del dovuto",
+    "una parola detta in fretta avrà un peso enorme",
+    "un vecchio rivale ha bisogno di te, e lo odia",
+    "il tuo Elemento sarà più forte del solito, e più difficile da tenere",
+    "un segreto cerca una via d’uscita",
+    "una promessa fatta sotto la luna chiede di essere mantenuta",
+    "una lezione noiosa nasconde qualcosa di prezioso",
+    "un incontro nel Bosco dei Lamenti cambierà la tua settimana",
+    "qualcuno della Casa {H} ti offrirà un’alleanza",
+    "il tuo cuore e la tua ambizione vogliono due cose diverse",
+    "un oggetto perduto torna da te",
+  ];
+  var HC = [
+    "Non fidarti di chi sorride troppo.",
+    "Evita i Laboratori di Marte prima di mezzogiorno.",
+    "Indossa qualcosa d’oro: aiuta più di quanto pensi.",
+    "Non sfidare nessuno a Pitball, oggi.",
+    "Lascia una finestra aperta stanotte.",
+    "Rispondi a quel messaggio. Sì, quello.",
+    "Bevi acqua, dormi, e non Coercire nessuno.",
+    "La risposta è nella Biblioteca di Venere, terzo scaffale.",
+    "Dì la verità, una volta. Vedrai le facce.",
+    "Il tuo Ordine ha fame: ascoltalo.",
+    "Le stelle consigliano prudenza. Le stelle si annoiano facilmente.",
+    "Qualcuno sta per innamorarsi: forse non di te.",
+  ];
+  var COLORI = ["oro antico", "blu notte", "argento", "rosso granata", "verde salvia", "avorio", "lavanda", "nero inchiostro", "rame", "azzurro polvere", "bordeaux", "perla"];
+  function horoscope(sign, date) {
+    var dt = date || new Date(),
+      key = dt.getFullYear() * 10000 + (dt.getMonth() + 1) * 100 + dt.getDate(),
+      idx = SIGNS.indexOf(sign);
+    var r = rng(key * 31 + (idx + 1) * 7919);
+    function pick(a) {
+      return a[Math.floor(r() * a.length)];
+    }
+    var other = SIGNS[(idx + 1 + Math.floor(r() * 11)) % 12],
+      house = HOUSES[Math.floor(r() * 4)];
+    var good = AZIONI[Math.floor(r() * AZIONI.length)],
+      bad = AZIONI[Math.floor(r() * AZIONI.length)];
+    if (bad === good) bad = AZIONI[(AZIONI.indexOf(good) + 5) % AZIONI.length];
+    var txt = pick(HA) + " " + pick(HB).replace("{S}", other.n).replace("{H}", house.n.replace("Casa ", "")) + ". " + pick(HC);
+    return {
+      text: txt,
+      good: good,
+      bad: bad,
+      luck: 1 + Math.floor(r() * 5),
+      love: 1 + Math.floor(r() * 5),
+      power: 1 + Math.floor(r() * 5),
+      color: pick(COLORI),
+      num: 1 + Math.floor(r() * 22),
+      match: other,
+    };
+  }
+  /* compatibilita' tra segni: stesso Elemento, Elementi amici, opposti */
+  var FRIEND = { fuoco: "aria", aria: "fuoco", acqua: "terra", terra: "acqua" };
+  function bond(a, b) {
+    if (!a || !b) return null;
+    var ia = SIGNS.indexOf(a),
+      ib = SIGNS.indexOf(b),
+      dist = Math.min((ia - ib + 12) % 12, (ib - ia + 12) % 12);
+    if (a === b) return [4, "Specchio", "Stesso segno: vi capite al volo, e vi irritate per gli stessi motivi."];
+    if (dist === 6) return [5, "Opposti", "Segni opposti: è la combinazione delle stelle per i Legami Stellari. Attrazione, scintille, nessuna pace."];
+    if (a.el === b.el) return [5, "Stesso Elemento", "Lo stesso fuoco, la stessa acqua: un’intesa che non ha bisogno di parole."];
+    if (FRIEND[a.el] === b.el) return [4, "Elementi amici", "Il vento alimenta il fuoco, l’acqua nutre la terra: insieme crescete."];
+    if (dist === 3) return [2, "In quadratura", "Le stelle vi mettono in tensione: rivali perfetti, amanti difficili."];
+    return [3, "Sguardo di traverso", "Mondi diversi. Può funzionare, se uno dei due impara la lingua dell’altro."];
+  }
+    /* il sole dell'Accademia: un disco e dodici raggi, piu' lunghi quando si gioca di piu' */
+    function sunSvg() {
+      var r = "";
+      for (var i = 0; i < 12; i++) { var a = i * Math.PI / 6; r += '<path style="--i:' + i + '" d="M' + (40 + Math.cos(a) * 17).toFixed(1) + " " + (40 + Math.sin(a) * 17).toFixed(1) + "L" + (40 + Math.cos(a) * (i % 2 ? 27 : 33)).toFixed(1) + " " + (40 + Math.sin(a) * (i % 2 ? 27 : 33)).toFixed(1) + '"/>'; }
+      return '<svg viewBox="0 0 80 80" aria-hidden="true"><g class="nx-sun-r">' + r + '</g><circle class="nx-sun-d" cx="40" cy="40" r="12"/><circle class="nx-sun-c" cx="40" cy="40" r="6"/></svg>';
+    }
+    return {
+      EL: EL, EL_ORDER: EL_ORDER, AFFINITA: AFFINITA, SIGNS: SIGNS, HOUSES: HOUSES, MESI: MESI,
+      signOfDate: signOfDate, parseBirth: parseBirth, signByText: signByText,
+      sunSign: function (t) { return signOfLon(sunLon(t || Date.now())); },
+      moonSign: function (t) { return signOfLon(moonLon(t || Date.now())); },
+      moonPhase: moonPhase, nextFull: nextFull, nextNew: nextNew, nextTurn: nextTurn, term: term, daysTo: daysTo,
+      horoscope: horoscope, bond: bond, sunSvg: sunSvg
+    };
+  })();
+  /* ======================================================================
+     IL FIRMAMENTO (/?sol=firmamento): la pagina dell'Osservatorio, rifatta come Oltre la Foschia.
+     Il cielo di oggi, i dodici segni con l'oroscopo del giorno, gli Elementi e le Case,
+     trova il tuo segno, il Legame delle stelle e la luna dei prossimi trenta giorni.
+     ====================================================================== */
+  var FIRM_BG = "https://images.unsplash.com/photo-1619551847939-bc263f0ab0aa?w=1900&q=60&auto=format&fit=crop";
+  var EL_IMG = { fuoco: ["fuoco", 3], acqua: ["acqua", 3], aria: ["aria", 0], terra: ["terra", 8] };
+  function moonSvg(age, cls) {
+    var SYN = 29.530588853, f = (age % SYN) / SYN, r = 10, k = Math.cos(2 * Math.PI * f), rx = Math.abs(k) * r, w = f < 0.5 ? 1 : 0;
+    var p = "M12 " + (12 - r) + "A" + r + " " + r + " 0 0 " + w + " 12 " + (12 + r) + "A" + rx.toFixed(2) + " " + r + " 0 0 " + (k > 0 ? 1 - w : w) + " 12 " + (12 - r) + "Z";
+    return '<svg class="nx-moon' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="' + p + '"/></svg>';
+  }
+  function firmamento() {
+    if (!/^(firmamento|astrologia|oroscopo|osservatorio)$/.test(param("sol"))) return false;
+    var cont = $(".container");
+    if (!cont) return false;
+    H.classList.add("um-p-firm");
+    var L = LORE, now = new Date(), T = now.getTime();
+    var sun = L.sunSign(T), msn = L.moonSign(T), ph = L.moonPhase(T), full = L.nextFull(T), nw = L.nextNew(T), turn = L.nextTurn(now);
+    var ELC = function (k) { return (L.EL[k] || {}).c || "#e8b04a"; };
+    function sym(s) { return s.sym + "︎"; }
+    function dm(a) { return a[1] + " " + L.MESI[a[0] - 1]; }
+    function days(t) { var x = Math.ceil((t - now) / 864e5); return x <= 0 ? "stanotte" : x === 1 ? "domani" : "fra " + x + " giorni"; }
+    function stars5(v) { var o = ""; for (var i = 1; i <= 5; i++) o += '<i class="' + (i <= v ? "on" : "") + '"></i>'; return '<span class="nx-st5">' + o + "</span>"; }
+    var hs = L.horoscope(sun, now);
+    var page = el("div", "nx-home nx-firm", "");
+    page.id = "um-firm";
+    var signIx = L.SIGNS.indexOf(sun);
+    var hash = String(location.hash || "").slice(1);
+    L.SIGNS.forEach(function (s, i) { if (s.k === hash) signIx = i; });
+
+    var hero = '<section class="nx-hero nx-hero-firm" data-dot="Il Firmamento"><span class="nx-hero-bg" style="background-image:url(\'' + FIRM_BG + '\')"></span>' +
+      '<span class="nx-firm-wheel" aria-hidden="true">' + L.SIGNS.map(function (s, i) { return '<b style="--i:' + i + ";--c:" + ELC(s.el) + '">' + sym(s) + "</b>"; }).join("") + "</span>" +
+      '<div class="nx-hero-in"><p class="nx-hero-k">L\'Osservatorio · Zodiac Academy</p><h1>Il Firmamento</h1>' +
+      '<p class="nx-hero-tag"><b>' + now.getDate() + " " + esc(L.MESI[now.getMonth()]) + ".</b> Il Sole è in " + esc(sun.n) + ", la Luna in " + esc(msn.n) + ". Le stelle non obbligano: inclinano. Qui si legge da che parte.</p>" +
+      '<div class="nx-hero-cta"><a class="nx-btn is-main" href="#nx-segni" data-um-go>I dodici segni</a><a class="nx-btn" href="#nx-trova" data-um-go>Trova il tuo segno</a><a class="nx-btn" href="/">Torna all\'Accademia</a></div></div></section>';
+
+    var dash = '<section class="nx-dash" data-dot="Il cielo di oggi"><div class="nx-dash-in">' +
+      '<div><p class="nx-k">Il Sole</p><b class="nx-big nx-sg" style="--c:' + ELC(sun.el) + '"><span>' + sym(sun) + "</span>" + esc(sun.n) + '</b><p class="nx-p">' + esc((L.EL[sun.el] || {}).n || "") + " · dal " + esc(dm(sun.from)) + " al " + esc(dm(sun.to)) + "</p></div>" +
+      '<div><p class="nx-k">La Luna</p><div class="nx-fire-row">' + moonSvg(ph.age, "is-big") + '<div><b class="nx-big">' + esc(ph.n) + '</b><p class="nx-p">in ' + esc(msn.n) + " · " + Math.round(ph.illum * 100) + "% di luce</p></div></div></div>" +
+      '<div><p class="nx-k">Luna piena</p><b class="nx-big">' + full.getDate() + " " + esc(L.MESI[full.getMonth()]) + '</b><p class="nx-p">' + days(full) + ". Per i Lupi, le Sirene e i romantici.</p></div>" +
+      '<div><p class="nx-k">Luna nuova</p><b class="nx-big">' + nw.getDate() + " " + esc(L.MESI[nw.getMonth()]) + '</b><p class="nx-p">' + days(nw) + ". La notte dei segreti e delle promesse.</p></div>" +
+      '<div><p class="nx-k">' + esc(turn.n) + '</p><b class="nx-big">' + turn.t.getDate() + " " + esc(L.MESI[turn.t.getMonth()]) + '</b><p class="nx-p">' + days(turn.t) + ". " + esc(turn.note) + "</p></div>" +
+      '<div class="nx-orc"><p class="nx-k">L\'oroscopo di oggi</p><blockquote>' + esc(hs.text) + "</blockquote><small>" + esc(sun.n) + " · " + now.getDate() + " " + esc(L.MESI[now.getMonth()]) + "</small></div>" +
+      "</div></section>";
+
+    /* i dodici segni */
+    var tiles = L.SIGNS.map(function (s, i) {
+      return '<button type="button" class="nx-zs' + (i === signIx ? " on" : "") + '" data-sg="' + i + '" style="--c:' + ELC(s.el) + '"><span class="nx-zs-n">' + ROMAN[i + 1] + '</span><span class="nx-zs-g">' + sym(s) + "</span><b>" + esc(s.n) + "</b><small>" + esc(dm(s.from)) + " – " + esc(dm(s.to)) + "</small></button>";
+    }).join("");
+    function detail(i) {
+      var s = L.SIGNS[i], e = L.EL[s.el] || {}, h = L.horoscope(s, now), house = L.HOUSES.filter(function (x) { return x.el === s.el; })[0];
+      var mates = L.SIGNS.filter(function (x) { return x.el === s.el && x !== s; });
+      return '<article class="nx-zd" style="--c:' + ELC(s.el) + '"><header><span class="nx-zd-g">' + sym(s) + '</span><div><p class="nx-k">' + esc(dm(s.from)) + " – " + esc(dm(s.to)) + "</p><h3>" + esc(s.n) + '</h3><p class="nx-zd-m"><span>' + esc(e.n || "") + "</span><span>" + esc(s.ruler) + "</span><span>" + esc(s.mode) + "</span><span>" + esc(s.kw) + "</span></p></div></header>" +
+        '<div class="nx-zd-g3"><div><p class="nx-k">La luce</p><p>' + esc(s.light) + '</p></div><div><p class="nx-k">L\'ombra</p><p>' + esc(s.shadow) + '</p></div><div><p class="nx-k">A Solaria</p><p>' + esc(s.sol) + "</p></div></div>" +
+        '<div class="nx-zd-today"><div><p class="nx-k">Oggi, per ' + esc(s.n) + "</p><blockquote>" + esc(h.text) + '</blockquote></div><dl><div><dt>Fortuna</dt><dd>' + stars5(h.luck) + "</dd></div><div><dt>Amore</dt><dd>" + stars5(h.love) + "</dd></div><div><dt>Potere</dt><dd>" + stars5(h.power) + "</dd></div>" +
+        "<div><dt>Favorevole</dt><dd>" + esc(h.good.n) + "</dd></div><div><dt>Avversa</dt><dd>" + esc(h.bad.n) + "</dd></div><div><dt>Colore</dt><dd>" + esc(h.color) + "</dd></div><div><dt>Numero</dt><dd>" + h.num + "</dd></div><div><dt>Incontro</dt><dd>" + esc(h.match.n) + "</dd></div></dl></div>" +
+        '<p class="nx-zd-f"><span><b>Fratelli di Elemento</b>' + mates.map(function (m) { return '<a href="#' + m.k + '" data-sg="' + L.SIGNS.indexOf(m) + '">' + sym(m) + " " + esc(m.n) + "</a>"; }).join("") + "</span>" + (house ? '<span><b>La Casa del segno</b><a href="' + fHref(house.k) + '">' + esc(house.n) + "</a><i>" + esc(house.motto) + "</i></span>" : "") + "</p></article>";
+    }
+    var segni = '<section class="nx-cat" id="nx-segni" data-dot="I dodici segni">' + chapterOLF("soglia", "I dodici segni", "tocca una costellazione per leggerla") +
+      '<div class="nx-zgrid">' + tiles + '</div><div class="nx-zdet" data-nx="det">' + detail(signIx) + "</div></section>";
+
+    /* gli Elementi e le Case */
+    var els = '<section class="nx-cat" data-dot="Gli Elementi">' + chapterOLF("case", "Gli Elementi", "quattro Domini, quattro Case, e le Affinità rare") + '<div class="nx-pcs nx-pcs-4">' +
+      L.EL_ORDER.map(function (k, i) {
+        var e = L.EL[k], ho = L.HOUSES.filter(function (x) { return x.el === k; })[0], ss = L.SIGNS.filter(function (x) { return x.el === k; }), im = EL_IMG[k] || ["fuoco", 0];
+        return '<article class="nx-pc nx-el" style="--c:' + e.c + '"><a class="nx-pc-ph" href="' + (ho ? fHref(ho.k) : "#") + '"><span class="nx-pc-img" style="background-image:url(\'' + esc((SET[im[0]] || [])[im[1]] || "") + '\')"></span><span class="nx-pc-n">' + ("0" + (i + 1)).slice(-2) + '</span><span class="nx-el-g">' + esc(e.g || "") + "</span></a>" +
+          '<div class="nx-pc-b"><h3>' + esc(e.n) + "</h3><p>" + esc(e.note) + '</p><p class="nx-el-s">' + ss.map(function (x) { return '<a href="#' + x.k + '" data-sg="' + L.SIGNS.indexOf(x) + '">' + sym(x) + " " + esc(x.n) + "</a>"; }).join("") + "</p></div>" +
+          (ho ? '<div class="nx-pc-f"><a class="nx-pc-l" href="' + fHref(ho.k) + '"><b>' + esc(ho.n) + "</b><small>" + esc(ho.motto) + "</small></a></div>" : "") + "</article>";
+      }).join("") + '</div><div class="nx-aff"><p class="nx-k">Le Affinità</p><div>' + L.AFFINITA.map(function (a) {
+        return '<span><b>' + esc(a[0]) + "</b><em>" + a[1].map(function (k) { return '<i style="--c:' + ELC(k) + '">' + esc(L.EL[k].n) + "</i>"; }).join(" + ") + "</em><small>" + esc(a[2]) + "</small></span>";
+      }).join("") + "</div></div></section>";
+
+    /* gli strumenti */
+    var opts = function (sel) { return L.SIGNS.map(function (s, i) { return '<option value="' + i + '"' + (i === sel ? " selected" : "") + ">" + sym(s) + " " + esc(s.n) + "</option>"; }).join(""); };
+    var tools = '<section class="nx-cat" id="nx-trova" data-dot="Gli strumenti">' + chapterOLF("fuori", "Gli strumenti dell'Osservatorio", "per chi non sa ancora sotto quale cielo è nato") + '<div class="nx-tools">' +
+      '<article class="nx-tool"><p class="nx-k">Trova il tuo segno</p><h3>Quando sei nato?</h3><div class="nx-form"><label><span>Giorno</span><input type="number" min="1" max="31" value="' + now.getDate() + '" data-fi="d"></label><label><span>Mese</span><select data-fi="m">' +
+        L.MESI.map(function (m, i) { return '<option value="' + (i + 1) + '"' + (i === now.getMonth() ? " selected" : "") + ">" + esc(m) + "</option>"; }).join("") + '</select></label></div><div class="nx-tool-r" data-fi="out"></div></article>' +
+      '<article class="nx-tool"><p class="nx-k">Il Legame delle stelle</p><h3>Due segni, un destino?</h3><div class="nx-form"><label><span>Il tuo segno</span><select data-fi="a">' + opts(signIx) + '</select></label><label><span>Il suo segno</span><select data-fi="b">' + opts((signIx + 6) % 12) + '</select></label></div><div class="nx-tool-r" data-fi="bond"></div></article></div></section>';
+
+    /* la luna dei prossimi trenta giorni */
+    var moons = "";
+    for (var i = 0; i < 30; i++) {
+      var t = T + i * 864e5, p = L.moonPhase(t), dt = new Date(t);
+      moons += '<li class="' + (p.k === "piena" ? "is-full" : p.k === "nuova" ? "is-new" : "") + (i === 0 ? " is-today" : "") + '" title="' + esc(p.n) + '">' + moonSvg(p.age) + "<b>" + dt.getDate() + "</b><small>" + esc(["dom", "lun", "mar", "mer", "gio", "ven", "sab"][dt.getDay()]) + "</small></li>";
+    }
+    var luna2 = '<section class="nx-cat" data-dot="La luna">' + chapterOLF("schedario", "La luna dei prossimi trenta giorni", "per i Lupi, le Sirene e i romantici") + '<ol class="nx-moons">' + moons + "</ol></section>";
+
+    page.innerHTML = hero + dash + '<div class="nx-col">' + segni + els + tools + luna2 + "</div>";
+    cont.insertBefore(page, cont.firstChild);
+
+    /* i segni: si apre la scheda, l'indirizzo ricorda quale */
+    var det = $('[data-nx="det"]', page);
+    function open(i, go) {
+      det.innerHTML = detail(i);
+      $$(".nx-zs", page).forEach(function (b) { b.classList.toggle("on", +b.getAttribute("data-sg") === i); });
+      try { history.replaceState(null, "", "#" + L.SIGNS[i].k); } catch (e) {}
+      if (go) scrollTo({ top: det.getBoundingClientRect().top + scrollY - 120, behavior: "smooth" });
+    }
+    page.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-sg]");
+      if (b) { e.preventDefault(); open(+b.getAttribute("data-sg"), !b.classList.contains("nx-zs")); return; }
+      var a = e.target.closest("[data-um-go]");
+      if (a) { var tg = d.getElementById(a.getAttribute("href").slice(1)); if (tg) { e.preventDefault(); scrollTo({ top: tg.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" }); } }
+    });
+    var dI = $('[data-fi="d"]', page), mI = $('[data-fi="m"]', page), out = $('[data-fi="out"]', page), aI = $('[data-fi="a"]', page), bI = $('[data-fi="b"]', page), bo = $('[data-fi="bond"]', page);
+    function find() {
+      var s = L.signOfDate(+mI.value, Math.max(1, Math.min(31, +dI.value || 1))), e = L.EL[s.el] || {};
+      out.style.setProperty("--c", ELC(s.el));
+      out.innerHTML = '<span class="nx-tool-g">' + sym(s) + "</span><div><b>" + esc(s.n) + "</b><small>" + esc(e.n || "") + " · " + esc(s.ruler) + "</small><p>" + esc(s.light) + '</p><a href="#' + s.k + '" data-sg="' + L.SIGNS.indexOf(s) + '">Leggi la costellazione ' + icon("right") + "</a></div>";
+    }
+    function bond() {
+      var a = L.SIGNS[+aI.value], b = L.SIGNS[+bI.value], r = L.bond(a, b);
+      bo.innerHTML = '<p class="nx-bond-s"><span style="--c:' + ELC(a.el) + '">' + sym(a) + '</span><i></i><span style="--c:' + ELC(b.el) + '">' + sym(b) + '</span></p><p class="nx-bond-v"><b>' + esc(r[1]) + "</b>" + stars5(r[0]) + "</p><p>" + esc(r[2]) + "</p>";
+    }
+    [dI, mI].forEach(function (x) { x.addEventListener("input", find); x.addEventListener("change", find); });
+    [aI, bI].forEach(function (x) { x.addEventListener("change", bond); });
+    find(); bond();
+    rightDots(page);
+    if (hash) setTimeout(function () { var tg = det; if (tg) scrollTo({ top: tg.getBoundingClientRect().top + scrollY - 140 }); }, 60);
     return true;
   }
   /* ======================================================================
@@ -1210,188 +1657,315 @@
     return '<span class="um-iw um-iw-' + a.length + '" aria-hidden="true">' + a.map(function (u, i) { return '<i style="--i:' + i + ";background-image:url('" + esc(u) + "')\"></i>"; }).join("") + "</span>";
   }
 
+  /* ---------- come in Oltre la Foschia: testata, striscia, capitoli, mosaici, conti in fondo ---------- */
+  var HERO_BG = "https://images.unsplash.com/photo-1619551847939-bc263f0ab0aa?w=1900&q=60&auto=format&fit=crop";
+  var HERO_STATUE = "https://images.unsplash.com/photo-1574359587026-daf1bfd26baa?w=1400&q=70&auto=format&fit=crop";
+  /* il segno di ogni capitolo: i pianeti, come le aule dell'Accademia */
+  var CH_SIGN = { soglia: "☉", schedario: "☽", accademia: "♃", case: "♄", regno: "♀", mondo: "♂", fuori: "☿" };
+  /* la forma del mosaico, capitolo per capitolo (griglia di 12 colonne, righe da 212px) */
+  var MOSAIC = { accademia: ["f6", "s3", "s3", "s3", "s3", "s3", "s3", "s3", "s3"], case: ["t3", "t3", "t3", "t3"], regno: ["f6", "h6", "h6", "s12"], mondo: ["f6", "f6"] };
+  var ORACOLI = [
+    "Chi siede sul divano rosso non si alza mai da solo.",
+    "Quando il globo diventa nero, qualcuno ha mentito due volte.",
+    "Il Sole sceglie un erede; la Luna, il suo nemico.",
+    "Una Casa vincerà la Coppa. Un'altra lo ricorderà per sempre.",
+    "Ciò che il Bosco dei Lamenti prende, lo restituisce cambiato.",
+    "Un patto stretto a Tucana vale fino all'alba. Non oltre.",
+    "Le stelle non obbligano: inclinano. Ma inclinano forte.",
+    "Chi Risveglia il fuoco in inverno brucerà due volte.",
+    "Al Palazzo delle Anime, il sorriso più largo nasconde la lama più corta.",
+    "La luna piena conta i lupi. Uno manca all'appello.",
+    "Un'eclissi cambia le dinastie. La prossima è più vicina di quanto dicono.",
+    "Ciò che si perde nel pozzo di Pitball torna a galla in primavera.",
+    "Una lettera senza firma arriverà all'Orbe. Non aprirla a colazione.",
+    "Il Consiglio Celeste ha quattro voci e un solo silenzio."
+  ];
+  function chapterOLF(k, t, sub) {
+    return '<header class="nx-ch"><span class="nx-cl" aria-hidden="true">' + (CH_SIGN[k] || "✦") + '</span><div class="nx-ct"><h2>' + esc(t) + "</h2>" + (sub ? "<em>" + esc(sub) + "</em>" : "") + "</div>" +
+      '<span class="nx-cord" aria-hidden="true"><span class="nx-cord-l"></span><i class="nx-bd b0"></i><i class="nx-bd b1"></i><i class="nx-bd b2"></i><i class="nx-bd b3"></i><i class="nx-bd b4"></i><i class="nx-bd b0"></i><i class="nx-bd b1"></i></span></header>';
+  }
+  function img1(imgs) { return (imgs && imgs[0]) || ""; }
+  function plur(n, a, b) { return n + " " + (n === 1 ? a : b); }
+  function shortDate(s) { var m = String(s || "").match(/(\d{1,2})\/(\d{1,2})/); if (m) return ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2); if (/oggi/i.test(s)) { var t = new Date(); return ("0" + t.getDate()).slice(-2) + "." + ("0" + (t.getMonth() + 1)).slice(-2); } return short(s); }
+  /* le ultime giocate vere: dalle API di ForumFree (forum aperto), altrimenti dall'indice */
+  function latestGames(F) {
+    var key = "um:latest-g";
+    try { var hit = JSON.parse(sessionStorage.getItem(key) || "null"); if (hit && hit.t > Date.now() - 18e4) return Promise.resolve(hit); } catch (e) {}
+    var ids = REGNI.map(function (r) { return SEC[r.k] && SEC[r.k].id; }).filter(Boolean);
+    return Promise.all(ids.map(function (f) {
+      return fetch("/api.php?f=" + f, { credentials: "same-origin" }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        return (j.threads || []).map(function (x) { var inf = x.info || {}, l = inf.last || inf.start || {}; return { href: "/?t=" + x.id, t: String(x.title || "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"'), who: l.name || "", when: l.date || "", f: f, d: Date.parse(l.date || 0) || 0 }; });
+      }).catch(function () { return null; });
+    })).then(function (ls) {
+      var ok = ls.some(function (x) { return x; }), all = [];
+      if (ok) ls.forEach(function (x) { if (x) all = all.concat(x); });
+      else Object.keys(F).forEach(function (id) { var o = F[id]; if (o.last && isGame(id)) all.push({ href: o.last.href, t: o.last.t, who: o.last.who, when: o.last.when, f: id, d: +parseWhen(o.last.when) }); });
+      all.sort(function (a, b) { return b.d - a.d; });
+      var wk = Date.now() - 7 * 864e5, act = all.filter(function (x) { return x.d > wk; }).length;
+      var res = { t: Date.now(), l: all.slice(0, 6), a: act };
+      try { sessionStorage.setItem(key, JSON.stringify(res)); } catch (e) {}
+      return res;
+    });
+  }
   function homePage() {
     if (!/(^|\s)board(\s|$)/.test(d.body.id + " " + d.body.className) && !$("ul.board")) return;
     if (location.search && !/^\?(?:$|act=idx|anteprima=[01]$)/.test(location.search)) return;
     var F = boardData(), ST = statsData(), C = homeCfg(), now = new Date();
     H.classList.add("um-p-home");
-    var st = stagioneDi(now), ora = oraDi(now), festa = prossimaFesta(now), anno = annoDi();
-    if (C.evento && C.evento.d > now - 6 * 3600e3) festa = { d: C.evento.d, n: C.evento.n, href: C.evento.href };
-    var dd = Math.ceil((new Date(festa.d.getFullYear(), festa.d.getMonth(), festa.d.getDate()) - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 864e5);
-    var sky = cielo(now), moon = luna(now);
+    var anno = annoDi(), st = stagioneDi(now), moon = luna(now);
     function has(k) { return SEC[k] && SEC[k].id && F[SEC[k].id]; }
-    /* un luogo del mondo che non ha (ancora) una sezione: si racconta, non si gioca */
     function lore(k) { return SEC[k] && !SEC[k].id && SEC[k].regno && SEC[k].regno.lore; }
     function fOf(k) { var s = SEC[k]; return (s && s.id && F[s.id]) || { id: "", href: fHref("tomo"), topics: 0, replies: 0, last: null, fresh: false, desc: "" }; }
-    var home = el("div", "", "");
+    var home = el("div", "nx-home", "");
     home.id = "um-home";
 
-    /* l'ingresso: una foto vera, come in Oltre la Foschia, nelle Cronache e a Prythian */
-    var hero = '<section class="um-hero" id="um-s0"><div class="um-hero-img" style="--img:url(\'' + CITY.hero + '\')"></div><div class="um-hero-t">' +
-      '<p class="um-k"><b>■</b> Tucana <i>·</i> gioco di ruolo <i>·</i> play by forum</p>' +
-      "<h1><small>Zodiac Academy</small>Solaria</h1>" +
-      '<p class="um-hero-box"><em>Anno accademico ' + anno + "–" + (anno + 1) + ".</em> Un regno accanto al nostro. Stesso secolo, altre regole. Le stelle inclinano: le storie, qui, le scrivete voi.</p>" +
-      '<div class="um-hero-b"><a class="um-btn um-btn-o" href="#um-s1" data-um-go>Varca il cancello</a>' +
-      '<a class="um-btn" href="' + fHref("tomo") + '" data-um-book="">Il Libro delle Stelle</a>' +
-      '<a class="um-btn" href="' + fHref("attesa") + '">Scrivi la carta natale</a></div></div>' +
-      '<a class="um-scorri" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
+    /* ---------- la testata: il quadrante dello zodiaco dietro, Apollo a destra ---------- */
+    var hero = '<section class="nx-hero" id="um-s0" data-dot="Solaria"><span class="nx-hero-bg" style="background-image:url(\'' + HERO_BG + '\')"></span><span class="nx-hero-statue" style="background-image:url(\'' + HERO_STATUE + '\')"></span>' +
+      '<div class="nx-hero-in"><p class="nx-hero-k">Zodiac Academy · Tucana, Regno di Solaria</p><h1>Solaria</h1>' +
+      '<p class="nx-hero-tag"><b>' + anno + ".</b> Un regno accanto al nostro: stesso secolo, altre regole. Se le stelle ti hanno portato fin qui, sei uno dei nostri.</p>" +
+      '<div class="nx-hero-cta"><a class="nx-btn is-main" href="' + fHref("attesa") + '">Scrivi la carta natale</a><a class="nx-btn" href="' + fHref("tomo") + '" data-um-book="">Il Libro delle Stelle</a><a class="nx-btn" href="/?sol=firmamento">Il Firmamento</a></div></div>' +
+      '<a class="nx-scroll" href="#um-s1" data-um-go>Scorri<i></i></a></section>';
 
-    /* la striscia */
-    var news = C.news.slice(0, 2), voci = C.voci.slice(), seed = seeded(String(now.toDateString()));
-    for (var i = voci.length - 1; i > 0; i--) { var j = Math.floor(seed() * (i + 1)); var tmp = voci[i]; voci[i] = voci[j]; voci[j] = tmp; }
-    var online = ST.online.length;
-    /* la striscia, come in Oltre la Foschia: una sola fascia larga quanto la pagina */
-    var latest = Object.keys(F).map(function (k) { return F[k]; }).filter(function (o) { return o.last; }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); });
-    var game = latest.filter(function (o) { return isGame(o.id); }), off = latest.filter(function (o) { return !isGame(o.id); });
-    function lrow(o, i, cls) { var s = secOf(o.id); return '<li><em>' + ("0" + (i + 1)).slice(-2) + '</em><a href="' + esc(o.last.href) + '"><b>' + esc(o.last.t) + "</b><small>" + esc(o.last.who || "") + " · " + esc(s ? s.n : o.n) + " · " + esc(short(o.last.when)) + "</small></a>" + (cls ? icon("right") : "") + "</li>"; }
-    var strip = '<section class="um-strip um-strip-w">' +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> Il cielo</p><b class="um-big"><span class="um-sg">' + st.g + "︎</span>" + esc(st.n) + '</b><p class="um-it">' + esc(st.el) + ". " + esc(st.t) + "</p></div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> Tucana</p><b class="um-big" data-um-now>' + hhmm(now) + '</b><p class="um-it">' + esc(ora.n.charAt(0).toUpperCase() + ora.n.slice(1)) + ". " + esc(sky.n) + ", " + esc(moon.n.toLowerCase()) + '.</p><span class="um-tag"><b>' + (festa.href ? '<a href="' + esc(festa.href) + '">' + esc(festa.n) + "</a>" : esc(festa.n)) + "</b> " + giorni(dd) + "</span></div>" +
-      '<div class="um-sc-c um-sc-news"><p class="um-k"><b>■</b> Dalla Bacheca</p>' + (news.length ? news.map(function (n) { return '<article><time>' + esc(n.date.replace(/\s+\S+$/, "")) + "<small>" + esc((n.date.match(/\S+$/) || [""])[0].slice(0, 3)) + "</small></time><div>" + (n.href ? '<a href="' + esc(n.href) + '">' + esc(n.title) + "</a>" : "<b>" + esc(n.title) + "</b>") + "</div></article>"; }).join("") : '<p class="um-it">Nessun annuncio, per ora.</p>') + "</div>" +
-      '<div class="um-sc-c um-sc-last"><p class="um-k"><b>■</b> Ultime giocate</p>' + (game.length ? '<ol class="um-ll">' + game.slice(0, 4).map(function (o, i) { return lrow(o, i); }).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora.</p>') + "</div>" +
-      '<div class="um-sc-c um-sc-n"><p class="um-k"><b>■</b> A Solaria adesso</p>' +
-      '<div class="um-sc-g"><span><b>' + online + "</b>" + (online === 1 ? "stella accesa" : "stelle accese") + "</span><span><b>" + esc(numOf(ST, /utent|iscritt/i)) + "</b>iscritti</span></div>" +
-      (online ? '<p class="um-sc-o">' + ST.online.slice(0, 6).map(function (u) { return '<a href="' + esc(u.href) + '"><i class="um-live"></i>' + esc(u.n) + "</a>"; }).join("") + "</p>" : "") + "</div>" +
-      '<div class="um-sc-c"><p class="um-k"><b>■</b> Si sussurra</p>' + (voci.length ? '<blockquote class="um-q"><p>' + voci[0].html + "</p>" + (voci[0].da ? "<cite>" + esc(voci[0].da) + "</cite>" : "") + "</blockquote>" : '<p class="um-it">Per ora, nessuno parla.</p>') + "</div>" +
-      "</section>";
+    /* ---------- la striscia ---------- */
+    var news = C.news.slice(0, 2), online = ST.online.length, seed = seeded(now.toDateString());
+    var voci = C.voci.slice(), voce = voci.length ? voci[Math.floor(seed() * voci.length)] : null;
+    var doy = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5), oi = doy % ORACOLI.length;
+    var stag = { inverno: "Inverno", primavera: "Primavera", estate: "Estate", autunno: "Autunno" }[(now.getMonth() === 11 || now.getMonth() < 2) ? "inverno" : now.getMonth() < 5 ? "primavera" : now.getMonth() < 8 ? "estate" : "autunno"];
+    var tm = LORE.term(now), lastDay = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate(), mm = ("0" + (now.getMonth() + 1)).slice(-2);
+    var dash = '<section class="nx-dash" data-dot="Il cielo di oggi"><div class="nx-dash-in">' +
+      '<div class="nx-sun" data-lv="0"><p class="nx-k">Il Sole dell\'Accademia</p><div class="nx-fire-row"><span class="nx-sun-ic">' + LORE.sunSvg() + '</span><div class="nx-fire-v"><b class="nx-fire-h" data-nx="sunh">0<small>°</small></b><span class="nx-fire-a" data-nx="suna">… giocate in settimana</span></div></div><p class="nx-fire-m" data-nx="sunm"><b>Alba</b>Si contano le giocate…</p></div>' +
+      '<div><p class="nx-k">Tucana</p><b class="nx-big">' + esc(stag) + '</b><p class="nx-yr"><b>' + now.getFullYear() + "</b> <i>" + esc(MESI[now.getMonth()]) + '</i></p><p class="nx-p">' + esc(tm[1]) + '</p><span class="nx-chip"><b>On-rol:</b> dal 01.' + mm + " al " + lastDay + "." + mm + "</span></div>" +
+      '<div class="nx-news"><p class="nx-k">Dalla Bacheca</p>' + (news.length ? news.map(function (n) { return '<a class="nx-nw" href="' + esc(n.href || fHref("bacheca")) + '"><time>' + esc(shortDate(n.date) === n.date ? n.date : shortDate(n.date)) + "</time><span>" + esc(n.title) + "</span></a>"; }).join("") : '<p class="nx-empty">Nessun annuncio, per ora.</p>') +
+        '<p class="nx-chips"><a class="nx-chip" href="/?sol=firmamento">Il Firmamento</a>' + (voce ? '<span class="nx-chip nx-chip-v" tabindex="0">Si sussurra…<em>' + voce.html + (voce.da ? "<small>" + esc(voce.da) + "</small>" : "") + "</em></span>" : "") + "</p></div>" +
+      '<div class="nx-latest"><p class="nx-k">Ultime giocate</p><div class="nx-lts" data-nx="latest"><p class="nx-empty">Un attimo…</p></div></div>' +
+      '<div class="nx-now"><p class="nx-k">All\'Accademia adesso</p><p class="nx-nb"><b data-nx="fae">…</b><span>Fae<br>riconosciuti</span></p><p class="nx-nb"><b data-nx="case">…</b><span>Case abitate<br>su quattro</span></p>' +
+        '<p class="nx-on"><i class="um-live"></i>' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(", ") : "nessuno, per ora") + "</p></div>" +
+      '<div class="nx-orc"><p class="nx-k">L\'Osservatorio</p><blockquote>' + esc(ORACOLI[oi]) + "</blockquote><small>Profezia n. " + (oi + 1) + " · " + now.getDate() + " " + MESI[now.getMonth()] + "</small></div>" +
+      "</div></section>";
 
+    /* ---------- le sezioni ---------- */
     var vis = CATS.map(function (c) { return c.ids.filter(function (k) { return has(k) || lore(k); }); });
-    var n = 0, ROM = ["I", "II", "III", "IV", "V", "VI", "VII"], out = "", ix = 0;
+    var n = 0, ix = 0, out = "";
+    function lastLnk(o) { return o && o.last ? '<a class="nx-pc-l" href="' + esc(o.last.href) + '"><b>' + esc(o.last.t) + "</b><small>" + esc(o.last.who || "") + " · " + esc(shortDate(o.last.when)) + "</small></a>" : '<span class="nx-empty">nessuna discussione, per ora</span>'; }
+    /* le schede (il Cancello e Fuori dal Cielo), come le Bacheche di Oltre la Foschia */
     function card(k, i) {
-      var s = SEC[k], o = F[s.id];
-      return '<article class="um-cd' + (o.fresh ? " um-fresh" : "") + '"><a class="um-cd-img" href="' + o.href + '">' + wall(s.imgs, 6) + '<em class="um-no">' + ("0" + i).slice(-2) + '</em><em class="um-ct">' + o.topics + " discussioni · " + o.replies + " risposte</em></a>" +
-        '<div class="um-cd-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(s.s || o.desc) + '</p></div><div class="um-cd-f">' + lastFoot(o) + "</div></article>";
+      var s = SEC[k], o = fOf(k);
+      return '<article class="nx-pc"><a class="nx-pc-ph" href="' + o.href + '"><span class="nx-pc-img" style="background-image:url(\'' + esc(img1(s.imgs)) + '\')"></span><span class="nx-pc-n">' + ("0" + i).slice(-2) + "</span></a>" +
+        '<div class="nx-pc-b"><h3><a href="' + o.href + '">' + esc(s.n) + "</a></h3><p>" + esc(s.s || o.desc) + "</p></div>" +
+        '<div class="nx-pc-f"><span class="nx-pc-c"><b>' + o.topics + "</b> " + (o.topics === 1 ? "discussione" : "discussioni") + " <i>/</i> <b>" + o.replies + "</b> " + (o.replies === 1 ? "risposta" : "risposte") + "</span>" + lastLnk(o) + "</div></article>";
     }
-    /* un luogo di gioco: il muro di icone, la magia nell'aria, chi si incontra e l'ultima giocata */
-    function tile(k, i, cls) {
-      var s = SEC[k], o = fOf(k), r = s.regno, fx = fxOf(r, now), lo = r && r.lore && !s.id;
-      return '<article class="um-tl um-tl-r ' + (cls || "") + (o.fresh ? " um-fresh" : "") + '" data-fx="' + fx + '" style="' + (s.col ? "--c:" + s.col : "") + '"><a class="um-tl-a" href="' + o.href + '"><span class="um-tl-i">' + wall(s.imgs, 9) + "</span>" +
-        '<em class="um-no">' + ("0" + i).slice(-2) + "</em>" + (r ? pericolo(r.lv, true) : '<em class="um-ct">' + o.topics + " giocate</em>") +
-        '<span class="um-tl-t"><small class="um-k">' + esc(r ? r.b : "") + (fx ? " · " + esc(FXN[fx]) : "") + " · " + (lo ? "qui non si gioca: si teme" : o.topics + " " + (o.topics === 1 ? "giocata" : "giocate")) + "</small><b>" + esc(s.n) + "</b>" +
-        "<i>" + esc(lo ? r.terra : s.s || o.desc) + "</i>" + (r && r.mo ? '<span class="um-tl-mo">' + icon("star") + "Si incontrano: " + esc(r.mo.join(", ")) + "</span>" : "") + "</span></a>" +
-        '<div class="um-tl-f">' + (lo ? '<span class="um-lf-none">Se ne parla nel Libro delle Stelle</span>' : lastFoot(o)) + icon("right") + "</div></article>";
+    /* i luoghi di gioco, come il Campo di Oltre la Foschia: alla luce del sole, sotto le stelle */
+    function tile(k, i, g, catName) {
+      var s = SEC[k], o = fOf(k), r = s.regno || {}, lo = r.lore && !s.id, big = g === "f6";
+      return '<li class="nx-li nx-g-' + g + '" style="' + (s.col ? "--c:" + s.col : "") + '"><a class="nx-gt' + (big ? " is-big" : "") + '" href="' + o.href + '" data-fx="' + esc(fxOf(r, now)) + '">' +
+        '<span class="nx-gt-img" style="background-image:url(\'' + esc(img1(s.imgs)) + '\')"></span><span class="nx-gt-mist"></span>' +
+        '<span class="nx-gt-top"><i>' + ("0" + i).slice(-2) + "</i>" + (big ? "<span>" + esc(catName) + "</span>" : "") + "</span>" +
+        '<span class="nx-gt-cnt">' + (lo ? "non si gioca" : "<b>" + o.topics + "</b> " + (o.topics === 1 ? "giocata" : "giocate")) + "</span>" +
+        '<span class="nx-gt-b"><strong>' + esc(s.n) + '</strong><span class="nx-gt-fog"><em class="nx-gt-m"><i>Alla luce del sole</i>' + esc(r.giorno || s.s) + '</em><em class="nx-gt-t"><i>Sotto le stelle</i>' + esc(r.notte || s.s) + "</em></span>" +
+        '<span class="nx-gt-last">' + (o.last ? "<b>" + esc(o.last.t) + "</b> " + esc(o.last.who || "") + " · " + esc(shortDate(o.last.when)) : lo ? "<b>Se ne parla nel Libro delle Stelle</b>" : "nessuna giocata, per ora") + '<span class="nx-arr">' + icon("right") + "</span></span></span></a></li>";
     }
-    /* capitolo I: la Soglia */
-    if (vis[0].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[0].n, CATS[0].sub, statLine(vis[0], F)) +
-        '<div class="um-cards um-cards-' + Math.min(4, vis[0].length) + '">' + vis[0].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
-    }
-    /* capitolo II: il Registro */
-    if (vis[1].length) {
-      var lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[1].n, CATS[1].sub, statLine(vis[1], F)) +
-        '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '">' + wall(CITY.schedario, 10) + '<span class="um-stamp">Archivio<br>dell\'Accademia</span><b>Il Registro</b><small>Carte natali, volti e legami</small></a>' +
-        "<p>Ogni Fae che arriva a Solaria passa da qui: lo staff legge la carta natale, la approva e la mette in archivio.</p>" +
-        '<ol class="um-sch-list">' + vis[1].map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
-        '<p class="um-k um-sch-how"><b>■</b> Come si entra in gioco</p><ol class="um-steps"><li><b>I</b><span>Leggi il Libro delle Stelle<small>il regno, l\'Accademia, la magia</small></span></li><li><b>II</b><span>Prenota un volto<small>nei Prestavolti</small></span></li><li><b>III</b><span>Scrivi la carta natale<small>lo staff la legge e la approva</small></span></li></ol>' +
-        (lo ? '<div class="um-sch-last"><p><b>' + lo.topics + '</b> ' + (lo.topics === 1 ? "carta natale" : "carte natali") + ' <i>/</i> <b>' + lo.replies + '</b> risposte</p>' + lastFoot(lo) + "</div>" : "") + "</div>" +
-        '<div class="um-sch-r"><p class="um-k"><b>■</b> Il registro</p><h3>Chi brilla a Solaria</h3><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '">' +
-        "<b>" + (lo ? lo.topics : 0) + "</b> carte natali approvate / <b>…</b> città / <b>" + WAIT + "</b> in revisione</p>" +
-        '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora tra le stelle</small></span>'; }).join("") + "</div>" +
-        '<div class="um-sch-h"><p class="um-k"><b>■</b> Gli Elementi del segno</p></div><div class="um-vie">' + VIE.map(function (v) { return '<span class="um-via" style="--c:' + v.c + '">' + wall(v.imgs, 3) + "<b>" + esc(v.n) + "</b><small>" + esc(v.s) + "</small></span>"; }).join("") + "</div>" +
-        '<div class="um-cg">' + PATRIE.slice(0, 8).map(function (p) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '"><b>' + esc(p.n.charAt(0)) + "</b>" + icon("pin") + "<span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
-        '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le carte natali ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + "</a></p></div></div></section>";
-    }
-    /* capitoli III-VI: i luoghi di gioco a mosaico; il riquadro grande e' il cuore di ogni capitolo */
-    function lastT(k) { var o = F[SEC[k].id]; return o && o.last ? +parseWhen(o.last.when) : 0; }
-    for (var c = 2; c < FUORI; c++) (function (c) {
-      if (!vis[c].length) return;
-      var ids = vis[c].slice(), big = ids.length >= 5 || CATS[c].k === "regno" ? ids[0] : "";
-      out += '<section class="um-cap um-cap-' + CATS[c].k + '" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[c].n, CATS[c].sub, statLine(vis[c], F)) +
-        '<div class="um-mos um-mos-' + Math.min(9, ids.length) + '">' + ids.map(function (k) { return tile(k, ++ix, k === big ? "um-tl-big" : ""); }).join("") + "</div></section>";
-    })(c);
-    /* capitolo VII: fuori dal cielo */
-    if (vis[FUORI].length) {
-      out += '<section class="um-cap" id="um-s' + (++n) + '">' + chapter(ROM[n - 1], CATS[FUORI].n, CATS[FUORI].sub, statLine(vis[FUORI], F)) +
-        '<div class="um-cards um-cards-' + Math.min(4, vis[FUORI].length) + '">' + vis[FUORI].map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
-    }
-    if (!vis[2].length && !vis[3].length && !vis[4].length && !vis[5].length) out += '<section class="um-closed"><h3>Il cancello è chiuso</h3><p>L\'Accademia si sta preparando. Il cancello si aprirà presto.</p></section>';
+    CATS.forEach(function (c, ci) {
+      var ids = vis[ci];
+      if (!ids.length) return;
+      var head = chapterOLF(c.k, c.n, c.sub);
+      if (c.k === "soglia" || c.k === "fuori") {
+        out += '<section class="nx-cat nx-cat-' + c.k + '" id="um-s' + (++n) + '" data-dot="' + esc(c.n) + '">' + head + '<div class="nx-pcs nx-pcs-' + Math.min(4, ids.length) + '">' + ids.map(function (k) { return card(k, ++ix); }).join("") + "</div></section>";
+      } else if (c.k === "schedario") {
+        var lo = has("libro") ? F[SEC.libro.id] : null, WAIT = has("attesa") ? F[SEC.attesa.id].topics : 0;
+        out += '<section class="nx-cat nx-cat-sched" id="um-s' + (++n) + '" data-dot="' + esc(c.n) + '">' + head +
+          '<div class="um-sch"><div class="um-sch-l"><a class="um-sch-img" href="' + fHref("libro") + '">' + wall(CITY.schedario, 1) + '<b>Il Registro</b><small>Carte natali, volti e legami</small></a>' +
+          '<ol class="um-sch-list">' + ids.map(function (k) { var s = SEC[k], o = F[s.id]; return '<li><a href="' + o.href + '"><em>' + ("0" + (++ix)).slice(-2) + "</em><b>" + esc(s.n) + "</b><span>" + (o.topics ? o.topics : "") + "</span>" + icon("right") + "</a></li>"; }).join("") + "</ol>" +
+          '<p class="um-k um-sch-how"><b>■</b> Come si entra all\'Accademia</p><ol class="um-steps"><li><b>I</b><span>Prenota un volto<small>nei Prestavolti, prima di tutto il resto</small></span></li><li><b>II</b><span>Scrivi la carta natale<small>in Schede in revisione, dal modello</small></span></li><li><b>III</b><span>Aspetta il segno<small>lo staff la legge e la approva</small></span></li></ol>' +
+          (lo ? '<div class="um-sch-last"><p><b>' + lo.topics + "</b> " + (lo.topics === 1 ? "carta natale" : "carte natali") + " <i>/</i> <b>" + lo.replies + "</b> risposte</p>" + lastFoot(lo) + "</div>" : "") + "</div>" +
+          '<div class="um-sch-r"><p class="um-k"><b>■</b> Il registro dell\'Accademia</p><h3>Chi brilla a Solaria</h3><p class="um-sch-st" data-um-reg data-wait="' + WAIT + '"><b>' + (lo ? lo.topics : 0) + "</b> carte natali approvate / <b>…</b> città / <b>" + WAIT + "</b> in revisione</p>" +
+          '<div class="um-sch-h"><p class="um-k"><b>■</b> I volti</p><span data-um-volti></span></div><div class="um-wall" data-um-wall>' + [0, 1, 2, 3].map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>scelto dalle stelle</small></span>'; }).join("") + "</div>" +
+          '<div class="um-sch-h"><p class="um-k"><b>■</b> Gli Elementi del segno</p></div><div class="um-vie">' + VIE.map(function (v) { return '<span class="um-via" style="--c:' + v.c + '">' + wall(v.imgs, 1) + "<b>" + esc(v.n) + "</b><small>" + esc(v.s) + "</small></span>"; }).join("") + "</div>" +
+          '<div class="um-cg">' + PATRIE.slice(0, 8).map(function (p, pi) { return '<span class="um-cgi" data-pk="' + p.k + '" style="--c:' + p.c + '"><b>' + ROMAN[pi + 1] + "</b>" + icon("pin") + "<span>" + esc(p.n) + "</span><i></i></span>"; }).join("") + "</div>" +
+          '<p class="um-sch-f"><a href="' + fHref("libro") + '">Tutte le carte natali ' + icon("right") + '</a><a href="' + fHref("ritratti") + '">Prenota un volto ' + icon("right") + "</a></p></div></div></section>";
+      } else {
+        var shape = MOSAIC[c.k] || ids.map(function () { return "s4"; });
+        out += '<section class="nx-cat nx-cat-game nx-cat-' + c.k + '" id="um-s' + (++n) + '" data-dot="' + esc(c.n) + '">' + head + '<ul class="nx-mosaic">' + ids.map(function (k, j) { return tile(k, ++ix, shape[j] || "s4", c.n); }).join("") + "</ul></section>";
+      }
+    });
+    if (!vis[2].length && !vis[3].length && !vis[4].length) out += '<section class="um-closed"><h3>Il cancello è chiuso</h3><p>L\'Accademia si sta preparando. Il cancello si aprirà presto.</p></section>';
 
-    /* in fondo, come in Oltre la Foschia: i numeri, chi e' arrivato per ultimo, le ultime giocate e le ultime dal forum */
+    /* ---------- in fondo: l'Accademia stasera (come "il Campo stasera" di Oltre la Foschia) ---------- */
     var EL_C = { Fuoco: "#ff8a4c", Terra: "#8cc070", Aria: "#cfe0f5", Acqua: "#60aaff" };
-    var stats = '<section class="um-stats" id="um-s' + (++n) + '" aria-label="Le ultime da Solaria">' +
-      '<div class="um-st-top"><p class="um-st-n" data-um-stn><b>…</b> <i>Fae riconosciuti</i> / <b>…</b> <i>Case abitate</i></p>' +
-      '<p><span class="um-st-k">Online:</span> ' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(", ") : "<i>nessuno</i>") + "</p>" +
-      '<p><span class="um-st-k">Ultima giocata:</span> ' + (game[0] ? "<i>" + esc(game[0].last.who || "") + "</i>" : "<i>nessuna</i>") + "</p></div>" +
-      '<div class="um-st-g"><div class="um-st-new" data-um-new><p class="um-st-kk">Di nuovo all\'Accademia</p><p class="um-it">Il prossimo volto è ancora tra le stelle.</p></div>' +
-      '<div><p class="um-k"><b>■</b> Ultime dall\'Accademia</p>' + (game.length ? '<ol class="um-ll um-ll-big">' + game.slice(0, 5).map(function (o, i) { return lrow(o, i, 1); }).join("") + "</ol>" : '<p class="um-it">Nessuna giocata, per ora.</p>') + "</div>" +
-      '<div><p class="um-k"><b>■</b> Ultime dal forum</p>' + (off.length ? '<ol class="um-ll um-ll-big">' + off.slice(0, 5).map(function (o, i) { return lrow(o, i, 1); }).join("") + "</ol>" : '<p class="um-it">Silenzio, per ora.</p>') + "</div></div>" +
-      '<div class="um-st-z">' + SEGNI.map(function (x) { return '<span title="' + esc(x[1] + " · " + x[3]) + '" style="--c:' + EL_C[x[3]] + '">' + x[2] + "︎</span>"; }).join("") + "</div></section>";
+    var camp = '<section class="nx-camp" id="um-s' + (++n) + '" data-dot="L\'Accademia stasera"><div class="nx-camp-top"><span><b data-nx="fae2">…</b> Fae riconosciuti / <b data-nx="case2">…</b> Case abitate</span>' +
+      '<span><i class="nx-lbl">Online:</i>' + (online ? ST.online.slice(0, 5).map(function (u) { return '<a href="' + esc(u.href) + '">' + esc(u.n) + "</a>"; }).join(", ") : "nessuno") + "</span>" +
+      '<span><i class="nx-lbl">Ultima giocata:</i><em data-nx="lastwho">…</em></span></div>' +
+      '<div class="nx-camp-mid"><div class="nx-me" data-um-new><p class="nx-me-k">Di nuovo all\'Accademia</p><p class="nx-empty">Il prossimo volto è ancora tra le stelle.</p></div>' +
+      '<div class="nx-ld"><div class="nx-ld-col"><p class="nx-k">Ultime dall\'Accademia</p><div class="nx-ld-l" data-nx="ldgame"><p class="nx-empty">Un attimo…</p></div></div>' +
+      '<div class="nx-ld-col"><p class="nx-k">Ultime dal forum</p><div class="nx-ld-l">' + (function () {
+        var off = Object.keys(F).map(function (id) { return F[id]; }).filter(function (o) { return o.last && !isGame(o.id); }).sort(function (a, b) { return parseWhen(b.last.when) - parseWhen(a.last.when); }).slice(0, 5);
+        return off.length ? off.map(function (o, i) { var s = secOf(o.id); return '<a class="nx-ld-r" href="' + esc(o.last.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(o.last.t) + "</b><small><em>" + esc(s ? s.n : o.n) + "</em> · " + esc(o.last.who || "") + " · " + esc(o.last.when) + '</small></span><span class="nx-arr">' + icon("right") + "</span></a>"; }).join("") : '<p class="nx-empty">Ancora nessuna discussione.</p>';
+      })() + "</div></div></div></div>" +
+      '<div class="nx-gods">' + SEGNI.map(function (x) { return '<a href="/?sol=firmamento#' + x[0] + '" title="' + esc(x[1] + " · " + x[3]) + '" style="--c:' + EL_C[x[3]] + '">' + x[2] + "︎</a>"; }).join("") + "</div></section>";
 
-    home.innerHTML = hero + strip + '<div class="um-col">' + out + stats + "</div>";
+    home.innerHTML = hero + dash + '<div class="nx-col">' + out + camp + "</div>";
     var cont = $(".container");
     cont.insertBefore(home, cont.firstChild);
-    /* la tagboard non sta in pagina: si legge e si scrive nei Sussurri, dentro l'Atlas */
 
-    /* gli effetti: le costellazioni nascoste e l'Accademia disegnata sull'ingresso, il cielo sui luoghi */
-    try { stelle($(".um-hero", home)); } catch (e) {}
-    $$(".um-tl-r[data-fx]", home).forEach(function (t) { var k = t.getAttribute("data-fx"); if (k) fxOn($(".um-tl-a", t), k, t.classList.contains("um-tl-big") ? 0.6 : 0.35); });
-
-    var clk = $("[data-um-now]", home);
-    if (clk) setInterval(function () { clk.textContent = hhmm(new Date()); }, 20000);
+    /* gli effetti sui luoghi: si spengono dalla colonna a sinistra */
+    $$(".nx-gt[data-fx]", home).forEach(function (t) { var k = t.getAttribute("data-fx"); if (k) fxOn(t, k, t.classList.contains("is-big") ? 0.6 : 0.35); });
     home.addEventListener("click", function (e) {
       var a = e.target.closest("[data-um-go]"); if (!a) return;
       var t = d.getElementById(a.getAttribute("href").slice(1)); if (!t) return;
       e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
     });
     rightDots(home);
+
+    /* le ultime giocate e il Sole dell'Accademia */
+    latestGames(F).then(function (res) {
+      var l = res.l || [], lt = $('[data-nx="latest"]', home), ld = $('[data-nx="ldgame"]', home), lw = $('[data-nx="lastwho"]', home);
+      if (lt) lt.innerHTML = l.length ? l.slice(0, 4).map(function (x) { return '<a class="nx-lt" href="' + esc(x.href) + '"><b>' + esc(x.t) + "</b><small><i>" + esc(x.who) + "</i> · " + esc(ago(x.d)) + "</small></a>"; }).join("") : '<p class="nx-empty">L\'Accademia è ancora silenziosa: apri tu la prima giocata.</p>';
+      if (ld) ld.innerHTML = l.length ? l.slice(0, 5).map(function (x, i) { var s = secOf(x.f); return '<a class="nx-ld-r" href="' + esc(x.href) + '"><i>' + ("0" + (i + 1)).slice(-2) + "</i><span><b>" + esc(x.t) + "</b><small><em>" + esc(s ? s.n : "") + "</em> · " + esc(x.who) + " · " + esc(ago(x.d)) + '</small></span><span class="nx-arr">' + icon("right") + "</span></a>"; }).join("") : '<p class="nx-empty">Ancora nessuna giocata.</p>';
+      if (lw) lw.textContent = l[0] ? l[0].who : "nessuna";
+      var act = res.a || 0, lv = act === 0 ? 0 : act <= 2 ? 1 : act <= 5 ? 2 : 3;
+      var moods = [["Eclissi", "L'Accademia dorme. Qualcuno riaccenda il cielo.", "#9a7a3a"], ["Alba", "Qualche voce nei corridoi, il resto dorme.", "#d8a24a"], ["Mezzogiorno", "L'Accademia è sveglia: si studia, si litiga, si gioca.", "#e8b04a"], ["Sole allo zenit", "Il sole è altissimo: l'Accademia è in festa.", "#f6d488"]][lv];
+      var box = $(".nx-sun", home);
+      if (box) { box.setAttribute("data-lv", lv); box.style.setProperty("--fc", moods[2]); }
+      var sh = $('[data-nx="sunh"]', home), sa = $('[data-nx="suna"]', home), sm = $('[data-nx="sunm"]', home);
+      if (sh) sh.innerHTML = Math.min(90, 6 + act * 7) + "<small>°</small>";
+      if (sa) sa.textContent = act + (act === 1 ? " giocata mossa" : " giocate mosse") + " in settimana";
+      if (sm) sm.innerHTML = "<b>" + moods[0] + "</b>" + esc(moods[1]);
+    });
     /* quante schede aspettano: la sottosezione si legge a parte */
     if (S.attesa && $("[data-um-reg]", home)) getDoc("/?f=" + S.attesa).then(function (doc) {
       var w = topicRows(doc).length, stt = $("[data-um-reg]", home), li = $('.um-sch-list a[href$="f=' + S.attesa + '"] span', home);
       if (stt) { stt.setAttribute("data-wait", w); var bs = $$("b", stt); if (bs[2]) bs[2].textContent = w; }
       if (li && w) li.textContent = w;
     }).catch(function () {});
-    /* il registro: volti e regni, dalle carte natali approvate */
+    /* il registro: volti, citta', Case abitate e chi e' arrivato per ultimo */
     registry().then(function (reg) {
       var la = $('.um-sch-list a[href$="f=' + S.libro + '"] span', home); if (la && reg.list.length) la.textContent = reg.list.length;
-      var pg = $("[data-um-pg]", home); if (pg) pg.textContent = reg.list.length;
-      /* in fondo: quanti Fae e quante Case abitate */
-      var stn = $("[data-um-stn]", home);
-      if (stn) {
-        var cs4 = {};
-        reg.list.forEach(function (x) { var t = " " + norm(x.desc + " " + x.title) + " "; ["aer", "ignis", "terra", "aqua"].forEach(function (h) { if (t.indexOf(" " + h + " ") >= 0) cs4[h] = 1; }); });
-        var nh = Object.keys(cs4).length;
-        stn.innerHTML = "<b>" + reg.list.length + "</b> <i>" + (reg.list.length === 1 ? "Fae riconosciuto" : "Fae riconosciuti") + "</i> / <b>" + nh + "</b> <i>" + (nh === 1 ? "Casa abitata" : "Case abitate") + "</i>";
-      }
+      var cs4 = {};
+      reg.list.forEach(function (x) { var t = " " + norm(x.desc + " " + x.title) + " "; ["aer", "ignis", "terra", "aqua"].forEach(function (h) { if (t.indexOf(" " + h + " ") >= 0) cs4[h] = 1; }); });
+      var nh = Object.keys(cs4).length;
+      [["fae", reg.list.length], ["fae2", reg.list.length], ["case", nh], ["case2", nh]].forEach(function (x) { var e = $('[data-nx="' + x[0] + '"]', home); if (e) e.textContent = x[1]; });
       if (!$("[data-um-wall]", home)) return null;
       var cnt = {};
       reg.list.forEach(function (x) { var t = norm(x.desc + " " + x.title), p = PATRIE.filter(function (k) { return k.re.test(t); })[0]; if (p) cnt[p.k] = (cnt[p.k] || 0) + 1; });
       var abit = Object.keys(cnt).length, stt = $("[data-um-reg]", home);
-      if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "carta natale approvata" : "carte natali approvate") + " / <b>" + abit + "</b> " + (abit === 1 ? "città" : "città") + " / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
+      if (stt) stt.innerHTML = "<b>" + reg.list.length + "</b> " + (reg.list.length === 1 ? "carta natale approvata" : "carte natali approvate") + " / <b>" + abit + "</b> città / <b>" + (stt.getAttribute("data-wait") || 0) + "</b> in revisione";
       $$(".um-cgi", home).forEach(function (a) { var v = cnt[a.getAttribute("data-pk")]; if (v) { a.classList.add("on"); $("i", a).textContent = v; } });
       var last = reg.list.slice().sort(function (a, b) { return +b.tid - +a.tid; }).slice(0, 4);
       var vv = $("[data-um-volti]", home); if (vv) vv.textContent = reg.list.length + (reg.list.length === 1 ? " volto" : " volti");
       return Promise.all(last.map(function (x) { return sheet(x.tid); })).then(function (cs) {
-        var wall = $("[data-um-wall]", home), html = cs.map(function (c) {
+        var wall2 = $("[data-um-wall]", home), html = cs.map(function (c) {
           if (!c) return "";
           return '<a class="um-face" href="/?t=' + c.tid + '" style="--c:' + charCol(c) + '"><i>' + (c.ritratto ? '<img src="' + esc(c.ritratto) + '" alt="" loading="lazy">' : "") + "<em>" + esc(patriaOf(c) ? patriaOf(c).n.charAt(0) : "✦") + "</em></i><b>" + esc(c.nome) + "</b><small>" + esc(c.titolo || profName(c)) + "</small></a>";
         }).join("");
         var k = cs.filter(Boolean).length, c0 = cs.filter(Boolean)[0], nw = $("[data-um-new]", home);
-        if (nw && c0) nw.innerHTML = '<a class="um-st-pic" href="/?t=' + c0.tid + '">' + (c0.ritratto ? '<img src="' + esc(c0.ritratto) + '" alt="">' : "") + '</a><div><p class="um-st-kk">Di nuovo all\'Accademia</p><a class="um-st-name" href="/?t=' + c0.tid + '" style="--c:' + charCol(c0) + '">' + esc(c0.nome) + "</a><small>" + esc(c0.titolo || profName(c0)) + "</small></div>";
-        wall.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>ancora tra le stelle</small></span>'; }).join("");
+        wall2.innerHTML = html + [0, 1, 2, 3].slice(k).map(function () { return '<span class="um-face um-face-0"><i></i><b>Il prossimo volto</b><small>scelto dalle stelle</small></span>'; }).join("");
+        if (nw && c0) nw.innerHTML = '<a class="nx-me-pic" href="/?t=' + c0.tid + '">' + (c0.ritratto ? '<img src="' + esc(c0.ritratto) + '" alt="">' : "") + '</a><div><p class="nx-me-k">Di nuovo all\'Accademia</p><a class="nx-me-n" href="/?t=' + c0.tid + '" style="--c:' + charCol(c0) + '">' + esc(c0.nome) + "</a><small>" + esc(c0.titolo || profName(c0)) + "</small></div>";
       });
     }).catch(function () {});
   }
+  function ago(t) {
+    if (!t) return "";
+    var s = (Date.now() - t) / 1000;
+    if (s < 3600) return "da poco";
+    if (s < 86400) return Math.floor(s / 3600) + (s < 7200 ? " ora fa" : " ore fa");
+    var dd = new Date(t);
+    return ("0" + dd.getDate()).slice(-2) + "." + ("0" + (dd.getMonth() + 1)).slice(-2);
+  }
 
-  /* i puntini a destra: un salto per ogni capitolo */
+  /* i puntini a destra, come in Oltre la Foschia: uno per capitolo, col nome al passaggio */
   function rightDots(home) {
-    var parts = $$("section[id^=um-s]", home);
+    var parts = $$("[data-dot]", home);
     if (parts.length < 2) return;
-    var r = el("nav", "", parts.map(function (p) { var h = $("h2, h1", p); return '<a href="#' + p.id + '" title="' + esc(h ? h.textContent.replace(/\s+/g, " ").trim() : "") + '"></a>'; }).join(""));
+    var r = el("nav", "nx-dots", parts.map(function (p, i) { return '<button type="button" data-i="' + i + '"><i></i><span>' + esc(p.getAttribute("data-dot")) + "</span></button>"; }).join(""));
     r.id = "um-dots";
+    r.setAttribute("aria-label", "I capitoli della prima pagina");
     d.body.appendChild(r);
     r.addEventListener("click", function (e) {
-      var a = e.target.closest("a"); if (!a) return;
-      e.preventDefault();
-      var t = d.getElementById(a.getAttribute("href").slice(1));
+      var b = e.target.closest("button"); if (!b) return;
+      var t = parts[+b.getAttribute("data-i")];
       if (t) scrollTo({ top: t.id === "um-s0" ? 0 : t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
     });
-    var links = $$("a", r);
+    var links = $$("button", r);
     onScroll(function () {
       var cur = 0;
       parts.forEach(function (p, i) { if (p.getBoundingClientRect().top < innerHeight * .42) cur = i; });
       links.forEach(function (a, i) { a.classList.toggle("on", i === cur); });
     });
+  }
+  /* ======================================================================
+     GLI EFFETTI E LA MUSICA DELLE SFERE (colonna di sinistra)
+     Gli effetti: le particelle e la nebbia sulle immagini dei luoghi; si spengono e il forum lo ricorda.
+     La musica: un'atmosfera generata dal browser (nessun file da scaricare): un accordo lento,
+     il vento tra le torri e qualche campanella di stelle. Spenta all'inizio, sempre.
+     ====================================================================== */
+  function fxState(on) {
+    var off;
+    if (on === undefined) { try { off = localStorage.getItem("um:nofx") === "1"; } catch (e) { off = false; } }
+    else { off = !on; try { localStorage.setItem("um:nofx", off ? "1" : "0"); } catch (e) {} }
+    H.classList.toggle("um-nofx", !!off);
+    $$("[data-um-fx]").forEach(function (b) { b.classList.toggle("is-off", !!off); var t = off ? "Effetti nelle immagini: spenti" : "Effetti nelle immagini: accesi"; b.setAttribute("data-tip", t); b.setAttribute("aria-label", t); b.setAttribute("aria-pressed", String(!off)); });
+  }
+  var AU = null;
+  function audioState() {
+    $$("[data-um-audio]").forEach(function (b) { var on = !!(AU && AU.on); b.classList.toggle("on", on); var t = on ? "Musica delle sfere: accesa" : "Musica delle sfere: spenta"; b.setAttribute("data-tip", t); b.setAttribute("aria-label", t); b.setAttribute("aria-pressed", String(on)); });
+  }
+  function audioToggle() {
+    var Ctx = W.AudioContext || W.webkitAudioContext;
+    if (!Ctx) return;
+    if (AU && AU.on) {
+      AU.on = false;
+      AU.master.gain.cancelScheduledValues(AU.ctx.currentTime);
+      AU.master.gain.setTargetAtTime(0, AU.ctx.currentTime, 0.6);
+      clearTimeout(AU.bell);
+      setTimeout(function () { if (AU && !AU.on) AU.ctx.suspend(); }, 2500);
+      return audioState();
+    }
+    if (!AU) {
+      var ctx = new Ctx(), master = ctx.createGain(), verb = ctx.createConvolver(), dry = ctx.createGain(), wet = ctx.createGain();
+      master.gain.value = 0;
+      /* un riverbero fatto in casa: rumore che si spegne piano */
+      var len = ctx.sampleRate * 4, ir = ctx.createBuffer(2, len, ctx.sampleRate);
+      for (var ch = 0; ch < 2; ch++) { var dd = ir.getChannelData(ch); for (var i = 0; i < len; i++) dd[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }
+      verb.buffer = ir;
+      dry.gain.value = 0.55; wet.gain.value = 0.7;
+      dry.connect(master); verb.connect(wet); wet.connect(master); master.connect(ctx.destination);
+      var bus = ctx.createGain(); bus.connect(dry); bus.connect(verb);
+      /* l'accordo: re, la, re, fa diesis, la, con un respiro lentissimo */
+      [73.42, 110, 146.83, 185, 220].forEach(function (f, j) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), lfo = ctx.createOscillator(), lg = ctx.createGain(), flt = ctx.createBiquadFilter();
+        o.type = j < 2 ? "sine" : "triangle"; o.frequency.value = f; o.detune.value = (j % 2 ? 4 : -4);
+        flt.type = "lowpass"; flt.frequency.value = 900;
+        g.gain.value = j < 2 ? 0.05 : 0.022;
+        lfo.frequency.value = 0.03 + j * 0.013; lg.gain.value = g.gain.value * 0.8;
+        lfo.connect(lg); lg.connect(g.gain);
+        o.connect(flt); flt.connect(g); g.connect(bus);
+        o.start(); lfo.start();
+      });
+      /* il vento tra le torri */
+      var nb = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), nd = nb.getChannelData(0), last = 0;
+      for (var k = 0; k < nd.length; k++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; nd[k] = last * 3.5; }
+      var ns = ctx.createBufferSource(), nf = ctx.createBiquadFilter(), ng = ctx.createGain(), nl = ctx.createOscillator(), nlg = ctx.createGain();
+      ns.buffer = nb; ns.loop = true; nf.type = "bandpass"; nf.frequency.value = 420; nf.Q.value = 0.7; ng.gain.value = 0.05;
+      nl.frequency.value = 0.07; nlg.gain.value = 220; nl.connect(nlg); nlg.connect(nf.frequency);
+      ns.connect(nf); nf.connect(ng); ng.connect(bus); ns.start(); nl.start();
+      AU = { ctx: ctx, master: master, bus: bus, on: false, bell: 0 };
+    }
+    /* le campanelle delle stelle: note della scala, ogni tanto, piano */
+    var SCALE = [587.33, 659.25, 739.99, 880, 987.77, 1174.66, 1318.51];
+    function bell() {
+      if (!AU || !AU.on) return;
+      var c = AU.ctx, t = c.currentTime, o = c.createOscillator(), g = c.createGain(), f = SCALE[Math.floor(Math.random() * SCALE.length)];
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.035, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 3.2);
+      o.connect(g); g.connect(AU.bus); o.start(t); o.stop(t + 3.4);
+      AU.bell = setTimeout(bell, 2600 + Math.random() * 5200);
+    }
+    AU.on = true;
+    AU.ctx.resume();
+    AU.master.gain.cancelScheduledValues(AU.ctx.currentTime);
+    AU.master.gain.setTargetAtTime(0.9, AU.ctx.currentTime, 1.8);
+    clearTimeout(AU.bell);
+    AU.bell = setTimeout(bell, 1800);
+    audioState();
   }
   /* ======================================================================
      LE SEZIONI: la testata di ogni luogo (con il tempo, il pericolo e i mostri) e l'elenco delle giocate
@@ -2195,6 +2769,7 @@
       "<span>Icone di darleygraphs · Sistema da <i>Blades in the Dark</i> (John Harper, CC BY 3.0) · Ispirato a <i>Zodiac Academy</i> di C. Peckham e S. Valenti</span></div>");
     if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
   }
+  function firmPage() { try { return firmamento(); } catch (e) { if (W.console) console.warn("Solaria: Firmamento", e); return false; } }
   function start() {
     if (!d.body || H.classList.contains("um-locked")) return;
     H.classList.add("um-on");
@@ -2205,6 +2780,7 @@
     try { footer(); } catch (e) {}
     try { atlas(); } catch (e) { if (W.console) console.warn("Solaria: Atlas", e); }
     $$(".big_list > li[id^=f]").forEach(function (li) { var s = secOf(li.id.slice(1)); if (s && s.col) li.style.setProperty("--c", s.col); });
+    if (firmPage()) { theme(); H.classList.add("um-ready"); return; }
     var run = [homePage, forumPage, topicPage];
     if (/[?&]act=Post/i.test(location.search) && isGame(param("f"))) run.push(function () { ventaglio(null); });
     run.forEach(function (fn) { try { fn(); } catch (e) { if (W.console) console.warn("Solaria", e); } });
