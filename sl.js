@@ -1535,6 +1535,7 @@
     [aI, bI].forEach(function (x) { x.addEventListener("change", bond); });
     find(); bond();
     rightDots(page);
+    fitTitles(page);
     if (hash) setTimeout(function () { var tg = det; if (tg) scrollTo({ top: tg.getBoundingClientRect().top + scrollY - 140 }); }, 60);
     return true;
   }
@@ -1686,7 +1687,10 @@
   }
   function img1(imgs) { return (imgs && imgs[0]) || ""; }
   function plur(n, a, b) { return n + " " + (n === 1 ? a : b); }
-  function shortDate(s) { var m = String(s || "").match(/(\d{1,2})\/(\d{1,2})/); if (m) return ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2); if (/oggi/i.test(s)) { var t = new Date(); return ("0" + t.getDate()).slice(-2) + "." + ("0" + (t.getMonth() + 1)).slice(-2); } return short(s); }
+  function shortDate(s) {
+    var mi = String(s || "").toLowerCase().match(/(\d{1,2})\s+([a-zà]{3,})/);
+    if (mi) { var k = MESI.map(function (x) { return x.slice(0, 3); }).indexOf(mi[2].slice(0, 3)); if (k >= 0) return ("0" + mi[1]).slice(-2) + "." + ("0" + (k + 1)).slice(-2); }
+    var m = String(s || "").match(/(\d{1,2})\/(\d{1,2})/); if (m) return ("0" + m[1]).slice(-2) + "." + ("0" + m[2]).slice(-2); if (/oggi/i.test(s)) { var t = new Date(); return ("0" + t.getDate()).slice(-2) + "." + ("0" + (t.getMonth() + 1)).slice(-2); } return short(s); }
   /* le ultime giocate vere: dalle API di ForumFree (forum aperto), altrimenti dall'indice */
   function latestGames(F) {
     var key = "um:latest-g";
@@ -1735,7 +1739,7 @@
     var dash = '<section class="nx-dash" data-dot="Il cielo di oggi"><div class="nx-dash-in">' +
       '<div class="nx-sun" data-lv="0"><p class="nx-k">Il Sole dell\'Accademia</p><div class="nx-fire-row"><span class="nx-sun-ic">' + LORE.sunSvg() + '</span><div class="nx-fire-v"><b class="nx-fire-h" data-nx="sunh">0<small>°</small></b><span class="nx-fire-a" data-nx="suna">… giocate in settimana</span></div></div><p class="nx-fire-m" data-nx="sunm"><b>Alba</b>Si contano le giocate…</p></div>' +
       '<div><p class="nx-k">Tucana</p><b class="nx-big">' + esc(stag) + '</b><p class="nx-yr"><b>' + now.getFullYear() + "</b> <i>" + esc(MESI[now.getMonth()]) + '</i></p><p class="nx-p">' + esc(tm[1]) + '</p><span class="nx-chip"><b>On-rol:</b> dal 01.' + mm + " al " + lastDay + "." + mm + "</span></div>" +
-      '<div class="nx-news"><p class="nx-k">Dalla Bacheca</p>' + (news.length ? news.map(function (n) { return '<a class="nx-nw" href="' + esc(n.href || fHref("bacheca")) + '"><time>' + esc(shortDate(n.date) === n.date ? n.date : shortDate(n.date)) + "</time><span>" + esc(n.title) + "</span></a>"; }).join("") : '<p class="nx-empty">Nessun annuncio, per ora.</p>') +
+      '<div class="nx-news"><p class="nx-k">Dalla Bacheca</p>' + (news.length ? news.map(function (n) { return '<a class="nx-nw" href="' + esc(n.href || fHref("bacheca")) + '"><time>' + esc(shortDate(n.date)) + "</time><span>" + esc(n.title) + "</span></a>"; }).join("") : '<p class="nx-empty">Nessun annuncio, per ora.</p>') +
         '<p class="nx-chips"><a class="nx-chip" href="/?sol=firmamento">Il Firmamento</a>' + (voce ? '<span class="nx-chip nx-chip-v" tabindex="0">Si sussurra…<em>' + voce.html + (voce.da ? "<small>" + esc(voce.da) + "</small>" : "") + "</em></span>" : "") + "</p></div>" +
       '<div class="nx-latest"><p class="nx-k">Ultime giocate</p><div class="nx-lts" data-nx="latest"><p class="nx-empty">Un attimo…</p></div></div>' +
       '<div class="nx-now"><p class="nx-k">All\'Accademia adesso</p><p class="nx-nb"><b data-nx="fae">…</b><span>Fae<br>riconosciuti</span></p><p class="nx-nb"><b data-nx="case">…</b><span>Case abitate<br>su quattro</span></p>' +
@@ -1814,6 +1818,7 @@
       e.preventDefault(); scrollTo({ top: t.getBoundingClientRect().top + scrollY - 60, behavior: "smooth" });
     });
     rightDots(home);
+    fitTitles(home);
 
     /* le ultime giocate e il Sole dell'Accademia */
     latestGames(F).then(function (res) {
@@ -1861,6 +1866,28 @@
         if (nw && c0) nw.innerHTML = '<a class="nx-me-pic" href="/?t=' + c0.tid + '">' + (c0.ritratto ? '<img src="' + esc(c0.ritratto) + '" alt="">' : "") + '</a><div><p class="nx-me-k">Di nuovo all\'Accademia</p><a class="nx-me-n" href="/?t=' + c0.tid + '" style="--c:' + charCol(c0) + '">' + esc(c0.nome) + "</a><small>" + esc(c0.titolo || profName(c0)) + "</small></div>";
       });
     }).catch(function () {});
+  }
+  /* i titoli dei luoghi non si spezzano a meta' parola: se una parola non ci sta, il titolo si stringe */
+  function fitTitles(root) {
+    function fit() {
+      $$(".nx-gt-b strong, .nx-pc-b h3 a, .nx-dash .nx-big, .nx-dash .nx-fire-h", root).forEach(function (t) {
+        t.style.fontSize = "";
+        var sz = parseFloat(getComputedStyle(t).fontSize), box = t.closest(".nx-gt-b, .nx-pc-b, .nx-dash-in > div"), cs = box ? getComputedStyle(box) : null;
+        var w = box ? box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - (t.querySelector("span") ? t.querySelector("span").offsetWidth + 10 : 0) : 0;
+        if (!w) return;
+        var words = t.textContent.split(/\s+/), probe = el("span", "", "");
+        probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:inherit;letter-spacing:inherit;text-transform:inherit";
+        t.appendChild(probe);
+        var widest = function () { var m = 0; words.forEach(function (x) { probe.textContent = x; m = Math.max(m, probe.offsetWidth); }); return m; };
+        var guard = 0;
+        while (widest() > w && sz > 15 && guard++ < 30) { sz -= 1; t.style.fontSize = sz + "px"; }
+        probe.remove();
+      });
+    }
+    fit();
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(fit);
+    var tm = 0;
+    W.addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(fit, 150); });
   }
   function ago(t) {
     if (!t) return "";
@@ -2765,8 +2792,8 @@
     var f = $(".footer");
     var credit = el("div", "um-cred", '<p class="um-cred-big" aria-hidden="true">Solaria</p>' +
       '<div class="um-cred-l"><span>Skin e codice creati da <b>Skylark</b> per <em>Solaria</em></span>' +
-      "<span>Zodiac Academy · Tucana · GDR play by forum dal " + ANNO + "</span>" +
-      "<span>Icone di darleygraphs · Sistema da <i>Blades in the Dark</i> (John Harper, CC BY 3.0) · Ispirato a <i>Zodiac Academy</i> di C. Peckham e S. Valenti</span></div>");
+      "<span>Zodiac Academy · Tucana · GDR play by forum dal " + ANNO + "<br>sistema da <i>Blades in the Dark</i> (J. Harper, CC BY 3.0)</span>" +
+      "<span>Foto Unsplash · icone darleygraphs<br>ispirato a <i>Zodiac Academy</i> di C. Peckham e S. Valenti</span></div>");
     if (f) f.parentNode.insertBefore(credit, f); else d.body.appendChild(credit);
   }
   function firmPage() { try { return firmamento(); } catch (e) { if (W.console) console.warn("Solaria: Firmamento", e); return false; } }

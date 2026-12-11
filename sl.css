@@ -2186,3 +2186,7 @@ ol.nx-moons li.is-new{border-color:rgba(var(--acc-rgb),.5)}
 ol.nx-moons li.is-today{border-color:var(--acc)}
 @media (max-width:1100px){ .nx-zgrid{grid-template-columns:repeat(4,minmax(0,1fr))} ol.nx-moons{grid-template-columns:repeat(10,minmax(0,1fr))} .nx-zd-today{grid-template-columns:1fr} .nx-aff>div{grid-template-columns:1fr 1fr} }
 @media (max-width:700px){ .nx-zgrid{grid-template-columns:repeat(3,minmax(0,1fr))} .nx-zd-g3, .nx-tools{grid-template-columns:1fr} ol.nx-moons{grid-template-columns:repeat(6,minmax(0,1fr))} .nx-firm-wheel{opacity:.35;right:-20%} .nx-aff>div{grid-template-columns:1fr} }
+
+/* nel Firmamento la luna sta sopra il suo nome, e i nomi grandi della striscia non si spezzano */
+.nx-firm .nx-dash .nx-fire-row{flex-direction:column;align-items:flex-start;gap:10px}
+.nx-dash .nx-big, .nx-gt-b strong, .nx-pc-b h3{overflow-wrap:normal;word-break:keep-all;hyphens:none}
