@@ -1805,3 +1805,5 @@ html.um-tagonly div.tag form table, html.um-tagonly div.tag form tbody{display:b
 html.um-tagonly div.tag form tr{display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}
 html.um-tagonly div.tag form td{display:block!important}
 html.um-tagonly div.tag form td:has(textarea), html.um-tagonly div.tag form td:has(input[type=text]){flex:1 1 55%;min-width:0;order:-1}
+html.um-tagonly div.tag form td:has(input[type=button]), html.um-tagonly div.tag form td:has(select){display:none!important}
+html.um-tagonly div.tag form td:has(input[type=submit]){flex:0 0 auto}
