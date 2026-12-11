@@ -80,16 +80,16 @@ html body.ffm.ffm .board li.list-group-item .timeago{color:var(--mu)!important}
 html body.ffm.ffm .tagboard{background:var(--pan)!important;border:1px solid var(--ln2)!important;padding:0 0 10px!important}
 html body.ffm.ffm .tagboard .group-section.title{margin:0!important;padding:14px 14px 10px!important;font-size:21px!important}
 html body.ffm.ffm .tagboard .group-section.title::before{content:"\263D";flex:none;font:400 26px/1 "Noto Sans Symbols","Segoe UI Symbol",serif;color:transparent;-webkit-text-stroke:1px var(--or)}
-html body.ffm.ffm #tagObject{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin:10px 0 0!important;padding:0 12px!important;background:none!important}
-html body.ffm.ffm #tagObject li{align-self:flex-start;max-width:90%;margin:0!important;padding:8px 12px 9px!important;border:1px solid var(--ln2)!important;border-radius:14px 14px 14px 3px!important;background:var(--pan2)!important;color:var(--hd)!important;font:400 14px/1.45 var(--f-tx)!important}
-html body.ffm.ffm #tagObject li:nth-child(even){border-color:rgba(232,176,74,.3)!important}
-html body.ffm.ffm #tagObject .tag-time{display:block;color:var(--mu)!important;font:400 9px/1.2 var(--f-ui)!important}
-html body.ffm.ffm #tagObject .nickname a{color:var(--or)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.06em;text-transform:uppercase}
-html body.ffm.ffm #tagObject .tsep{display:none}
-html body.ffm.ffm #tagObject .tmsg{display:block;margin-top:3px}
-html body.ffm.ffm #tagObject .delete-tag{filter:invert(1) brightness(.6)}
-html body.ffm.ffm .tagboard form{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 12px 0!important;padding:0!important;background:none!important;border:0!important}
-html body.ffm.ffm .tagboard textarea, html body.ffm.ffm .tagboard input[type=text]{flex:1 1 100%;box-sizing:border-box;min-height:42px;padding:10px 14px!important;border:1px solid var(--ln3)!important;border-radius:20px!important;background:var(--bg)!important;color:var(--hd)!important;font:14px/1.3 var(--f-tx)!important}
+html body.ffm.ffm ul#tagObject#tagObject{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin:10px 0 0!important;padding:0 12px!important;background:none!important}
+html body.ffm.ffm ul#tagObject#tagObject li{align-self:flex-start;max-width:90%;margin:0!important;padding:8px 12px 9px!important;border:1px solid var(--ln2)!important;border-radius:14px 14px 14px 3px!important;background:var(--pan2)!important;color:var(--hd)!important;font:400 14px/1.45 var(--f-tx)!important}
+html body.ffm.ffm ul#tagObject#tagObject li:nth-child(even){border-color:rgba(232,176,74,.3)!important}
+html body.ffm.ffm ul#tagObject#tagObject .tag-time{display:block;color:var(--mu)!important;font:400 9px/1.2 var(--f-ui)!important}
+html body.ffm.ffm ul#tagObject#tagObject .nickname a{color:var(--or)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.06em;text-transform:uppercase}
+html body.ffm.ffm ul#tagObject#tagObject .tsep{display:none}
+html body.ffm.ffm ul#tagObject#tagObject .tmsg{display:block;margin-top:3px}
+html body.ffm.ffm ul#tagObject#tagObject .delete-tag{filter:invert(1) brightness(.6)}
+html body.ffm.ffm .tagboard.tagboard form{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 12px 0!important;padding:0!important;background:none!important;border:0!important}
+html body.ffm.ffm .tagboard.tagboard textarea, html body.ffm.ffm .tagboard input[type=text]{flex:1 1 100%;box-sizing:border-box;min-height:42px;padding:10px 14px!important;border:1px solid var(--ln3)!important;border-radius:20px!important;background:var(--bg)!important;color:var(--hd)!important;font:14px/1.3 var(--f-tx)!important}
 /* bottoni e campi */
 html body.ffm.ffm input[type=submit], html body.ffm.ffm input[type=button], html body.ffm.ffm button, html body.ffm.ffm .btn, html body.ffm.ffm .buttons a, html body.ffm.ffm .buttons td a, html body.ffm.ffm .codebuttons{background:var(--pan2)!important;border:1px solid var(--ln2)!important;border-radius:0!important;color:var(--hd)!important;font:700 10px/1 var(--f-ui)!important;letter-spacing:.08em;text-transform:uppercase;box-shadow:none!important;text-shadow:none!important}
 html body.ffm.ffm input[type=submit], html body.ffm.ffm .tagboard input.codebuttons[type=submit]{background:var(--or)!important;border-color:var(--or)!important;color:#0a0a0a!important}
@@ -125,10 +125,12 @@ html body.ffm.ffm hr{border-color:var(--ln)!important}
 html body.ffm.ffm .modal, html body.ffm.ffm .ff-modal{background:var(--pan)!important;color:var(--tx)!important;border:1px solid var(--ln3)!important;border-radius:0!important}
 html body.ffm.ffm ul.list-group li.top .buttons table td a, html body.ffm.ffm .buttons td > a, html body.ffm.ffm a.mod_button{background:var(--pan2)!important;background-image:none!important;border:1px solid var(--ln2)!important;color:var(--hd)!important}
 html body.ffm.ffm ul.list-group li.top .buttons table td a:hover{border-color:var(--or)!important;color:var(--or)!important}
-html body.ffm.ffm #tagObject li, html body.ffm.ffm ul#tagObject.list-group li.tme{background:var(--pan2)!important;background-image:none!important}
-html body.ffm.ffm .tagboard form input.codebuttons, html body.ffm.ffm .tagboard form button.codebuttons{flex:0 0 auto!important;width:auto!important;min-width:34px;height:30px;padding:0 10px!important;background-image:none!important}
-html body.ffm.ffm .tagboard form input.codebuttons[type=submit], html body.ffm.ffm .tagboard form input.codebuttons[value=Invia]{background:var(--or)!important;border-color:var(--or)!important;color:#0a0a0a!important}
-html body.ffm.ffm .tagboard form button.codebuttons *{color:inherit!important}
-html body.ffm.ffm #tagObject .nickname a, html body.ffm.ffm #tagObject .nickname{color:var(--or)!important}
-html body.ffm.ffm #tagObject .tag-time, html body.ffm.ffm #tagObject .tmsg{color:inherit}
+html body.ffm.ffm ul#tagObject#tagObject li, html body.ffm.ffm ul#tagObject#tagObject.list-group li.tme{background:var(--pan2)!important;background-image:none!important}
+html body.ffm.ffm .tagboard form input.codebuttons.codebuttons, html body.ffm.ffm .tagboard form button.codebuttons.codebuttons{flex:0 0 auto!important;width:auto!important;min-width:34px;height:30px;padding:0 10px!important;background-image:none!important}
+html body.ffm.ffm .tagboard form input.codebuttons.codebuttons[type=submit], html body.ffm.ffm .tagboard form input.codebuttons.codebuttons[value=Invia]{background:var(--or)!important;border-color:var(--or)!important;color:#0a0a0a!important}
+html body.ffm.ffm .tagboard form button.codebuttons.codebuttons *{color:inherit!important}
+html body.ffm.ffm ul#tagObject#tagObject .nickname a, html body.ffm.ffm ul#tagObject#tagObject .nickname{color:var(--or)!important}
+html body.ffm.ffm ul#tagObject#tagObject .tag-time, html body.ffm.ffm ul#tagObject#tagObject .tmsg{color:inherit}
+html body.ffm.ffm ul.list-group.list-group > li.bottom{margin:0 0 12px!important;padding:10px!important;background:var(--pan)!important;border:1px solid var(--ln2)!important;border-radius:0!important;box-shadow:none!important}
+html body.ffm.ffm ul.list-group.list-group > li{border-radius:0!important}
 /* ===================== fine SOLARIA ===================== */
