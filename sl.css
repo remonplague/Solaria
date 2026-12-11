@@ -1390,36 +1390,36 @@ html.um-on a.UP, html.um-on #f_up, html.um-on #c_up{display:none!important}
 /* Stessa impaginazione di Oltre la Foschia, Cronache dei Sette Regni, Prythian e Lilac & Gooseberries.
    Fondo nero neutro (niente viola, niente blu), testo avorio, un oro di sole per cio' che e' vivo;
    l'argento della luna solo per le streghe, il colore di ogni regno solo nei dettagli.
-   Bodoni Moda per i titoli, Newsreader per leggere, DM Mono per le etichette, Syncopate per il marchio. */
+   Come in Oltre la Foschia: Playfair Display per i titoli, Source Serif per leggere, Space Mono per le etichette. */
 html.um-on{
-  --f-ti:"Bodoni Moda","Didot","Bodoni 72",Georgia,serif; --f-tx:"Newsreader","Source Serif 4",Georgia,serif; --f-ui:"DM Mono",ui-monospace,Menlo,monospace; --f-sa:"Manrope","Segoe UI",Arial,sans-serif;
-  --f-sc:"Bodoni Moda",Georgia,serif; --f-br:"Syncopate","Manrope",sans-serif; --f-sym:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol",sans-serif;
+  --f-ti:"Playfair Display",Georgia,serif; --f-tx:"Source Serif 4","Source Serif Pro",Georgia,serif; --f-ui:"Space Mono",ui-monospace,Menlo,monospace; --f-sa:"Source Sans 3","Segoe UI",Arial,sans-serif;
+  --f-sc:"Playfair Display",Georgia,serif; --f-br:"Space Mono",ui-monospace,monospace; --f-sym:"Noto Sans Symbols 2","Noto Sans Symbols","Segoe UI Symbol",sans-serif;
 }
 html.um-ossidiana{
   --bg:#0a0a0b; --bg2:#0d0d0e; --pan:#101012; --pan2:#151517; --pan3:#1b1b1e;
   --ln:#1d1d20; --ln2:#28282b; --ln3:#43413c;
   --tx:#e6e1d6; --tx2:#a8a296; --mu:#6f6a61; --hd:#f8f3e8; --or:#e8b04a; --or2:#f6d488; --or3:#7c5615; --ink:#140f05;
   --vivo:var(--or); --vivo2:var(--or2); --on-vivo:#140f05;
-  --glass:rgba(10,10,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:saturate(.82) contrast(1.05) brightness(.62) sepia(.08);
-  --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --pq:rgba(255,255,255,.02);
+  --glass:rgba(10,10,11,.95); --shade:0 26px 60px rgba(0,0,0,.55); --img-f:grayscale(1) contrast(1.12) brightness(.68);
+  --sh:4px 4px 0 #b47b1c; --sh-s:2px 2px 0 #b47b1c; --pq:rgba(255,255,255,.02);
   --lilla:#c9b8e8; --uva:#e8b04a; --luna:#c9cfdc;
 }
 html.um-candele{
   --bg:#f1ede4; --bg2:#e9e4d8; --pan:#faf7f0; --pan2:#fdfbf6; --pan3:#efe9dd;
   --ln:#e0d8c8; --ln2:#d2c8b4; --ln3:#9b907c;
   --tx:#2b2721; --tx2:#615a4e; --mu:#8f877a; --hd:#151210; --or:#a8761c; --or2:#7c5410; --or3:#ecd3a0; --ink:#fff;
-  --on-vivo:#fff; --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --img-f:saturate(.9) contrast(1.02) brightness(.96);
+  --on-vivo:#fff; --sh:4px 4px 0 var(--or3); --sh-s:2px 2px 0 var(--or3); --img-f:grayscale(1) contrast(1.05) brightness(.96);
   --lilla:#7b5fa8; --uva:#a8761c; --luna:#59627a;
 }
 html.um-on ::selection{background:var(--or);color:var(--ink)}
 /* il marchio in alto */
-.um-logo b{font:700 15px/1 var(--f-br)!important;letter-spacing:.42em!important;text-transform:uppercase}
+.um-logo b{font:700 14px/1 var(--f-br)!important;letter-spacing:.06em!important;text-transform:uppercase}
 /* lo stemma: un sole con l'anello dello zodiaco */
 .um-emb .um-emb-l{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .um-emb .um-emb-t{stroke-width:1.1;stroke-dasharray:1.5 3.5;opacity:.7}
 .um-emb .um-emb-s circle, .um-emb .um-emb-s path{fill:currentColor;stroke:none}
 .um-emb .um-emb-d{fill:currentColor}
-/* i titoli: Bodoni in maiuscolo, con l'ombra d'oro sfalsata */
+/* i titoli: Playfair Display in maiuscolo, con l'ombra d'oro sfalsata (come l'arancio di Oltre la Foschia) */
 .um-hero h1, .um-cap h2, .um-tl-t b, .um-sch-img b, .um-cd-b h3 a{letter-spacing:.005em}
 .um-pa-pic::after{background:
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4z' fill='%23e8b04a'/%3E%3C/svg%3E") 0 0/12px 12px no-repeat,
@@ -1428,13 +1428,11 @@ html.um-on ::selection{background:var(--or);color:var(--ink)}
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4z' fill='%23e8b04a'/%3E%3C/svg%3E") 100% 100%/12px 12px no-repeat!important}
 
 /* ---------- l'ingresso: una foto vera, come in Oltre la Foschia e a Prythian ---------- */
-.um-hero-img{width:68%;background-position:50% 38%;filter:saturate(.92) contrast(1.06) brightness(.82) sepia(.12)!important}
-html.um-candele .um-hero-img{filter:saturate(.95) contrast(1.02) brightness(1.02)!important}
-.um-hero:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(232,176,74,.16),transparent 70%)}
-html.um-candele .um-hero:after{background:radial-gradient(ellipse 60% 70% at 78% 40%,rgba(255,200,120,.22),transparent 70%)}
+.um-hero-img{width:100%;background-position:62% 40%;filter:grayscale(1) contrast(1.12) brightness(.8)!important;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(0deg,transparent 0%,#000 22%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 30%,#000 62%) intersect,linear-gradient(0deg,transparent 0%,#000 22%)!important}
+html.um-candele .um-hero-img{filter:grayscale(1) contrast(1.04) brightness(1.04)!important}
 .um-hero .um-hero-t{z-index:3;pointer-events:none}
 .um-hero .um-hero-t a, .um-hero .um-hero-t button{pointer-events:auto}
-.um-hero h1{font-size:clamp(64px,8vw,132px)!important;color:#fbf5ea!important;text-shadow:4px 4px 0 #7c5615!important}
+.um-hero h1{font-size:clamp(64px,8vw,132px)!important;color:#f8f3e8!important;text-shadow:6px 6px 0 #b47b1c!important}
 .um-hero h1 small{font-size:.26em!important;letter-spacing:.24em!important;margin-bottom:14px!important;color:var(--or)!important;text-shadow:none!important;font-family:var(--f-ui)!important;font-weight:500!important}
 .um-hero-box{background:rgba(8,8,9,.55);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-color:rgba(232,176,74,.35)!important}
 /* scegli il tuo Elemento */
@@ -1459,8 +1457,11 @@ html.um-candele .um-hero:after{background:radial-gradient(ellipse 60% 70% at 78%
 .um-sense-msg a{color:#f6d488!important;font:600 10px/1 var(--f-ui);letter-spacing:.12em;text-transform:uppercase}
 
 /* ---------- i muri di icone: in bianco e nero, finche' non arriva la luce ---------- */
-.um-iw{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));grid-template-rows:repeat(var(--r,3),minmax(0,1fr));grid-auto-rows:0;gap:2px;overflow:hidden;background:var(--bg2)}
-.um-cd-img .um-iw{--c:3;--r:2} .um-sch-img .um-iw{--c:5;--r:2} .um-via .um-iw{--c:3;--r:1}
+.um-iw{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);overflow:hidden;background:var(--bg2)}
+/* le immagini sono piccole (200 px): sui riquadri grandi una grana leggera ne nasconde la morbidezza */
+.um-iw:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.22;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.um-tl-big .um-iw i{filter:var(--img-f) blur(.6px)}
+.um-tl-big .um-iw:after{opacity:.34}
 .um-iw i{display:block;background:center/cover no-repeat var(--pan3);filter:var(--img-f);transition:filter .8s var(--ease),transform 1.2s var(--ease)}
 .um-iw i:nth-child(odd){transition-delay:.06s}
 .um-iw i:nth-child(3n){transition-delay:.12s}

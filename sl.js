@@ -103,7 +103,7 @@
   function muro(set, da, n) { var s = SET[set] || [], o = []; for (var i = 0; i < (n || 9); i++) o.push(s[((da || 0) + i) % s.length]); return o; }
   var CITY = {
     hero: "https://images.unsplash.com/photo-1495316364083-b5916626072e?auto=format&fit=crop&w=2000&q=70",
-    schedario: scelte("fate", [0, 4, 6]).concat(scelte("mente", [7, 0, 2]), scelte("solaria", [2, 1, 3, 5])),
+    schedario: scelte("solaria", [2]).concat(scelte("fate", [0, 4, 6])).concat(scelte("mente", [7, 0, 2]), scelte("solaria", [2, 1, 3, 5])),
     gate: SET.solaria[1]
   };
 
@@ -112,7 +112,7 @@
      lv quanto e' forte la magia (1-4), mo chi si incontra, chi/cap/terra/oggi/teme/luoghi la scheda del luogo */
   var REGNI = [
     /* Zodiac Academy */
-    { k: "orbe", fx: "sparks", lv: 2, mo: ["tutti", "gli Eredi", "il divano rosso"], n: "L'Orbe", b: "Accademia", g: "accademia", col: "#e8b04a", imgs: scelte("solaria", [4, 1, 6, 0, 3, 7, 5, 8, 2]),
+    { k: "orbe", fx: "sparks", lv: 2, mo: ["tutti", "gli Eredi", "il divano rosso"], n: "L'Orbe", b: "Accademia", g: "accademia", col: "#e8b04a", imgs: scelte("solaria", [7]).concat(scelte("solaria", [4, 1, 6, 0, 3, 7, 5, 8, 2])),
       chi: "Gli Eredi, dal divano rosso", cap: "Al centro del campus",
       terra: "La cupola d'oro al centro di Zodiac Academy: colazioni, cene, annunci e il divano rosso che nessuno osa toccare. Chi si siede dove, qui, è politica.",
       oggi: "L'anno accademico è cominciato e i primini cercano un tavolo libero. Non ce ne sono.",
@@ -167,7 +167,7 @@
       terra: "Acqua. Cupole di vetro sul lago, corridoi che respirano la marea, luce verde e silenzio profondo.",
       oggi: "La Coppa delle Case è aperta.", teme: "La siccità.", luoghi: "le cupole, i corridoi sommersi, la sala comune" },
     /* il Regno di Solaria */
-    { k: "tucana", fx: "lights", lv: 1, mo: ["studenti in libera uscita", "baristi", "locali"], n: "Tucana", b: "Città", g: "regno", col: "#f0a86a", imgs: scelte("solaria", [5, 3]).concat(scelte("luce", [6, 8]), scelte("magix", [3, 5]), scelte("fate", [8]), scelte("alfea", [2, 5])),
+    { k: "tucana", fx: "lights", lv: 1, mo: ["studenti in libera uscita", "baristi", "locali"], n: "Tucana", b: "Città", g: "regno", col: "#f0a86a", imgs: scelte("magix", [3]).concat(scelte("solaria", [5, 3]).concat(scelte("luce", [6, 8]), scelte("magix", [3, 5]), scelte("fate", [8]), scelte("alfea", [2, 5]))),
       chi: "Il sindaco, e la barista che sa tutto", cap: "Ai piedi dell'Accademia",
       terra: "La città ai piedi dell'Accademia: caffè, locali, vicoli e fine settimana lontani dalle regole.",
       oggi: "Weekend: i locali di Tucana sono pieni di studenti.", teme: "Gli studenti il sabato sera.", luoghi: "i caffè, i locali, la piazza" },
@@ -175,7 +175,7 @@
       chi: "La corona e il Consiglio Celeste", cap: "La capitale",
       terra: "La corona, la corte e il Consiglio Celeste. Ogni sorriso è una mossa.",
       oggi: "La corte aspetta. Il trono è conteso.", teme: "Il trono vuoto, e chi lo vuole.", luoghi: "la sala del trono, la camera del Consiglio, i giardini" },
-    { k: "alestria", fx: "rain", lv: 3, mo: ["la Fratellanza Lunare", "gli Oscura", "chi si nasconde"], n: "Alestria", b: "Alestria", g: "regno", col: "#b48ae0", imgs: scelte("neon", [0, 6, 8]).concat(scelte("magix", [7, 8, 6, 4]), scelte("fulmine", [5]), scelte("neon", [3])),
+    { k: "alestria", fx: "rain", lv: 3, mo: ["la Fratellanza Lunare", "gli Oscura", "chi si nasconde"], n: "Alestria", b: "Alestria", g: "regno", col: "#b48ae0", imgs: scelte("magix", [7]).concat(scelte("neon", [0, 6, 8]).concat(scelte("magix", [7, 8, 6, 4]), scelte("fulmine", [5]), scelte("neon", [3]))),
       chi: "Due clan, nessuna legge", cap: "La città sulla costa",
       terra: "Neon, sabbia e due clan in guerra: la Fratellanza Lunare e gli Oscura. Qui la luna ha i denti.",
       oggi: "La tregua tra i clan è finita.", teme: "La luna piena.", luoghi: "i locali, la spiaggia, i vicoli" },
@@ -183,7 +183,7 @@
       chi: "Le casate del regno", cap: "Dalla Capitale Polare alla Baia di Skybour",
       terra: "Dalla Capitale Polare alla Baia di Skybour, dal deserto alle montagne: il resto del regno.",
       oggi: "Le strade del regno sono aperte.", teme: "I Nymph.", luoghi: "la Capitale Polare, la Baia di Skybour, il deserto, le montagne" },
-    { k: "mortale", fx: "rain", lv: 1, mo: ["mortali", "Fae in incognito"], n: "Il Regno Mortale", b: "Mortali", g: "regno", col: "#e0739a", imgs: scelte("mente", [4, 0, 2]).concat(scelte("magix", [1, 2, 0]), scelte("neon", [5, 1, 7])),
+    { k: "mortale", fx: "rain", lv: 1, mo: ["mortali", "Fae in incognito"], n: "Il Regno Mortale", b: "Mortali", g: "regno", col: "#e0739a", imgs: scelte("magix", [6]).concat(scelte("mente", [4, 0, 2]).concat(scelte("magix", [1, 2, 0]), scelte("neon", [5, 1, 7]))),
       chi: "I mortali, che non sanno niente", cap: "Il mondo specchio",
       terra: "Il mondo specchio, senza magia. Ci si nasconde, ci si perde, a volte ci si nasce.",
       oggi: "Strani blackout in città. I telegiornali parlano di guasti.", teme: "Di essere scoperti.", luoghi: "la città, i tetti, la metropolitana" }
@@ -393,7 +393,7 @@
   var FORUM_CID = "1084099";
 
   var PH = {
-    bacheca: muro("luce", 0, 6), tomo: muro("mente", 3, 6), presentazioni: muro("fate", 3, 6), alleanze: muro("telecinesi", 0, 6),
+    bacheca: muro("luce", 0, 6), tomo: muro("solaria", 1, 6), presentazioni: muro("fate", 3, 6), alleanze: muro("telecinesi", 0, 6),
     attesa: muro("fate", 6, 6), libro: muro("solaria", 3, 6), ritratti: muro("mente", 0, 6), legami: muro("neon", 0, 6), schedario: CITY.schedario,
     chiacchiere: muro("neon", 3, 6), giochi: muro("fulmine", 3, 6), concluse: muro("ghiaccio", 3, 6)
   };
@@ -964,7 +964,7 @@
   var STRADE = ["Cielo quieto: le stelle dormono, e anche il Preside.", "Qualche presagio nei fumi dei Laboratori di Marte.", "Luna piena: meglio non uscire dopo il coprifuoco.", "Notte di eclissi: chiudete le finestre e restate nelle Case."];
   /* un muro di icone dentro un'immagine */
   function wall(imgs, n) {
-    var a = (imgs || []).slice(0, n || 9);
+    var a = (imgs || []).slice(0, 1);  /* una sola immagine per sezione */
     return '<span class="um-iw um-iw-' + a.length + '" aria-hidden="true">' + a.map(function (u, i) { return '<i style="--i:' + i + ";background-image:url('" + esc(u) + "')\"></i>"; }).join("") + "</span>";
   }
 
