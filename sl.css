@@ -1428,7 +1428,8 @@ html.um-on ::selection{background:var(--or);color:var(--ink)}
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 0 6 4 10 5 6 6 5 10 4 6 0 5 4 4z' fill='%23e8b04a'/%3E%3C/svg%3E") 100% 100%/12px 12px no-repeat!important}
 
 /* ---------- l'ingresso: una foto vera, come in Oltre la Foschia e a Prythian ---------- */
-.um-hero-img{width:100%;background-position:62% 40%;filter:grayscale(1) contrast(1.12) brightness(.8)!important;-webkit-mask:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 30%,#000 62%),linear-gradient(0deg,transparent 0%,#000 22%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(90deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,.55) 30%,#000 62%) intersect,linear-gradient(0deg,transparent 0%,#000 22%)!important}
+/* la foto e' specchiata, cosi' il castello sta a destra e il titolo a sinistra, come la statua di Oltre la Foschia */
+html.um-on .um-hero-img{width:100%;transform:scaleX(-1);background-position:50% 42%!important;filter:grayscale(1) contrast(1.12) brightness(.8)!important;-webkit-mask:linear-gradient(270deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.5) 32%,#000 60%),linear-gradient(0deg,transparent 0%,#000 22%)!important;-webkit-mask-composite:source-in!important;mask:linear-gradient(270deg,rgba(0,0,0,.22) 0%,rgba(0,0,0,.5) 32%,#000 60%) intersect,linear-gradient(0deg,transparent 0%,#000 22%)!important}
 html.um-candele .um-hero-img{filter:grayscale(1) contrast(1.04) brightness(1.04)!important}
 .um-hero .um-hero-t{z-index:3;pointer-events:none}
 .um-hero .um-hero-t a, .um-hero .um-hero-t button{pointer-events:auto}
