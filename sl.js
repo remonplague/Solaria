@@ -2186,9 +2186,16 @@
       var logo = $(".um-logo", mw);
       if (logo) logo.parentNode.insertBefore(star, logo.nextSibling); else mw.appendChild(star);
       star.addEventListener("click", function () {
-        var on = d.createElement("a");
-        on.setAttribute("href", "/?act=Online");
-        openPop("ff", uls.map(function (li) { return { h: tx($(":scope > a", li)) || "", ul: $(":scope > ul", li) }; }), { trigger: star, first: [[on, "Chi è online"]] });
+        var groups = uls.map(function (li) {
+          var ul = $(":scope > ul", li), users = !!$('a[href*="act=Members"]', ul);
+          var h = li.classList.contains("rss") ? "Feed RSS" : li.classList.contains("help") ? "Aiuto" : users ? "Utenti" : "ForumFree";
+          if (users) {
+            ul = ul.cloneNode(true);
+            ul.insertBefore(el("li", "", '<a href="/?act=Online">Chi \u00e8 online</a>'), ul.firstChild);
+          }
+          return { h: h, ul: ul, o: users ? 0 : h === "ForumFree" ? 2 : h === "Aiuto" ? 3 : 1 };
+        }).sort(function (a, b) { return a.o - b.o; });
+        openPop("ff", groups, { trigger: star });
       });
     }
     if (!d.body.getAttribute("data-slpop")) {

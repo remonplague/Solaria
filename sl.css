@@ -2418,3 +2418,14 @@ body#msg .big_list > li.row-mp .zz, body#msg .big_list > li.row-mp .zz *{flex:no
 body#msg .big_list > li.row-mp input[type=checkbox], body#msg .cp input[type=checkbox]{accent-color:var(--or);color-scheme:dark}
 body#msg .big_list > li.notification-link{display:none!important}
 body#msg .cp .title.top{display:none!important}
+/* notifiche: testo a sinistra, la rotella delle impostazioni, il "+" e il centro notifiche come il resto */
+.sl-nf #notifications-modal{text-align:left!important}
+.sl-nf #notifications-mode button:has(img){margin-left:auto!important;padding:7px 9px!important}
+.sl-nf #notifications-mode button img{display:block;width:14px;height:14px;filter:invert(1) brightness(.75)}
+html.um-candele .sl-nf #notifications-mode button img{filter:none}
+.sl-nf #notifications-more.plus-button{display:grid!important;place-items:center;width:38px!important;height:38px!important;margin:4px auto 10px!important;padding:0!important;border:1px solid var(--ln3)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;color:var(--or)!important;cursor:pointer}
+.sl-nf #notifications-more.plus-button::before, .sl-nf #notifications-more.plus-button::after{background:var(--or)!important}
+.sl-nf #notifications-more.plus-button:hover{border-color:var(--or)!important;background:rgba(var(--acc-rgb),.1)!important}
+.sl-nf #notifications-links{margin:6px 26px 22px!important;padding:0!important;background:none!important;border:0!important;text-align:center}
+.sl-nf #notifications-links a{display:block!important;padding:13px 16px!important;border:1px solid var(--ln2)!important;border-radius:0!important;background:var(--pan2)!important;color:var(--hd)!important;font:700 10.5px/1 var(--f-ui)!important;letter-spacing:.12em!important;text-transform:uppercase;text-decoration:none!important}
+.sl-nf #notifications-links a:hover{border-color:var(--or)!important;color:var(--or)!important}
