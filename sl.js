@@ -636,7 +636,7 @@
     var lrPic = $(".um-lr-me i", lr);
     fxState(); audioState();
     lr.addEventListener("click", function (e) {
-      if (e.target.closest("[data-um-fx]")) { e.preventDefault(); fxState(!H.classList.contains("um-nofx")); return; }
+      if (e.target.closest("[data-um-fx]")) { e.preventDefault(); fxState(H.classList.contains("um-nofx")); return; }
       if (e.target.closest("[data-um-audio]")) { e.preventDefault(); audioToggle(); return; }
       if (e.target.closest("[data-um-top]")) { e.preventDefault(); scrollTo({ top: 0, behavior: "smooth" }); }
       else if (e.target.closest("[data-um-bottom]")) { e.preventDefault(); scrollTo({ top: d.documentElement.scrollHeight, behavior: "smooth" }); }
