@@ -2190,3 +2190,7 @@ ol.nx-moons li.is-today{border-color:var(--acc)}
 /* nel Firmamento la luna sta sopra il suo nome, e i nomi grandi della striscia non si spezzano */
 .nx-firm .nx-dash .nx-fire-row{flex-direction:column;align-items:flex-start;gap:10px}
 .nx-dash .nx-big, .nx-gt-b strong, .nx-pc-b h3{overflow-wrap:normal;word-break:keep-all;hyphens:none}
+/* la ricerca della Carta: il suggerimento non copre il testo */
+.um-cn-s{max-width:600px!important;width:100%}
+.um-cn-s input{min-width:0}
+.um-cn-s kbd{background:none!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;white-space:nowrap;color:var(--mu)!important}
