@@ -1087,6 +1087,8 @@
   function sussurri() {
     if (param("sol") !== "sussurri") return false;
     H.classList.add("um-tagonly");
+    var t = $("div.tag");
+    if (t) d.body.appendChild(t);
     return true;
   }
   /* ======================================================================

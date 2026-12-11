@@ -1654,9 +1654,7 @@ html.um-p-home .container > div.tag{display:none!important}
 /* ---------- la pagina dei Sussurri, dentro il telefono ---------- */
 html.um-tagonly, html.um-tagonly body{margin:0!important;padding:0!important;overflow:hidden!important;background:var(--bg)!important}
 html.um-tagonly body::before, html.um-tagonly body::after{display:none!important}
-html.um-tagonly body > *:not(.container){display:none!important}
-html.um-tagonly .container{display:block!important;margin:0!important;padding:0!important;width:auto!important;max-width:none!important;background:none!important;border:0!important;box-shadow:none!important}
-html.um-tagonly .container > *:not(.tag){display:none!important}
+html.um-tagonly body > *:not(div.tag){display:none!important}
 html.um-tagonly div.tag, html.um-tagonly div.tag .skin_tbl, html.um-tagonly div.tag .mainbg{display:block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;box-shadow:none!important}
 html.um-tagonly div.tag .mback{display:none!important}
 html.um-tagonly #tagObject{list-style:none;display:flex;flex-direction:column;gap:8px;height:calc(100vh - 108px);margin:0;padding:14px 12px 10px;overflow:auto}
